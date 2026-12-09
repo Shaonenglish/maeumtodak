@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 책 만들기 · 도서출판 마음토닥</title>
+<meta name="description" content="당신의 평범한 하루가 한 권의 책이 됩니다. 육아일기집·수필집·나는 ___의 엄마(아빠)입니다. 인터뷰와 원고 편집으로 도서출판 마음토닥이 PDF 전자책으로 출간합니다. 베이직 10만 원부터 · 스탠다드 25만 원 · 플러스 35만 원 · 프리미엄 45만 원.">
+<meta name="theme-color" content="#FDFAF3">
+<link rel="canonical" href="https://shaonenglish.github.io/maeumtodak/story.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="나만의 책 만들기 · 도서출판 마음토닥">
+<meta property="og:description" content="당신의 평범한 하루가 한 권의 책이 됩니다. 육아일기집 · 수필집 · 나는 ___의 엄마(아빠)입니다. PDF 전자책 출간 — 인터뷰 최대 1~3시간, 베이직 10만 원부터.">
+<meta property="og:url" content="https://shaonenglish.github.io/maeumtodak/story.html">
+<meta property="og:image" content="https://shaonenglish.github.io/maeumtodak/assets/logo_v.png">
+<link rel="icon" href="assets/logo_v.png">
+<style>
+@font-face{font-family:'Pretendard';src:url('assets/fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('assets/fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'SerifKR';src:url('assets/fonts/NotoSerifKR-Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'SerifKR';src:url('assets/fonts/NotoSerifKR-Bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Cormorant';src:url('assets/fonts/CormorantGaramond.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Cormorant';src:url('assets/fonts/CormorantGaramond-Italic.woff2') format('woff2');font-weight:300 700;font-style:italic;font-display:swap;}
+
+:root{
+  --paper:#FDFAF3; --ink:#2A231C; --ink2:#4E4437; --mut:#8D8271;
+  --green:#2F4A3E; --green2:#3E5C4E; --green-l:#EAF0E8;
+  --terra:#C0593F; --terra-d:#A8482F; --terra-l:#FBEAE3;
+  --gold:#C0A16C; --hair:#EADFCB;
+  --shadow:0 10px 26px rgba(88,68,44,.10), 0 2px 6px rgba(88,68,44,.05);
+  --shadow-lg:0 20px 44px rgba(88,68,44,.16), 0 4px 12px rgba(88,68,44,.07);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; color:var(--ink2); background:var(--paper);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  font-size:15px; line-height:1.7; letter-spacing:-.012em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  padding-bottom:78px;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(90% 46% at 50% -6%, #FBF1DE 0%, rgba(251,241,222,0) 62%),
+    radial-gradient(70% 34% at 106% 26%, #EFF3EC 0%, rgba(239,243,236,0) 64%),
+    radial-gradient(60% 30% at -8% 78%, #F9EEE2 0%, rgba(249,238,226,0) 66%);
+}
+body::after{
+  content:''; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.026;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;}
+a{color:inherit;}
+h1,h2,h3,p{margin:0;}
+::selection{background:#F0DFC6;}
+
+.wrap{position:relative; z-index:2; width:100%; max-width:520px; margin:0 auto; padding:0 18px 0;}
+main{display:block;}
+.serif{font-family:'SerifKR',serif;}
+
+/* ── 프로필 ───────────────────────────────────────────── */
+.prof{position:relative; z-index:2; text-align:center; padding:38px 0 0;}
+.badge{
+  width:106px; height:106px; margin:0 auto; border-radius:50%;
+  background:linear-gradient(180deg,#FFFFFF,#FBF4E8);
+  border:1px solid rgba(234,223,203,.9); box-shadow:0 14px 30px rgba(88,68,44,.14), inset 0 1px 0 #fff;
+  display:grid; place-items:center; position:relative;
+}
+.badge img{width:70%; height:auto; display:block;}
+.badge::after{
+  content:''; position:absolute; inset:-7px; border-radius:50%;
+  border:1px dashed rgba(192,161,108,.45);
+}
+.prof h1{
+  font-family:'SerifKR',serif; font-size:22px; font-weight:700; color:var(--ink);
+  letter-spacing:-.03em; margin-top:18px;
+}
+.prof .en{
+  font-family:'Cormorant',serif; font-style:italic; font-size:12px; letter-spacing:.24em;
+  color:#A8977A; text-transform:uppercase; margin-top:3px;
+}
+.prof .tag{
+  font-family:'SerifKR',serif; font-size:16.5px; line-height:1.7; color:#393024;
+  margin-top:15px; letter-spacing:-.025em;
+}
+.prof .tag em{font-style:normal; color:var(--green2); border-bottom:1px solid rgba(62,92,78,.28); padding-bottom:1px;}
+.prof .desc{font-size:12.5px; color:var(--mut); margin-top:7px; letter-spacing:0;}
+
+.socials{display:flex; justify-content:center; align-items:center; gap:9px; margin-top:20px;}
+.socials a{
+  width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  background:#fff; border:1px solid var(--hair); color:#5E5546;
+  box-shadow:0 4px 10px rgba(88,68,44,.06);
+  transition:transform .2s ease, color .2s ease, border-color .2s ease;
+}
+.socials a:hover{transform:translateY(-2px); color:var(--terra); border-color:#E2CFB4;}
+.socials svg{width:17px; height:17px; fill:currentColor;}
+
+/* ── 가격 안내 띠 ─────────────────────────────────────── */
+.notice{
+  position:relative; z-index:2; margin-top:24px; text-align:center;
+  background:rgba(255,255,255,.7); border:1px dashed #E4D3B6; border-radius:14px;
+  padding:11px 14px; font-size:12.5px; line-height:1.7; color:#6D6252;
+}
+.notice b{color:#4A4030; font-weight:600;}
+.notice .nper{
+  display:block; margin:-1px 0 9px; padding:6px 9px;
+  background:var(--terra-l); border-radius:9px; color:#8A4230; font-size:12.5px; font-weight:600; line-height:1.6;
+}
+.notice .nper b{color:#97432F;}
+
+/* ── 링크 카드 ───────────────────────────────────────── */
+.links{position:relative; z-index:2; display:grid; gap:10px; margin-top:14px;}
+.lk{
+  display:flex; align-items:center; gap:13px; text-decoration:none;
+  padding:13px 14px; background:#fff; border:1px solid rgba(234,223,203,.95);
+  border-radius:18px; box-shadow:var(--shadow); color:var(--ink);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.lk:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg);}
+.lk:active{transform:scale(.995);}
+.lk .ico{
+  flex:none; width:42px; height:42px; border-radius:13px; display:grid; place-items:center;
+  font-size:19px; line-height:1; background:var(--green-l);
+}
+.lk .tx{flex:1; min-width:0;}
+.lk b{display:block; font-size:15px; font-weight:700; letter-spacing:-.025em; color:var(--ink);}
+.lk .tx span{display:block; font-size:11.8px; color:var(--mut); margin-top:2px; line-height:1.5;}
+.lk .ch{flex:none; color:#C6B79E; font-family:'Cormorant',serif; font-size:19px; line-height:1; padding-right:2px;}
+.lk.cta{
+  background:linear-gradient(135deg,#C75F43 0%,#AE4A32 100%);
+  border-color:transparent; color:#FFF8F3;
+  box-shadow:0 16px 32px rgba(164,72,47,.26), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.lk.cta b{color:#FFF8F3;}
+.lk.cta .tx span{color:rgba(255,246,240,.84);}
+.lk.cta .ico{background:rgba(255,255,255,.18);}
+.lk.cta .ch{color:rgba(255,255,255,.75);}
+.lk.cta:hover{box-shadow:0 20px 38px rgba(164,72,47,.32), inset 0 1px 0 rgba(255,255,255,.2);}
+
+/* ── 섹션 공통 ───────────────────────────────────────── */
+.sec{position:relative; z-index:2; padding:40px 0 4px; scroll-margin-top:16px;}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px;}
+.kicker{
+  font-size:10.5px; font-weight:700; letter-spacing:.24em; text-transform:uppercase;
+  color:#A2927A; display:flex; align-items:center; gap:9px;
+}
+.kicker::before{content:''; width:18px; height:1px; background:var(--gold);}
+.sec h2{
+  font-family:'SerifKR',serif; font-weight:700; color:var(--ink);
+  font-size:23px; line-height:1.5; letter-spacing:-.035em; margin-top:11px;
+}
+.sec .lead{font-size:13.5px; line-height:1.85; color:#63594A; margin-top:10px;}
+.sec h3{
+  font-family:'SerifKR',serif; font-size:15.5px; font-weight:700; color:var(--ink);
+  letter-spacing:-.02em; margin:26px 0 10px; display:flex; align-items:center; gap:8px;
+}
+.sec h3 .num{
+  font-family:'Cormorant',serif; font-size:12px; letter-spacing:.1em; color:var(--terra);
+  border:1px solid rgba(192,89,63,.35); border-radius:999px; padding:1px 7px;
+}
+.card{background:#fff; border:1px solid var(--hair); border-radius:20px; box-shadow:var(--shadow); overflow:hidden;}
+
+/* 테마 3종 목록 */
+.tlist{display:grid; gap:9px;}
+.trow{display:flex; gap:13px; align-items:flex-start; padding:13px 15px; background:#fff; border:1px solid var(--hair); border-radius:16px; box-shadow:var(--shadow);}
+.trow .ti{flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:17px; background:#FBF2E4;}
+.trow b{display:block; font-size:14px; color:var(--ink); letter-spacing:-.02em;}
+.trow b i{font-style:normal; color:var(--green2);}
+.trow p{font-size:12.3px; color:var(--mut); line-height:1.65; margin-top:2px;}
+
+/* 제작 방식 */
+.ways{display:grid; gap:11px;}
+.way{padding:16px 16px 15px; background:#fff; border:1px solid var(--hair); border-radius:18px; box-shadow:var(--shadow);}
+.way .wl{display:flex; align-items:center; gap:8px;}
+.way .wl .k{
+  font-family:'Cormorant',serif; font-size:12px; letter-spacing:.14em; color:#fff;
+  background:var(--green2); width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+}
+.way.b .wl .k{background:var(--terra);}
+.way h4{font-family:'SerifKR',serif; font-size:15.5px; font-weight:700; color:var(--ink); margin:0; letter-spacing:-.02em;}
+.way p{font-size:12.8px; line-height:1.8; color:#5E5445; margin-top:8px;}
+.way ul{margin:10px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px;}
+.way ul li{
+  font-size:11.6px; color:#4F604F; background:var(--green-l); border-radius:999px; padding:4px 10px; line-height:1.4;
+}
+.way.b ul li{color:#8A4230; background:var(--terra-l);}
+
+/* 요약 카드 */
+.quick{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;}
+.quick>div{padding:11px 13px; background:#fff; border:1px solid var(--hair); border-radius:14px; box-shadow:var(--shadow);}
+.quick .qwide{grid-column:1/-1; background:linear-gradient(135deg,#FDF1E8 0%,#FBF6EC 100%); border-color:#EDD9C5;}
+.quick .qk{display:block; font-size:10.5px; font-weight:700; letter-spacing:.06em; color:#A2927A;}
+.quick b{display:block; font-family:'SerifKR',serif; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:-.025em; margin-top:2px; line-height:1.45;}
+.quick .qwide b{font-size:15.5px; color:#97432F;}
+.quick em{display:block; font-style:normal; font-size:11px; color:var(--mut); margin-top:1px; line-height:1.5;}
+
+/* 4단계 */
+.steps{margin:2px 0 0; padding:0; list-style:none; position:relative;}
+.steps li{position:relative; padding:0 0 15px 38px;}
+.steps li::before{
+  content:''; position:absolute; left:13px; top:24px; bottom:0; width:1px;
+  background:linear-gradient(180deg,#E4D5BB,rgba(228,213,187,.2));
+}
+.steps li:last-child::before{display:none;}
+.steps .n{
+  position:absolute; left:0; top:0; width:27px; height:27px; border-radius:50%;
+  background:#FBF3E5; border:1px solid #E7D8BD; color:#8C6F45;
+  font-family:'Cormorant',serif; font-size:12.5px; display:grid; place-items:center;
+}
+.steps b{display:block; font-size:13.5px; color:var(--ink); letter-spacing:-.02em;}
+.steps p{font-size:12.3px; color:var(--mut); line-height:1.7; margin-top:2px;}
+.steps-note,.period{
+  padding:10px 13px; background:var(--terra-l); border:1px solid #F1D8CC;
+  border-radius:12px; font-size:12.3px; line-height:1.7; color:#8A4230;
+}
+.steps-note{margin-top:12px;}
+.period{margin-top:12px;}
+.steps-note span,.period span{font-weight:700; color:#97432F; margin-right:5px;}
+.steps-note b,.period b{color:#97432F;}
+
+/* 출간 패키지 */
+.packs{display:grid; gap:11px; margin-top:4px;}
+.pk{position:relative; padding:16px 16px 15px; background:#fff; border:1px solid var(--hair); border-radius:18px; box-shadow:var(--shadow);}
+.pk.hot{border-color:rgba(192,89,63,.45); box-shadow:0 14px 30px rgba(164,72,47,.13);}
+.pk-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
+.pk-name{font-family:'Cormorant',serif; font-size:15px; letter-spacing:.16em; color:var(--green2);}
+.pk.hot .pk-name{color:var(--terra);}
+.pk-price{font-family:'SerifKR',serif; font-size:17.5px; font-weight:700; color:var(--ink); letter-spacing:-.035em; white-space:nowrap;}
+.pk-price i{font-style:normal; font-family:'Pretendard',sans-serif; font-size:11.5px; font-weight:600; color:var(--mut); letter-spacing:0; margin-left:3px;}
+.pk-desc{font-size:12.4px; color:var(--mut); line-height:1.65; margin-top:4px;}
+.pk ul{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:5px;}
+.pk li{position:relative; padding-left:13px; font-size:12.4px; line-height:1.6; color:#4E4638;}
+.pk li::before{content:''; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%; background:var(--gold);}
+.pk-badge{position:absolute; right:15px; top:-9px; font-size:10.5px; font-weight:700; color:#fff; background:var(--terra); border-radius:999px; padding:2px 9px; letter-spacing:.02em;}
+.incl{margin-top:12px; padding:15px 16px; background:linear-gradient(180deg,#fff,#FDFBF5); border:1px solid var(--hair); border-radius:18px; box-shadow:var(--shadow);}
+.incl h4{font-family:'SerifKR',serif; font-size:14.5px; font-weight:700; color:var(--ink); margin:0; letter-spacing:-.02em;}
+.incl ul{margin:9px 0 0; padding:0; list-style:none; display:grid; gap:5px;}
+.incl li{position:relative; padding-left:15px; font-size:12.4px; line-height:1.6; color:#5E5445;}
+.incl li::before{content:'✓'; position:absolute; left:0; top:-1px; font-size:10px; color:var(--green2);}
+.pkfacts{display:grid; gap:8px; margin-top:13px;}
+.pkfact{padding:12px 14px; background:rgba(255,255,255,.72); border:1px dashed #E4D3B6; border-radius:14px;}
+.pkfact b{display:block; font-size:11.5px; font-weight:700; color:#8C6F45; letter-spacing:.02em;}
+.pkfact p{font-size:12.5px; line-height:1.7; color:#5E5445; margin-top:3px;}
+.pkfact p em{font-style:normal; font-weight:700; color:#4A4030;}
+
+/* 표지 시안 */
+.covers{display:grid; gap:15px;}
+.cv{
+  display:flex; gap:16px; align-items:center; padding:15px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FDFAF3 100%);
+  border:1px solid var(--hair); border-radius:22px; box-shadow:var(--shadow);
+  transition:box-shadow .3s ease;
+}
+.cv:hover{box-shadow:var(--shadow-lg);}
+.cv .tc{flex:none; width:clamp(144px,44%,184px);}
+.cv:hover .tc{transform:translateY(-3px) rotate(-.5deg);}
+.cv .cx{flex:1; min-width:0;}
+.cv .cx .no{font-family:'Cormorant',serif; font-size:11.5px; letter-spacing:.16em; color:var(--terra);}
+.cv .cx .style{font-family:'Cormorant',serif; font-style:italic; font-size:12px; letter-spacing:.05em; color:#B39A70; margin-top:1px;}
+.cv .cx h4{font-family:'SerifKR',serif; font-size:15px; font-weight:700; color:var(--ink); margin:3px 0 0; letter-spacing:-.03em; line-height:1.45;}
+.cv .cx p{font-size:12.2px; color:var(--mut); line-height:1.7; margin-top:6px;}
+.cv .cx a{
+  display:inline-flex; align-items:center; gap:5px; margin-top:9px;
+  font-size:11.8px; font-weight:700; color:var(--green2); text-decoration:none;
+  border-bottom:1px solid rgba(62,92,78,.3); padding-bottom:1px;
+}
+.cv .cx a span{font-family:'Cormorant',serif; font-size:13px;}
+
+/* 상담 신청서 */
+.form-card{padding:17px 16px 18px; background:#fff; border:1px solid var(--hair); border-radius:22px; box-shadow:0 16px 36px rgba(88,68,44,.12);}
+.form-top{margin:0 0 16px; padding:11px 13px; background:var(--terra-l); border:1px solid #F1D8CC; border-radius:12px; font-size:12.3px; line-height:1.7; color:#8A4230;}
+.form-top b{color:#97432F; font-weight:700;}
+.fld{margin-top:12px;}
+.fld:first-of-type{margin-top:0;}
+.fld label,.fld .flab{display:block; font-size:12.3px; font-weight:700; color:#5B5142; margin-bottom:6px; letter-spacing:-.01em;}
+.fld label i,.fld .flab i{font-style:normal; color:var(--terra); margin-left:2px;}
+/* 객관식(라디오) 선택지 — 모바일에서 한 줄씩 눌러 고르는 형태 */
+.fld .opts{display:grid; gap:6px;}
+.fld .opt{
+  display:flex; align-items:center; gap:9px; margin:0;
+  padding:11px 12px; border:1px solid #E5D9C6; border-radius:12px;
+  background:#FDFBF6; color:#4A4237; cursor:pointer;
+  font-size:13.2px; font-weight:600; line-height:1.45; letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.fld .opt span{flex:1 1 auto;}
+.fld .opt input{
+  flex:0 0 auto; width:18px; height:18px; margin:0; padding:0;
+  appearance:none; -webkit-appearance:none; border:1.6px solid #CBBBA2; border-radius:50%;
+  background:#fff; display:grid; place-items:center;
+  transition:border-color .16s ease, box-shadow .16s ease;
+}
+.fld .opt input::after{
+  content:""; width:8px; height:8px; border-radius:50%; background:var(--terra);
+  transform:scale(0); transition:transform .14s ease;
+}
+.fld .opt input:checked{border-color:var(--terra); background:#fff; box-shadow:0 0 0 3px rgba(199,95,67,.1);}
+.fld .opt input:checked::after{transform:scale(1);}
+.fld .opt input:focus-visible{outline:2px solid #9CB6A6; outline-offset:2px;}
+.fld .opt:has(input:checked){border-color:#D0927A; background:#FDF3EE;}
+.fld .opt:active{background:#FAF3EA;}
+.fld input,.fld select,.fld textarea{
+  width:100%; padding:11px 13px; border:1px solid #E5D9C6; border-radius:12px;
+  background:#FDFBF6; font-family:inherit; font-size:14px; color:var(--ink);
+  outline:none; transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.fld textarea{min-height:74px; resize:vertical; line-height:1.65; font-size:13.5px;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{
+  border-color:#9CB6A6; background:#fff; box-shadow:0 0 0 3px rgba(110,154,133,.16);
+}
+.fld input::placeholder,.fld textarea::placeholder{color:#B6A995;}
+.fld select{
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%23A2927A' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center; padding-right:34px;
+}
+.btn-submit{
+  width:100%; margin-top:16px; padding:15px; border:0; border-radius:14px; cursor:pointer;
+  background:linear-gradient(135deg,#C75F43 0%,#AB4831 100%); color:#FFF8F3;
+  font-family:inherit; font-size:15px; font-weight:700; letter-spacing:-.01em;
+  box-shadow:0 14px 28px rgba(164,72,47,.24), inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.btn-submit:hover{transform:translateY(-1px); box-shadow:0 18px 32px rgba(164,72,47,.3);}
+.btn-submit:disabled{opacity:.65; transform:none; cursor:default;}
+.fnote{font-size:11.5px; color:#A2947F; line-height:1.7; margin-top:10px; text-align:center;}
+.fnote a{color:var(--green2); text-decoration:none; border-bottom:1px solid rgba(62,92,78,.28);}
+.form-err{
+  margin-top:12px; font-size:12.5px; line-height:1.7; color:#97432F;
+  background:#FDEEE8; border:1px solid #F3D6C9; border-radius:12px; padding:11px 13px;
+}
+.done{text-align:center; padding:26px 18px 22px;}
+.done .mark{
+  width:52px; height:52px; margin:0 auto; border-radius:50%; display:grid; place-items:center;
+  background:var(--green-l); color:var(--green2); font-size:24px; border:1px solid #D8E4D8;
+}
+.done h3{font-family:'SerifKR',serif; font-size:18px; font-weight:700; color:var(--ink); margin:13px 0 0; letter-spacing:-.02em;}
+.done p{font-size:13px; line-height:1.8; color:#5E5445; margin-top:8px;}
+.done a{color:var(--green2); text-decoration:none; border-bottom:1px solid rgba(62,92,78,.28);}
+.done a.btn-submit{color:#FFF8F3; border-bottom:0; text-shadow:0 1px 1px rgba(122,48,29,.22);}
+.done .paybox{
+  margin-top:16px; padding:14px 15px; text-align:left;
+  background:linear-gradient(180deg,#FDFAF3 0%,#FBF4E9 100%); border:1px solid #EBDCC6; border-radius:16px;
+}
+.done .paybox-h{font-size:12.5px; font-weight:700; color:#8C6F45; letter-spacing:-.01em;}
+.done .paybox p{font-size:12.3px; line-height:1.75; color:#5E5445; margin-top:7px;}
+.done .acct{
+  margin-top:9px; padding:9px 11px; background:#fff; border:1px dashed #E4D3B6; border-radius:11px;
+  font-size:12.6px; line-height:1.6; color:#4A4030; text-align:center; letter-spacing:0;
+}
+.done .acct b{font-family:'SerifKR',serif; font-size:14px; font-weight:700; color:#97432F; letter-spacing:.01em;}
+.done .acct .nw{white-space:nowrap;}
+.done .acct .acctbr{display:none;}
+@media (max-width:560px){ .done .acct .acctbr{display:block;} .done .acct .sep{display:none;} }
+.done .paynote{font-size:12.3px; line-height:1.75; color:#8A4230; font-weight:600; margin-top:9px;}
+.done .again{margin-top:14px; background:none; border:1px solid var(--hair); color:#6D6252; font-size:12.5px; font-weight:600; border-radius:999px; padding:8px 16px; cursor:pointer; font-family:inherit;}
+
+/* FAQ */
+.faq{display:grid; gap:8px;}
+.faq details{background:#fff; border:1px solid var(--hair); border-radius:16px; box-shadow:var(--shadow); padding:0 15px;}
+.faq summary{
+  list-style:none; cursor:pointer; padding:14px 0; display:flex; gap:9px; align-items:flex-start;
+  font-size:13.5px; font-weight:600; color:var(--ink); letter-spacing:-.02em; line-height:1.6;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary .q{
+  flex:none; font-family:'Cormorant',serif; color:var(--terra); font-size:14px; line-height:1.5; width:12px;
+}
+.faq summary::after{
+  content:'+'; margin-left:auto; color:#BFAE90; font-weight:400; font-size:16px; line-height:1.3; padding-left:6px;
+}
+.faq details[open] summary::after{content:'\2013';}
+.faq .a{font-size:12.8px; line-height:1.85; color:#5E5445; padding:0 0 15px 21px;}
+.faq .a b{font-weight:700; color:#4A4030;}
+.faq summary .qt{flex:1 1 auto; min-width:0;}
+.faq summary .qtag{
+  flex:none; align-self:flex-start; margin-top:1px; white-space:nowrap;
+  font-size:10.5px; font-weight:700; color:#97432F; background:var(--terra-l);
+  border:1px solid #F1D8CC; border-radius:999px; padding:2px 8px; line-height:1.5; letter-spacing:0;
+}
+
+/* 마무리 */
+.tail{position:relative; z-index:2; text-align:center; padding:44px 0 34px;}
+.tail .mark{width:15px; height:15px; margin:0 auto 12px; opacity:.7;}
+.tail p{font-size:12px; color:#A2947F; line-height:1.9;}
+.tail a{color:var(--green2); text-decoration:none;}
+.tail .top{display:inline-block; margin-top:16px; font-size:11.5px; color:#A2947F; text-decoration:none; border:1px solid var(--hair); border-radius:999px; padding:7px 15px; background:rgba(255,255,255,.6);}
+.tail .biz{font-size:10.5px; color:#B4A794; line-height:1.8; margin-top:14px; letter-spacing:0;}
+
+/* 하단 고정 상담 바 */
+.bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:30; padding:9px 16px calc(9px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(253,250,243,0),rgba(253,250,243,.92) 34%,#FDFAF3 100%);
+  display:none;
+}
+.bar a{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  max-width:520px; margin:0 auto; padding:13px; border-radius:14px; text-decoration:none;
+  background:linear-gradient(135deg,#C75F43,#AB4831); color:#FFF8F3; font-size:14px; font-weight:700;
+  box-shadow:0 12px 26px rgba(164,72,47,.28);
+}
+.bar.show{display:block;}
+
+@media (max-width:400px){
+  .cv .tc{width:clamp(126px,42%,150px);}
+  .cv{gap:13px; padding:13px;}
+  .prof .tag{font-size:15.5px;}
+  .sec h2{font-size:21px;}
+}
+@media (min-width:641px){
+  .bar{display:none !important;}
+  body{padding-bottom:0;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .lk:hover{transform:none;}
+}
+</style>
+<link rel="stylesheet" href="assets/themes.css">
+</head>
+<body id="top">
+
+<!-- ══════════════  프로필  ══════════════ -->
+<header class="prof">
+  <div class="wrap">
+    <div class="badge"><img src="assets/logo_mark.png" alt="도서출판 마음토닥 로고"></div>
+    <h1>도서출판 마음토닥</h1>
+    <div class="en">Maeum Todak Press</div>
+    <p class="tag">당신의 평범한 하루가<br><em>한 권의 책</em>이 됩니다</p>
+    <p class="desc">마음을 읽고, 언어를 여는 서점</p>
+
+    <nav class="socials" aria-label="마음토닥 채널">
+      <a href="https://www.youtube.com/@KoreanwithClara" target="_blank" rel="noopener" aria-label="유튜브 Korean with Clara" title="유튜브 · Korean with Clara">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8M10 15.2V8.8L15.5 12z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@getget365" target="_blank" rel="noopener" aria-label="유튜브 겟겟365" title="유튜브 · 겟겟365">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8M10 15.2V8.8L15.5 12z"/></svg>
+      </a>
+      <a href="index.html" aria-label="마음토닥 서점" title="서점 바로가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-3.6L5 21V4a1 1 0 0 1 1-1m6 2.2v11.4l5 2.6V5.2z"/></svg>
+      </a>
+      <a href="mailto:goodbooksedu2026@gmail.com" aria-label="마음토닥 메일" title="goodbooksedu2026@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1m1.7 2L12 12.6 19.3 7.5zM4 8.2v8.3h16V8.2l-8 5.6z"/></svg>
+      </a>
+    </nav>
+
+    <p class="notice">
+      <span class="nper">책 제작 기간 · 인터뷰·원고 확정 후 <b>약 2주</b></span>
+      출간은 <b>PDF 전자책</b>이 기본입니다<br>
+      교보문고 · YES24 · 알라딘 유통<br>
+      원고 보유 시 <b>베이직 10만 원</b>~ · 인터뷰는 <b>스탠다드 25만 원</b>부터
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ══════════════  링크 카드  ══════════════ -->
+  <nav class="links" aria-label="바로가기">
+    <a class="lk" href="#guide">
+      <span class="ico">📖</span>
+      <span class="tx"><b>나만의 책 출판 안내</b><span>세 가지 테마 · 출간 방식 · 진행 4단계</span></span>
+      <span class="ch">→</span>
+    </a>
+    <a class="lk" href="#packages">
+      <span class="ico">💰</span>
+      <span class="tx"><b>출간 패키지와 비용</b><span>베이직 10만 원~ · 스탠다드 25만 · 플러스 35만 · 프리미엄 45만</span></span>
+      <span class="ch">→</span>
+    </a>
+    <a class="lk" href="#themes">
+      <span class="ico">📚</span>
+      <span class="tx"><b>제작 테마 미리보기</b><span>육아일기집 · 수필집 · 나는 ___의 엄마(아빠)입니다</span></span>
+      <span class="ch">→</span>
+    </a>
+    <a class="lk" href="memory.html">
+      <span class="ico">🎓</span>
+      <span class="tx"><b>추억도서만들기</b><span>사진 10장으로 A5 16쪽 소책자 · 인쇄용 PDF 권당 15,000원~ · 실물 인쇄 선택 가능</span></span>
+      <span class="ch">→</span>
+    </a>
+    <a class="lk cta" href="#consult">
+      <span class="ico">✍️</span>
+      <span class="tx"><b>출판·제작 상담 신청하기</b><span>인터뷰 비용 5만 원 · 출간 결정 시 패키지 잔금</span></span>
+      <span class="ch">→</span>
+    </a>
+    <a class="lk" href="#faq">
+      <span class="ico">❓</span>
+      <span class="tx"><b>자주 묻는 질문</b><span>글을 못 써도 되나요? 인터뷰만 해도? 수익 배분은?</span></span>
+      <span class="ch">→</span>
+    </a>
+    <a class="lk" href="index.html" target="_blank" rel="noopener">
+      <span class="ico">🛒</span>
+      <span class="tx"><b>도서출판 마음토닥 서점 보기</b><span>지금 펴낸 책과 교재를 한자리에</span></span>
+      <span class="ch">↗</span>
+    </a>
+  </nav>
+
+  <!-- ══════════════  출판 안내  ══════════════ -->
+  <section class="sec" id="guide">
+    <div class="sec-head"><div class="kicker">Guide · 출판 안내</div></div>
+    <h2>한 사람의 하루가<br>책이 되는 세 가지 길</h2>
+    <p class="lead">
+      육아일기, 살아온 이야기, 아이에게 남기는 편지.
+      이미 가지고 계신 기록에서 시작합니다. 글솜씨는 필요 없습니다.
+    </p>
+
+    <div class="quick">
+      <div class="qwide">
+        <span class="qk">책 제작 기간</span>
+        <b>인터뷰·원고 확정 후 약 2주</b>
+      </div>
+      <div>
+        <span class="qk">출간 형태</span>
+        <b>PDF 전자책</b>
+        <em>교보문고 · YES24 · 알라딘</em>
+      </div>
+      <div>
+        <span class="qk">인터뷰 비용</span>
+        <b>5만 원</b>
+        <em>출간 결정 시 잔금</em>
+      </div>
+    </div>
+
+    <h3><span class="num">01</span> 세 가지 테마</h3>
+    <div class="tlist">
+      <div class="trow">
+        <span class="ti">🍼</span>
+        <div><b>육아일기집</b><p>매일의 육아 기록, 아이의 말과 성장의 순간을 담은 책</p></div>
+      </div>
+      <div class="trow">
+        <span class="ti">🌿</span>
+        <div><b>수필집</b><p>살아온 이야기, 신앙과 일상, 마음의 기록을 담은 에세이</p></div>
+      </div>
+      <div class="trow">
+        <span class="ti">💌</span>
+        <div><b>『나는 <i>___</i>의 엄마(아빠)입니다』</b><p>세상에 하나뿐인 부모의 편지이자 성장 기록</p></div>
+      </div>
+    </div>
+
+    <h3><span class="num">02</span> 나에게 맞는 출간 방식</h3>
+    <div class="ways">
+      <div class="way a">
+        <div class="wl"><span class="k">A</span><h4>원고가 이미 있으신가요?</h4></div>
+        <p>써 두신 일기·메모·수필을 보내 주시면 인터뷰 없이 구성과 표현을 다듬어 전자책으로 냅니다. 분량에 따라 비용을 협의하는 <b>베이직</b>입니다.</p>
+        <ul>
+          <li>구성·표현 다듬기</li><li>교정·교열</li><li>표지 제작</li><li>PDF 전자책 출간</li>
+        </ul>
+      </div>
+      <div class="way b">
+        <div class="wl"><span class="k">B</span><h4>인터뷰로 새로 쓰시나요?</h4></div>
+        <p>Zoom으로 이야기를 나누고 에디터가 원고를 집필합니다. 인터뷰 시간과 분량에 따라 <b>스탠다드 · 플러스 · 프리미엄</b>으로 나뉩니다.</p>
+        <ul>
+          <li>Zoom 인터뷰</li><li>에디터 원고 집필</li><li>교정·교열 · 표지</li><li>PDF 전자책 출간</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3><span class="num">03</span> 진행 4단계</h3>
+    <ol class="steps">
+      <li><span class="n">01</span><b>상담</b><p>어떤 책을 만들고 싶은지, 가지고 계신 원고가 있는지 이야기합니다.</p></li>
+      <li><span class="n">02</span><b>인터뷰 · 원고 집필</b><p>보내 주신 원고를 다듬거나, Zoom 인터뷰로 이야기를 모아 에디터가 원고를 씁니다.</p></li>
+      <li><span class="n">03</span><b>교정 · 표지</b><p>함께 읽고 고치고, 책의 분위기에 맞는 표지를 만듭니다.</p></li>
+      <li><span class="n">04</span><b>PDF 전자책 출간</b><p>PDF 전자책으로 만들어 교보문고·YES24·알라딘 등 온라인 서점에 냅니다.</p></li>
+    </ol>
+
+    <p class="steps-note"><span>책 제작 기간</span> 인터뷰·원고 확정 후 <b>약 2주</b> — 교정과 표지까지 마친 뒤 PDF 전자책으로 출간됩니다.</p>
+
+    <p class="notice" style="margin-top:20px;">
+      출간은 <b>PDF 전자책</b>이 기본이고, 판매 수익은 <b>참여자 70%</b>로 정산합니다.<br>
+      종이책은 참여자가 직접 제작·출판하시며, 필요하신 과정을 안내해 드립니다.
+    </p>
+  </section>
+
+  <!-- ══════════════  출간 패키지  ══════════════ -->
+  <section class="sec" id="packages">
+    <div class="sec-head"><div class="kicker">Packages · 출간 패키지</div></div>
+    <h2>이야기의 깊이에 맞춘<br>네 가지 출간 패키지</h2>
+    <p class="lead">
+      인터뷰 시간과 원고 분량으로 나뉩니다. 어느 패키지든 <b>PDF 전자책 출간</b>까지 포함합니다.
+    </p>
+
+    <p class="period"><span>책 제작 기간</span> 인터뷰·원고 확정 후 <b>약 2주</b></p>
+
+    <div class="packs">
+      <article class="pk">
+        <div class="pk-top">
+          <div class="pk-name">BASIC</div>
+          <div class="pk-price">10만 원~</div>
+        </div>
+        <p class="pk-desc">이미 써 둔 글이 있는 분 · 분량에 따라 협의</p>
+        <ul>
+          <li>일기·메모·수필 등 보유 원고로 진행</li>
+          <li>원고 구성 · 표현 다듬기</li>
+          <li>교정·교열 · 맞춤 표지</li>
+          <li>PDF 전자책 출간</li>
+        </ul>
+      </article>
+
+      <article class="pk hot">
+        <span class="pk-badge">추천</span>
+        <div class="pk-top">
+          <div class="pk-name">STANDARD</div>
+          <div class="pk-price">25만 원</div>
+        </div>
+        <p class="pk-desc">꼭 필요한 이야기를 충실히 담는 기본 패키지</p>
+        <ul>
+          <li>Zoom 인터뷰 <b>최대 1시간</b></li>
+          <li>원고 집필 · 에디터가 인터뷰를 바탕으로 집필</li>
+          <li>원고 분량 <b>60~80페이지</b> (에피소드 약 25~30개)</li>
+          <li>원고 수정 <b>1회</b></li>
+        </ul>
+      </article>
+
+      <article class="pk">
+        <div class="pk-top">
+          <div class="pk-name">PLUS</div>
+          <div class="pk-price">35만 원</div>
+        </div>
+        <p class="pk-desc">더 풍성하고 깊이 있는 이야기를 담는 패키지</p>
+        <ul>
+          <li>Zoom 인터뷰 <b>최대 2시간</b></li>
+          <li>원고 집필 · 에디터가 인터뷰를 바탕으로 집필</li>
+          <li>원고 분량 <b>80~100페이지</b></li>
+          <li>원고 수정 <b>1회</b></li>
+        </ul>
+      </article>
+
+      <article class="pk">
+        <div class="pk-top">
+          <div class="pk-name">PREMIUM</div>
+          <div class="pk-price">45만 원</div>
+        </div>
+        <p class="pk-desc">더 깊이, 더 완성도 있게 이야기를 담습니다</p>
+        <ul>
+          <li>Zoom 인터뷰 <b>최대 3시간</b></li>
+          <li>원고 집필 · 에디터가 인터뷰를 바탕으로 집필</li>
+          <li>원고 분량 <b>100~120페이지</b></li>
+          <li>원고 수정 <b>2회</b></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="incl">
+      <h4>모든 패키지 공통 포함</h4>
+      <ul>
+        <li>출판 기획 및 원고 구성·편집</li>
+        <li>교정·교열</li>
+        <li>맞춤형 표지 디자인</li>
+        <li>책 소개 및 저자 소개 작성</li>
+        <li>전자책 제작 및 출간</li>
+      </ul>
+    </div>
+
+    <div class="pkfacts">
+      <div class="pkfact">
+        <b>인터뷰</b>
+        <p>Zoom으로 진행하며, 원고 작성을 위해 동의를 받은 뒤 녹화합니다. 인터뷰만 진행하고 출간하지 않으셔도 되며, 이때 <em>인터뷰 비용은 5만 원</em>입니다. 출간을 결정하시면 선택하신 패키지의 나머지 제작비를 결제하시면 됩니다.</p>
+      </div>
+      <div class="pkfact">
+        <b>제작 기간 · 약 2주</b>
+        <p>인터뷰·원고 확정 후 <em>약 2주</em>가 걸립니다. 원고 검토와 수정 일정에 따라 달라질 수 있습니다.</p>
+      </div>
+      <div class="pkfact">
+        <b>판매 수익 배분</b>
+        <p>전자책 판매 수익은 <em>참여자(저자) 70% : 출판사(도서출판 마음토닥) 30%</em>로 나눕니다. 온라인 서점 유통 수수료를 제외한 정산금을 기준으로 합니다.</p>
+      </div>
+      <div class="pkfact">
+        <b>종이책</b>
+        <p>출간은 PDF 전자책이 기본입니다. 종이책은 참여자가 직접 제작·출판하시며, 원하시면 필요한 과정을 안내해 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════  테마 미리보기  ══════════════ -->
+  <section class="sec" id="themes">
+    <div class="sec-head"><div class="kicker">Themes · 표지 시안</div></div>
+    <h2>세 가지 책의 얼굴</h2>
+    <p class="lead">
+      표지 시안입니다. 실제 책은 함께 상의해, 그 사람의 이야기에 맞는 표지로 새로 그립니다.
+    </p>
+
+    <div class="covers" style="margin-top:15px;">
+      <article class="cv">
+        <div class="tc tc-diary" aria-hidden="true">
+          <img class="tc-art" src="assets/cover-art/t1_nursery.jpg" alt="" loading="lazy" decoding="async">
+          <span class="tc-scrim"></span>
+          <div class="tc-in">
+            <div class="tc-brand">도서출판 마음토닥</div>
+            <div class="tc-title">육아일기</div>
+            <div class="tc-sub">우리 아이의 말, 성장의 순간</div>
+            <div class="tc-foot">MAEUM TODAK PRESS</div>
+          </div>
+        </div>
+        <div class="cx">
+          <div class="no">THEME 01</div>
+          <div class="style">Storybook watercolor</div>
+          <h4>육아일기집</h4>
+          <p>매일의 육아 기록, 아이의 말과 성장의 순간을 담은 책</p>
+          <a href="#consult">이 테마로 상담하기 <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="cv">
+        <div class="tc tc-essay" aria-hidden="true">
+          <img class="tc-art" src="assets/cover-art/t2_essay.jpg" alt="" loading="lazy" decoding="async">
+          <span class="tc-scrim"></span>
+          <div class="tc-frame"></div>
+          <div class="tc-in">
+            <div class="tc-brand">마음토닥 수필선</div>
+            <div class="tc-title">살아온<br>날들의 기록</div>
+            <div class="tc-rule"></div>
+            <div class="tc-sub">수필집</div>
+            <div class="tc-foot">MAEUM TODAK PRESS</div>
+          </div>
+        </div>
+        <div class="cx">
+          <div class="no">THEME 02</div>
+          <div class="style">Classic memoir</div>
+          <h4>수필집</h4>
+          <p>살아온 이야기, 신앙 · 일상 · 마음의 기록을 담은 에세이</p>
+          <a href="#consult">이 테마로 상담하기 <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="cv">
+        <div class="tc tc-letter" aria-hidden="true">
+          <img class="tc-art" src="assets/cover-art/t3_letter.jpg" alt="" loading="lazy" decoding="async">
+          <span class="tc-scrim"></span>
+          <div class="tc-in">
+            <div class="tc-brand">도서출판 마음토닥</div>
+            <div class="tc-title">나는 <span class="tc-blank"></span>의<br>엄마입니다</div>
+            <div class="tc-sub">우리 아이에게 보내는 편지</div>
+            <div class="tc-foot">MAEUM TODAK PRESS</div>
+          </div>
+        </div>
+        <div class="cx">
+          <div class="no">THEME 03</div>
+          <div class="style">Pastel landscape</div>
+          <h4>『나는 ___의 엄마(아빠)입니다』</h4>
+          <p>세상에 하나뿐인 부모의 편지이자 성장 기록</p>
+          <a href="#consult">이 테마로 상담하기 <span>→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════  상담 신청  ══════════════ -->
+  <section class="sec" id="consult">
+    <div class="sec-head"><div class="kicker">Consult · 상담 신청</div></div>
+    <h2>출판·제작 상담 신청</h2>
+    <p class="lead">아래를 남겨 주시면 마음토닥이 직접 연락드립니다. 상담과 출간 기획은 무료입니다.</p>
+
+    <div class="form-card" style="margin-top:15px;" id="formCard">
+      <form id="consultForm" name="story-consult" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="story-consult">
+        <p hidden><label>이 칸은 비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <p class="form-top">
+          인터뷰 비용은 <b>5만 원</b>입니다. (출간 결정 시 선택 패키지 잔금 결제)
+        </p>
+
+        <div class="fld">
+          <label for="cPackage">출간 방식 선택<i>*</i></label>
+          <select id="cPackage" name="package" required>
+            <option value="베이직 (원고 보유 · 10만 원~)">베이직 (원고 보유 · 10만 원~)</option>
+            <option value="스탠다드 (25만 원 · 인터뷰 최대 1시간)">스탠다드 (25만 원 · 인터뷰 최대 1시간)</option>
+            <option value="플러스 (35만 원 · 인터뷰 최대 2시간)">플러스 (35만 원 · 인터뷰 최대 2시간)</option>
+            <option value="프리미엄 (45만 원 · 인터뷰 최대 3시간)">프리미엄 (45만 원 · 인터뷰 최대 3시간)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="cBook">희망하는 책 테마<i>*</i></label>
+          <select id="cBook" name="book-type" required>
+            <option value="육아일기집">육아일기집</option>
+            <option value="수필집">수필집</option>
+            <option value="나는 ___의 엄마(아빠)입니다">나는 ___의 엄마(아빠)입니다</option>
+            <option value="기타">기타 · 상담하며 정하고 싶어요</option>
+          </select>
+        </div>
+        <div class="fld">
+          <div class="flab" id="lTone">원하는 책의 분위기·문체<i>*</i></div>
+          <div class="opts" role="radiogroup" aria-labelledby="lTone">
+            <label class="opt"><input type="radio" name="tone" value="따뜻하고 다정한 편지체"><span>따뜻하고 다정한 편지체</span></label>
+            <label class="opt"><input type="radio" name="tone" value="담백하고 차분한 에세이체"><span>담백하고 차분한 에세이체</span></label>
+            <label class="opt"><input type="radio" name="tone" value="솔직하고 편안한 대화체"><span>솔직하고 편안한 대화체</span></label>
+            <label class="opt"><input type="radio" name="tone" value="신앙·묵상이 담긴 고백체"><span>신앙·묵상이 담긴 고백체</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <div class="flab" id="lAuthor">저자 이름 표기 방식<i>*</i></div>
+          <div class="opts" role="radiogroup" aria-labelledby="lAuthor">
+            <label class="opt"><input type="radio" name="author-style" value="본명 사용"><span>본명 사용</span></label>
+            <label class="opt"><input type="radio" name="author-style" value="필명(예명) 사용"><span>필명(예명) 사용</span></label>
+            <label class="opt"><input type="radio" name="author-style" value="○○ 엄마(아빠) 형태"><span>‘○○ 엄마(아빠)’ 형태</span></label>
+            <label class="opt"><input type="radio" name="author-style" value="상담 시 결정"><span>상담 시 결정</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <div class="flab" id="lReader">가장 먼저 읽었으면 하는 독자<i>*</i></div>
+          <div class="opts" role="radiogroup" aria-labelledby="lReader">
+            <label class="opt"><input type="radio" name="target-reader" value="내 아이와 가족"><span>내 아이와 가족</span></label>
+            <label class="opt"><input type="radio" name="target-reader" value="나 자신(인생 기록)"><span>나 자신(인생 기록)</span></label>
+            <label class="opt"><input type="radio" name="target-reader" value="비슷한 고민·삶을 사는 독자들"><span>비슷한 고민·삶을 사는 독자들</span></label>
+            <label class="opt"><input type="radio" name="target-reader" value="신앙 공동체·주변 지인"><span>신앙 공동체·주변 지인</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <div class="flab" id="lMaterials">현재 가지고 있는 기록·자료<i>*</i></div>
+          <div class="opts" role="radiogroup" aria-labelledby="lMaterials">
+            <label class="opt"><input type="radio" name="materials" value="일기·메모·카톡·블로그 글이 있음"><span>일기·메모·카톡·블로그 글이 있음</span></label>
+            <label class="opt"><input type="radio" name="materials" value="사진 위주로 있음"><span>사진 위주로 있음</span></label>
+            <label class="opt"><input type="radio" name="materials" value="따로 없고 인터뷰로만 진행 희망"><span>따로 없고 인터뷰로만 진행 희망</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <div class="flab" id="lSlot">희망 Zoom 인터뷰 시간대<i>*</i></div>
+          <div class="opts" role="radiogroup" aria-labelledby="lSlot">
+            <label class="opt"><input type="radio" name="interview-slot" value="평일 밤 10시 이후"><span>평일 밤 10시 이후</span></label>
+            <label class="opt"><input type="radio" name="interview-slot" value="토요일 오전"><span>토요일 오전</span></label>
+            <label class="opt"><input type="radio" name="interview-slot" value="일요일 오후"><span>일요일 오후</span></label>
+            <label class="opt"><input type="radio" name="interview-slot" value="원고 보유(베이직 · 인터뷰 없음) / 별도 협의"><span>원고 보유(베이직 · 인터뷰 없음) / 별도 협의</span></label>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="cName">이름<i>*</i></label>
+          <input type="text" id="cName" name="name" required autocomplete="name" placeholder="성함을 적어 주세요">
+        </div>
+        <div class="fld">
+          <label for="cAge">나이<i>*</i></label>
+          <input type="text" id="cAge" name="age" required inputmode="numeric" placeholder="예: 45">
+        </div>
+        <div class="fld">
+          <label for="cJob">현재 하시는 일<i>*</i></label>
+          <input type="text" id="cJob" name="job" required placeholder="예: 주부, 회사원, 자영업">
+        </div>
+        <div class="fld">
+          <label for="cContact">연락처 또는 이메일<i>*</i></label>
+          <input type="text" id="cContact" name="contact" required autocomplete="tel" placeholder="010-0000-0000 또는 메일 주소">
+        </div>
+        <div class="fld">
+          <label for="cEvents">인생에서 가장 기억에 남는 사건 5가지<i>*</i></label>
+          <textarea id="cEvents" name="events" required style="min-height:104px;" placeholder="다섯 가지만 편하게 적어 주세요. 인터뷰에서 이 이야기부터 시작합니다."></textarea>
+        </div>
+        <div class="fld">
+          <label for="cReason">책을 만들고 싶은 이유<i>*</i></label>
+          <textarea id="cReason" name="reason" required placeholder="누구에게, 어떤 마음으로 남기고 싶으신가요?"></textarea>
+        </div>
+        <div class="fld">
+          <label for="cMemo">기타 궁금한 점 <span style="font-weight:500;color:#A2947F;">(선택)</span></label>
+          <textarea id="cMemo" name="memo" placeholder="비용·일정·종이책 등 궁금하신 점을 편하게 적어 주세요."></textarea>
+        </div>
+
+        <button class="btn-submit" type="submit" id="cSubmit">상담 신청 보내기</button>
+        <p class="fnote">
+          남겨 주신 연락처는 상담 안내에만 사용합니다.<br>
+          급하시면 <a href="mailto:goodbooksedu2026@gmail.com">goodbooksedu2026@gmail.com</a> 으로 바로 보내셔도 됩니다.
+        </p>
+        <div class="form-err" id="cErr" hidden></div>
+      </form>
+
+      <div class="done" id="cDone" hidden>
+        <div class="mark">✓</div>
+        <h3>신청서가 접수되었습니다</h3>
+
+        <div class="paybox">
+          <div class="paybox-h">인터뷰 일정 확정 안내</div>
+          <p>인터뷰 일정 확정을 위해 아래 계좌로 인터뷰 비용(5만 원)을 입금해 주세요.</p>
+          <div class="acct"><span class="nw">신한은행 <b>110-516-687712</b></span><span class="sep"> · </span><br class="acctbr"><span class="nw">예금주 김은영(스토어1900)</span></div>
+          <p class="paynote">입금 후 입금 확인이 되시면 인터뷰 자동 확정입니다. 멋진 나만의 책으로의 출간! 기대하세요♡</p>
+        </div>
+        <a class="btn-submit" style="display:block; text-decoration:none; margin-top:16px;" href="index.html">마음토닥 서점 둘러보기</a>
+        <button class="again" type="button" id="cAgain">한 번 더 신청하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════  자주 묻는 질문  ══════════════ -->
+  <section class="sec" id="faq">
+    <div class="sec-head"><div class="kicker">Q&amp;A · 자주 묻는 질문</div></div>
+    <h2>자주 묻는 질문</h2>
+
+    <div class="faq" style="margin-top:15px;">
+      <details>
+        <summary><span class="q">Q</span>글을 써본 경험이 없어도 되나요?</summary>
+        <div class="a">네, 괜찮습니다. 책을 써본 경험이 없어도 됩니다. 인터뷰로 이야기를 들려주시면 마음토닥이 내용을 정리하고 구성해 원고를 씁니다. 써 두신 일기·메모가 있다면 그것을 살려 베이직으로 진행할 수도 있습니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>인터뷰는 어떻게 진행되나요?</summary>
+        <div class="a">Zoom으로 진행합니다. 미리 보내 드린 질문지를 바탕으로 친구에게 이야기하듯 편하게 답해 주시면 됩니다. 인터뷰 내용은 원고 작성을 위해서만 쓰고, 동의를 받은 뒤 녹화합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>인터뷰만 진행하고 출간하지 않아도 되나요?</summary>
+        <div class="a">네, 가능합니다. 인터뷰 비용은 5만 원이고, 인터뷰 후 책의 방향과 구성을 보신 다음 출간 여부를 결정하실 수 있습니다. 출간을 결정하시면 선택하신 패키지의 나머지 제작비를 결제하시면 됩니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>원고 수정은 몇 번까지 가능한가요?</summary>
+        <div class="a">스탠다드·플러스는 1회, 프리미엄은 2회입니다. 사실 확인과 기존 내용의 수정은 가능하지만, 인터뷰에 없던 새 에피소드를 추가하거나 분량이 늘어나는 작업은 별도 협의가 필요합니다. 추가 작업이 필요할 때는 예상 비용을 먼저 안내드리고, 원하실 때만 진행합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">제작 기간은 얼마나 걸리나요?</span><span class="qtag">약 2주</span></summary>
+        <div class="a">인터뷰·원고 확정 후 <b>약 2주</b>입니다. 다만 원고 검토와 수정 일정에 따라 제작 기간이 달라질 수 있습니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>전자책은 어디서 팔리나요? 종이책은요?</summary>
+        <div class="a">전자책은 교보문고·YES24·알라딘 등 주요 온라인 서점에서 판매됩니다. 서점별 등록과 판매 시작 시점은 다를 수 있습니다. 출간은 전자책이 기본이고, 종이책은 참여자가 직접 제작·출판하실 수 있으며 필요한 과정을 안내해 드립니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>책 판매 수익은 어떻게 나누나요?</summary>
+        <div class="a">전자책 판매 수익은 참여자(저자) 70%, 출판사(도서출판 마음토닥) 30%로 배분합니다. 온라인 서점 유통 수수료를 제외한 정산금을 기준으로 합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>책 내용은 공개되나요?</summary>
+        <div class="a">네, 전자책은 온라인 서점에 출간되어 판매됩니다. SNS·유튜브 등으로 홍보할 때는 미리 동의를 받고 진행합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>누구나 신청할 수 있나요?</summary>
+        <div class="a">네. 육아일기집·수필집·『나는 ___의 엄마(아빠)입니다』 가운데 고르시거나, 기타로 남겨 주시면 상담하면서 정하면 됩니다. 남기고 싶은 이야기가 있다면 누구나 신청하실 수 있습니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="tail">
+    <img class="mark" src="assets/logo_mark.png" alt="">
+    <p>
+      도서출판 마음토닥 · Maeum Todak Press<br>
+      <a href="mailto:goodbooksedu2026@gmail.com">goodbooksedu2026@gmail.com</a> · <a href="index.html">마음토닥 서점</a><br>
+      © 2026 Maeum Todak Press
+    </p>
+    <p class="biz">스토어1900 (브랜드 도서출판 마음토닥) · 대표 김은영 · 사업자등록번호 188-35-00812<br>통신판매업신고 제2020-서울중랑-0752호</p>
+    <a class="top" href="#top">맨 위로 ↑</a>
+  </div>
+</main>
+
+<div class="bar" id="bar"><a href="#consult">✍️ 출판·제작 상담 신청하기</a></div>
+
+<script>
+(function(){
+  var form = document.getElementById('consultForm');
+  var card = document.getElementById('formCard');
+  var done = document.getElementById('cDone');
+  var err  = document.getElementById('cErr');
+  var btn  = document.getElementById('cSubmit');
+  var again= document.getElementById('cAgain');
+  var nameEl = document.getElementById('cName');
+  var contactEl = document.getElementById('cContact');
+  var reqs = [
+    ['radio','tone','원하는 책의 분위기·문체'],
+    ['radio','author-style','저자 이름 표기 방식'],
+    ['radio','target-reader','가장 먼저 읽었으면 하는 독자'],
+    ['radio','materials','현재 가지고 있는 기록·자료'],
+    ['radio','interview-slot','희망 Zoom 인터뷰 시간대'],
+    ['text','cName','이름'], ['text','cAge','나이'], ['text','cJob','현재 하시는 일'],
+    ['text','cContact','연락처 또는 이메일'], ['text','cEvents','인생에서 가장 기억에 남는 사건 5가지'],
+    ['text','cReason','책을 만들고 싶은 이유']
+  ];
+
+  function firstEmpty(){
+    for(var i=0;i<reqs.length;i++){
+      var kind = reqs[i][0], key = reqs[i][1], label = reqs[i][2];
+      if(kind === 'radio'){
+        var picked = form.querySelector('input[name="' + key + '"]:checked');
+        if(!picked){
+          var first = form.querySelector('input[name="' + key + '"]');
+          if(first) return {el:first, label:label, kind:kind};
+        }
+        continue;
+      }
+      var el = document.getElementById(key);
+      if(el && !el.value.trim()) return {el:el, label:label, kind:kind};
+    }
+    return null;
+  }
+
+  function showErr(msg){
+    err.hidden = false;
+    err.innerHTML = msg;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.hidden = true;
+    var empty = firstEmpty();
+    if(empty){
+      showErr('*표시한 ' + empty.label + ' 항목을 ' + (empty.kind === 'radio' ? '골라' : '적어') + ' 주세요.');
+      empty.el.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+
+    var body = new URLSearchParams(new FormData(form)).toString();
+    fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body
+    }).then(function(res){
+      if(!res.ok) throw new Error(res.status);
+      form.hidden = true;
+      done.hidden = false;
+      done.scrollIntoView({behavior:'smooth', block:'center'});
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = '상담 신청 보내기';
+      var d = new FormData(form);
+      var lines = [
+        '출간 방식: ' + (d.get('package')||''),
+        '책 테마: ' + (d.get('book-type')||''),
+        '책 분위기·문체: ' + (d.get('tone')||''),
+        '저자 이름 표기: ' + (d.get('author-style')||''),
+        '먼저 읽었으면 하는 독자: ' + (d.get('target-reader')||''),
+        '가지고 있는 기록·자료: ' + (d.get('materials')||''),
+        '희망 인터뷰 시간대: ' + (d.get('interview-slot')||''),
+        '이름: ' + (d.get('name')||''),
+        '나이: ' + (d.get('age')||''),
+        '현재 하시는 일: ' + (d.get('job')||''),
+        '연락처: ' + (d.get('contact')||''),
+        '인생에서 가장 기억에 남는 사건 5가지: ' + (d.get('events')||''),
+        '책을 만들고 싶은 이유: ' + (d.get('reason')||''),
+        '기타 궁금한 점: ' + (d.get('memo')||'')
+      ];
+      showErr('지금은 신청이 바로 전송되지 않았습니다. 아래 메일로 같은 내용을 보내 주시면 바로 챙기겠습니다.<br>'
+        + '<a href="mailto:goodbooksedu2026@gmail.com?subject=' + encodeURIComponent('나만의 책 출판 상담 신청')
+        + '&body=' + encodeURIComponent(lines.join('\n')) + '" style="color:#97432F;font-weight:700;">메일로 상담 신청하기 →</a>');
+    });
+  });
+
+  again.addEventListener('click', function(){
+    done.hidden = true;
+    form.hidden = false;
+    form.reset();
+    btn.disabled = false;
+    btn.textContent = '상담 신청 보내기';
+    form.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // 신청서가 화면 밖에 있을 때만 하단 상담 바로가기를 띄웁니다.
+  var bar = document.getElementById('bar');
+  function updBar(){
+    var r = card.getBoundingClientRect();
+    var inView = r.top < window.innerHeight * 0.9 && r.bottom > 0 && !card.hidden;
+    bar.classList.toggle('show', !inView && !form.hidden);
+  }
+  window.addEventListener('scroll', updBar, {passive:true});
+  window.addEventListener('resize', updBar);
+  updBar();
+})();
+</script>
+</body>
+</html>

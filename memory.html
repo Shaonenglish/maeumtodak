@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추억도서만들기 · 도서출판 마음토닥</title>
+<meta name="description" content="졸업·생일·각종 기념일에 사진 10장과 정보를 올리면 A5 16쪽 추억도서가 인쇄용 PDF로 자동 완성됩니다. 인쇄용 PDF 1~9권 권당 15,000원 · 10권 이상 권당 12,000원 · 실물 제본 인쇄본은 권당 20,000원 추가(배송비 별도).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE 따뜻하고 차분한 출판사 작업실 · IDEA 실로 엮는 소책자 · PICTURE 펼친 책 미리보기
+   COLOUR 크림 종이 #FDFAF3, 숲 초록 #2f5d4a, 노랑 별 #e9b949 · TYPE 고운바탕/고운돋움/나눔펜 · LAYOUT 입력 → 미리보기 → 인쇄 */
+:root{--bg:#FDFAF3;--paper:#fff;--ink:#22201c;--mute:#6f6a60;--line:#e6dfcf;--g:#2f5d4a;--g2:#e3ece6;--y:#e9b949;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif}
+a{color:var(--g)}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;margin:0}
+button,input,textarea,select{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.top img{height:30px;display:block}
+.top .brand{font-family:"Gowun Batang",serif;font-weight:700;text-decoration:none;color:var(--ink)}
+.top nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.top nav a{text-decoration:none;color:var(--ink);border-bottom:1px solid transparent;padding-bottom:2px}
+.top nav a:hover{color:var(--g);border-bottom-color:var(--g)}
+.top nav a[aria-current=page]{color:var(--g);font-weight:700;border-bottom-color:var(--g)}
+@media(max-width:640px){
+  .top{flex-wrap:wrap;row-gap:4px;padding:10px max(4vw,14px)}
+  .top img{height:26px}
+  .top nav{gap:12px;font-size:13px;width:100%;justify-content:flex-start}
+}
+.hero{padding:clamp(28px,5vw,64px) max(5vw,16px) 20px;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(30px,5vw,48px);text-wrap:balance}
+.hero p{color:var(--mute);max-width:660px;margin:12px 0 0}
+.plan{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:22px;max-width:780px}
+.plan div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:13px;text-align:center;line-height:1.3}
+.plan b{display:block;font-family:"Gowun Batang",serif;color:var(--g)}
+@media(max-width:600px){.plan{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hprice{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hprice div{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.hprice div b{font-family:"Gowun Batang",serif;color:var(--g);margin-right:7px}
+.hnote{font-size:13.5px;color:var(--mute);margin:10px 0 0;max-width:660px}
+</style>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/logo_h.png" alt="도서출판 마음토닥" onerror="this.replaceWith(document.createTextNode('도서출판 마음토닥'))"></a>
+  <nav><a href="index.html">홈</a><a href="memory.html" aria-current="page">추억도서만들기</a><a href="story.html">나만의 책 만들기</a><a href="index.html#contact">문의</a></nav>
+</header>
+<section class="hero">
+  <h1>추억도서만들기</h1>
+  <p>졸업·생일·각종 기념일에, 사진 10장과 간단한 정보만 올리면 짧은 시가 자동으로 붙은 16쪽 소책자가 인쇄용 PDF로 완성됩니다. 개인 한 권도, 단체로 여러 권도 만들 수 있어요.</p>
+  <div class="hprice">
+    <div><b>인쇄용 PDF · 1~9권</b>권당 15,000원</div>
+    <div><b>10권 이상</b>권당 12,000원</div>
+    <div><b>실물 인쇄본 (선택)</b>권당 +20,000원</div>
+  </div>
+  <p class="hnote">기본은 <b>인쇄용 PDF 파일</b>입니다. 실물 제본 인쇄본을 함께 받으시려면 권당 20,000원이 더해지고, 배송비는 별도로 안내드립니다. 미리보기까지는 무료이고, 입금이 확인되면 파일을 보내 드리거나 제작·발송합니다.</p>
+  <div class="plan">
+    <div><b>1</b>표지</div><div><b>2</b>주인공</div><div><b>3</b>축하 인사</div><div><b>4</b>부모님 편지</div>
+    <div><b>5–9</b>장면 5컷</div><div><b>10–14</b>흔적 5컷</div><div><b>15</b>선생님 편지</div><div><b>16</b>뒷표지</div>
+  </div>
+</section>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static!important}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.card h2{font-size:22px;margin-bottom:4px}
+.card .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+label,.lb{display:block;font-size:14px;color:var(--mute);margin:14px 0 4px}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink)}
+textarea{min-height:90px;resize:vertical;line-height:1.55}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--g);background:var(--paper);color:var(--g);cursor:pointer;display:inline-flex;align-items:center}
+.btn.main{background:var(--g);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{border-color:var(--g);background:var(--g2);color:var(--g);font-weight:700}
+.chips button:disabled{opacity:.4;cursor:default}
+.chips.t button{font-family:"Gowun Batang",serif}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fffdf8}
+.seg button{min-height:40px;padding:0 16px;border:0;background:none;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fffdf8;cursor:pointer}
+.tabs button[aria-current=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.face{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.face .pv{width:120px;height:150px;border-radius:60px/75px;border:1px dashed var(--line);background:#faf6ec center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center}
+.warn{font-size:14px;color:#8a5a00;background:#fdf3d6;border-radius:10px;padding:8px 12px;margin:6px 0 10px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;background:#fffdf8}
+.opt>label.ck{display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);font-size:16px;cursor:pointer}
+.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--g)}
+.opt .sub{font-size:13px;color:var(--mute);margin:4px 0 0 30px}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.photos{grid-template-columns:minmax(0,1fr)}}
+.ph{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffdf8}
+.ph h3{font-size:15px;font-family:"Gowun Dodum",sans-serif;color:var(--g);margin-bottom:8px}
+.ph .img{aspect-ratio:4/3;border-radius:8px;background:#f2ecdf center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:14px;cursor:pointer;border:1px dashed var(--line);margin:0}
+.ph textarea{min-height:84px;font-family:"Gowun Batang",serif;font-size:15px}
+.file{position:absolute;width:1px;height:1px;opacity:0}
+.status{font-size:14px;color:var(--mute);min-height:1.4em;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+<div>
+  <section class="card">
+    <h2>1. 어떤 책을 만들까요?</h2>
+    <p class="hint">한 번만 정하면 모든 책에 똑같이 들어갑니다.</p>
+    <span class="lb">기념일</span>
+    <div class="seg" id="occ"><button type="button" data-v="grad">졸업</button><button type="button" data-v="bday">생일</button><button type="button" data-v="etc">기념일</button></div>
+    <div id="occEtcBox" hidden><label for="occName">어떤 기념일인가요?</label><input type="text" id="occName" placeholder="예: 수료, 입학 1주년, 첫 영어 발표회"></div>
+    <span class="lb">만드는 형태</span>
+    <div class="seg" id="kind"><button type="button" data-v="one">개인 (한 권)</button><button type="button" data-v="group">단체 (여러 명)</button></div>
+    <div class="row">
+      <div><label for="acad">학원·기관 이름 (개인은 비워도 돼요)</label><input type="text" id="acad"></div>
+      <div><label for="year">날짜 또는 연도</label><input type="text" id="year"></div>
+    </div>
+    <span class="lb">책 제목</span>
+    <div class="chips t" id="titles"></div>
+    <label for="titleC">직접 입력 (쓰면 위 제목 대신 사용)</label><input type="text" id="titleC" placeholder="원하는 제목이 있으면 적어 주세요">
+    <label for="greet">3쪽 축하 인사말 (손글씨체로 인쇄, {이름}은 주인공 이름으로 바뀝니다)</label>
+    <textarea id="greet" style="min-height:180px"></textarea>
+    <label for="sign">인사말 서명</label><input type="text" id="sign" placeholder="예: 쏘윌아이영어학원 원장 김OO">
+  </section>
+
+  <section class="card">
+    <h2>2. 주인공 정보</h2>
+    <p class="hint" id="s2hint"></p>
+    <div id="groupBox">
+      <div class="tabs" id="tabs"></div>
+      <div class="btns" style="margin:0 0 4px"><button type="button" class="btn sm" id="addS">+ 학생 추가</button><button type="button" class="btn sm" id="delS">이 학생 삭제</button></div>
+    </div>
+    <div class="row">
+      <div><label for="sName">이름</label><input type="text" id="sName" data-k="name" placeholder="예: 박지우"></div>
+      <div><label for="sTeacher">담임 선생님 (선택)</label><input type="text" id="sTeacher" data-k="teacher" placeholder="예: Clara 선생님"></div>
+    </div>
+
+    <span class="lb">어울리는 수식어 고르기 (최대 3개, 시에 쓰입니다) <b id="modCnt" style="color:var(--g)"></b></span>
+    <div class="chips" id="mods"></div>
+
+    <span class="lb">표지 얼굴 사진 (자동으로 연필 스케치로 바뀝니다)</span>
+    <div class="warn">단체 사진은 쓸 수 없어요. 혼자 나온 얼굴 사진만 올려 주세요.</div>
+    <div class="face">
+      <div class="pv" id="facePv">사진 없음</div>
+      <div><label class="btn sm" for="faceIn" style="margin:0">얼굴 사진 올리기</label><input class="file" type="file" accept="image/*" id="faceIn"></div>
+    </div>
+
+    <div class="opt">
+      <label class="ck"><input type="checkbox" id="useParent">학부모 축하 편지 넣기 (4쪽)</label>
+      <p class="sub">선택하지 않으면 4쪽은 올린 사진을 모아 보여 주는 사진 페이지로 채워집니다.</p>
+      <div id="parentBox" hidden><label for="sParent">학부모 편지</label><textarea id="sParent" data-k="parent" style="min-height:160px" placeholder="부모님께 받은 편지를 옮겨 적어 주세요."></textarea></div>
+    </div>
+    <div class="opt">
+      <label class="ck"><input type="checkbox" id="useTeacher">담임 선생님 편지 넣기 (15쪽)</label>
+      <p class="sub">선택하지 않으면 축하와 응원의 짧은 글이 자동으로 들어갑니다.</p>
+      <div id="teacherBox" hidden><label for="sTMsg">선생님 편지</label><textarea id="sTMsg" data-k="tmsg" style="min-height:140px"></textarea></div>
+      <div id="cheerBox"><label for="sCheer">자동 응원 글 (고쳐 써도 돼요)</label><textarea id="sCheer" data-k="cheer" style="min-height:110px;font-family:'Gowun Batang',serif"></textarea>
+        <div class="btns" style="margin-top:6px"><button type="button" class="btn sm" id="reCheer">다시 짓기</button></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 사진 10컷</h2>
+    <p class="hint">사진을 올리면 짧은 시가 자동으로 지어집니다. 한 줄 메모를 쓰고 ‘다시 짓기’를 누르면 메모가 시에 들어가고, 글은 직접 고쳐도 됩니다.</p>
+    <div class="photos" id="photos"></div>
+  </section>
+</div>
+
+<aside class="side" style="position:sticky;top:76px">
+  <section class="card">
+    <h2>미리보기 · 인쇄</h2>
+    <p class="hint">A5 16쪽(4배수). 소책자 배열을 고르면 A4 가로 한 장에 2쪽씩, 반으로 접어 엮는 순서로 나갑니다.</p>
+    <div class="price" id="priceBox">
+      <div class="prow"><span>인쇄용 PDF · 1~9권</span><b>권당 15,000원</b></div>
+      <div class="prow"><span>인쇄용 PDF · 10권 이상</span><b>권당 12,000원</b></div>
+      <div class="prow"><span>실물 제본 인쇄본 (선택)</span><b>권당 +20,000원</b></div>
+      <div class="prow"><span>배송비</span><b>별도</b></div>
+      <span class="lb" style="margin-top:10px">수령 방식</span>
+      <div class="seg" id="deliv" style="display:flex;width:100%">
+        <button type="button" data-v="pdf" style="flex:1">인쇄용 PDF</button><button type="button" data-v="print" style="flex:1">실물 인쇄본</button>
+      </div>
+      <div class="pnow" id="priceNow"></div>
+    </div>
+    <label for="mode">인쇄 방식</label>
+    <select id="mode"><option value="a5">낱장 A5 16쪽 (인쇄소에 맡길 때)</option><option value="booklet">소책자 배열 A4 가로 (프린터 양면 출력)</option><option value="bleed3">인쇄소용 · 재단 여분 사방 3mm (154×216mm)</option><option value="bleed5">인쇄소용 · 재단 여분 사방 5mm (158×220mm)</option></select>
+    <p class="hint" style="margin:8px 0 0">인쇄소용은 표지 색이 재단선 바깥까지 이어지게 만들어요. 인쇄소가 요구하는 여분 크기에 맞춰 고르세요.</p>
+    <div class="btns">
+      <button type="button" class="btn main" id="printOne">이 책 인쇄 / PDF 저장</button>
+      <button type="button" class="btn" id="printAll">전체 학생 한꺼번에</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">인쇄·PDF 저장을 누르면 <b>현금송금 · 현금영수증 주문 신청</b> 창이 열립니다. 입금이 확인되면 인쇄용 PDF(또는 제본본)를 보내 드립니다.</p>
+    <div class="btns">
+      <button type="button" class="btn sm" id="exp">작업 파일 저장</button>
+      <label class="btn sm" for="impIn" style="margin:0">작업 파일 불러오기</label><input class="file" type="file" accept=".json,application/json" id="impIn">
+    </div>
+    <div class="opline">
+      <button type="button" class="link" id="opBtn">제작자용 인쇄</button>
+      <span id="opBox" hidden><input type="password" id="opCode" placeholder="코드" aria-label="제작자 코드" autocomplete="off"><button type="button" class="btn sm" id="opGo">확인</button></span>
+      <span id="opState"></span>
+    </div>
+    <p class="status" id="status"></p>
+    <div id="preview" class="preview"></div>
+  </section>
+</aside>
+</main>
+
+<style>
+.preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;max-height:70vh;overflow:auto;padding:4px}
+.pw{position:relative;aspect-ratio:148/210;overflow:hidden;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.pw .pg{position:absolute;top:0;left:0;transform-origin:0 0}
+.pw span.no{position:absolute;right:4px;bottom:2px;font-size:11px;color:#999}
+/* ---- 책 페이지 (mm 단위, 인쇄와 동일) ---- */
+.pg{width:148mm;height:210mm;background:#fff;color:#2a2722;position:relative;overflow:hidden;font-family:"Gowun Batang",serif}
+.pg .pn{position:absolute;bottom:8mm;left:0;right:0;text-align:center;font-size:8pt;color:#a49c8c;font-family:"Gowun Dodum",sans-serif}
+.pg .ch{position:absolute;top:10mm;left:14mm;font-size:8pt;color:#2f5d4a;font-family:"Gowun Dodum",sans-serif}
+.cover{background:#2f5d4a;color:#fdfaf3;display:flex;flex-direction:column;align-items:center;padding:20mm 14mm 16mm;text-align:center}
+.cover .t{font-size:30pt;font-weight:700;line-height:1.15;margin-top:8mm;text-wrap:balance}
+.cover .sub{font-size:12pt;margin-top:5mm;opacity:.9}
+.cover .oval{width:78mm;height:96mm;border-radius:50%;background:#fdfaf3 center/cover no-repeat;margin-top:12mm;border:2.2mm solid #e9b949}
+.cover .bot{margin-top:auto;font-size:9pt;font-family:"Gowun Dodum",sans-serif;opacity:.85}
+.prof{padding:26mm 16mm}
+.prof .big{font-size:30pt;font-weight:700;margin-top:4mm}
+.prof .mods{display:flex;flex-wrap:wrap;gap:3mm;margin-top:7mm}
+.prof .mods span{border:.4mm solid #2f5d4a;color:#2f5d4a;border-radius:10mm;padding:1.5mm 4.5mm;font-size:10.5pt}
+.prof dl{margin:10mm 0 0;font-size:10.5pt;display:grid;grid-template-columns:28mm 1fr;gap:3mm 4mm}
+.prof dt{color:#8a8374;font-family:"Gowun Dodum",sans-serif}
+.prof dd{margin:0}
+.prof .toc{margin-top:14mm;border-top:.3mm solid #e6dfcf;padding-top:6mm;font-size:10pt}
+.prof .toc div{display:flex;justify-content:space-between;padding:1.6mm 0;border-bottom:.2mm dotted #d9d0bd}
+.letter{padding:22mm 16mm 18mm}
+.letter h3{font-size:13pt;color:#2f5d4a;font-weight:700}
+.letter .hand{font-family:"Nanum Pen Script",cursive;font-size:17pt;line-height:1.45;margin-top:6mm;white-space:pre-wrap;word-break:keep-all}
+.letter .sign{text-align:right;font-family:"Nanum Pen Script",cursive;font-size:18pt;margin-top:6mm}
+.letter.parent{background:#fbf5e6}
+.letter .cheer{font-size:13pt;line-height:1.85;margin-top:10mm;white-space:pre-wrap;word-break:keep-all}
+.collage{padding:20mm 12mm 16mm}
+.collage h3{font-size:13pt;color:#2f5d4a;font-weight:700;margin-bottom:6mm}
+.collage .grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:62mm;gap:3mm}
+.collage .grid div{background:#f2ecdf center/cover no-repeat;border-radius:1.5mm}
+.collage .grid div:nth-child(1){grid-column:span 2;grid-row:span 1}
+.photo{padding:20mm 14mm 16mm;display:flex;flex-direction:column}
+.photo .fr{height:112mm;background:#f2ecdf center/cover no-repeat;border-radius:2mm}
+.photo.study .fr{transform:rotate(-1.2deg);box-shadow:0 1mm 2.5mm rgba(0,0,0,.18);border:2.5mm solid #fff}
+.photo .memo{font-size:8.5pt;color:#8a8374;font-family:"Gowun Dodum",sans-serif;margin-top:4mm}
+.photo .poem{font-size:12pt;line-height:1.75;margin-top:6mm;white-space:pre-wrap;word-break:keep-all}
+.photo.open .opener{font-size:15pt;font-weight:700;color:#2f5d4a;margin-bottom:5mm}
+.future{margin-top:8mm;border-top:.3mm solid #e6dfcf;padding-top:5mm}
+.future .ln{border-bottom:.3mm solid #e6dfcf;height:9mm}
+.back{background:#2f5d4a;color:#fdfaf3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20mm}
+.back .t{font-size:18pt;font-weight:700}
+.back .m{margin-top:6mm;font-size:10pt;opacity:.85;font-family:"Gowun Dodum",sans-serif;line-height:1.8}
+.back .pub{position:absolute;bottom:14mm;font-size:8.5pt;opacity:.75;font-family:"Gowun Dodum",sans-serif}
+/* ---- 인쇄 ---- */
+#printRoot{display:none}
+.sheet{width:297mm;height:210mm;display:flex;overflow:hidden}
+.bl{display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.bl .pg{flex:none}
+/* ---- 가격 · 주문 ---- */
+.price{border:1px solid var(--line);border-radius:12px;background:#fffdf8;padding:12px 14px;margin:0 0 14px}
+.price .prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mute);padding:2px 0}
+.price .prow b{font-family:"Gowun Batang",serif;font-size:15px;color:var(--g)}
+.price .pnow{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;line-height:1.55}
+.price .pnow b{color:var(--ink);font-weight:700}
+.price .tiny{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.hint b{color:var(--ink)}
+.opline{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.opline button.link{border:0;background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:12.5px;padding:0}
+.opline #opBox{display:inline-flex;gap:6px;align-items:center;margin-left:8px}
+.opline #opBox input{width:108px;padding:6px 8px;font-size:14px}
+.opline #opState{display:block;margin-top:4px;color:var(--g)}
+
+/* ---- 주문 모달 ---- */
+#orderModal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px}
+#orderModal .om-bg{position:absolute;inset:0;background:rgba(30,38,33,.55)}
+#orderModal .om-box{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:18px;width:100%;max-width:580px;max-height:92vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.35);padding:22px 22px 26px}
+#orderModal .om-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;line-height:1;color:var(--mute);cursor:pointer;padding:8px}
+#orderModal h2{font-size:22px;margin:0 0 6px;padding-right:30px}
+#orderModal h2,#orderModal .om-head p,.om-done h3,.om-done p{word-break:keep-all;overflow-wrap:anywhere}
+#orderModal .om-head p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
+.osum{margin:14px 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.osum>div{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;font-size:14px;border-bottom:1px solid var(--line)}
+.osum>div:last-child{border-bottom:0}
+.osum span{color:var(--mute)}
+.osum b{font-family:"Gowun Batang",serif}
+.osum .tot{background:var(--g2)}
+.osum .tot b{color:var(--g);font-size:17px}
+.acct{font-size:14px;background:#fff;border:1px dashed var(--g);border-radius:10px;padding:9px 12px;margin:0 0 4px;word-break:keep-all}
+.acct .sep{margin:0 4px;color:var(--mute)}
+@media(max-width:430px){.acct .sep{display:none}.acct span{display:block}}
+.radios{display:grid;gap:7px}
+.radios label{display:flex;gap:9px;align-items:center;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer;line-height:1.35}
+.radios label:has(input:checked){border-color:var(--g);background:var(--g2)}
+.radios input{width:18px;height:18px;flex:none;accent-color:var(--g)}
+.req{color:#b3411d;font-style:normal}
+.om-note{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.55}
+#omErr{background:#fdecea;color:#96270f;border-radius:10px;padding:9px 12px;font-size:14px;margin:12px 0 0}
+#omErr a{color:#96270f}
+#omSubmit{width:100%;justify-content:center;margin-top:16px;min-height:48px;font-size:16px}
+.om-done{text-align:center;padding:4px 0 0}
+.om-done .ck{width:52px;height:52px;border-radius:50%;background:var(--g2);color:var(--g);display:grid;place-items:center;font-size:26px;margin:4px auto 12px}
+.om-done h3{font-size:19px;margin:0 0 6px}
+.om-done p{font-size:14px;color:var(--mute);margin:0 auto;max-width:440px;line-height:1.65}
+.om-done p b{color:var(--ink)}
+.om-done .btns{justify-content:center;margin-top:16px}
+#printNotice{display:none;padding:24mm 18mm;font-family:"Gowun Dodum",sans-serif;font-size:12pt;line-height:1.85;color:#2a2722}
+#printNotice b{font-family:"Gowun Batang",serif;font-size:15pt;color:#2f5d4a}
+@media print{
+  body{background:#fff}
+  header.top,.hero,main.wrap,#orderModal,#printNotice{display:none!important}
+  html.mt-printing #printRoot{display:block}
+  .bl .pg{break-after:auto}
+  .pg,.sheet,.bl{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html:not(.mt-printing) body>*{display:none!important}
+  html:not(.mt-printing) #printNotice{display:block!important}
+}
+</style>
+<div id="printNotice">
+  <b>추억도서만들기 · 인쇄 안내</b><br><br>
+  미리보기까지는 무료입니다. 인쇄용 PDF는 <b>현금송금 · 주문 신청</b> 후 입금이 확인되면 보내 드립니다.<br><br>
+  사이트로 돌아가 <b>[이 책 인쇄 / PDF 저장]</b> 버튼을 눌러 주문을 접수해 주세요.<br><br>
+  신한은행 110-516-687712 · 예금주 김은영(스토어1900)
+</div>
+
+<!-- 주문(현금송금) 모달 -->
+<div id="orderModal" hidden>
+  <div class="om-bg" data-close="1"></div>
+  <div class="om-box" role="dialog" aria-modal="true" aria-labelledby="omTitle">
+    <button type="button" class="om-x" data-close="1" aria-label="닫기">✕</button>
+    <div class="om-head">
+      <h2 id="omTitle">현금송금 · 주문 신청</h2>
+      <p id="omLead">미리보기까지는 무료입니다. 주문을 접수하고 아래 계좌로 입금해 주시면, 입금 확인 후 인쇄용 PDF(또는 제본본)를 보내 드립니다.</p>
+    </div>
+    <div class="osum" id="omSum">
+      <div><span>구분</span><b id="omKind">개인 1권</b></div>
+      <div><span>수령 방식</span><b id="omDeliv">인쇄용 PDF</b></div>
+      <div><span>적용 단가</span><b id="omUnit">15,000원</b></div>
+      <div class="tot"><span>총 입금액</span><b id="omTotal">15,000원</b></div>
+    </div>
+    <p class="om-note" id="omShipNote" hidden>실물 인쇄본은 권당 20,000원이 더해진 금액이고, 배송비는 입금 확인 후 별도로 안내드립니다.</p>
+    <div class="acct" id="omAcct"><span>신한은행 110-516-687712</span><span class="sep">·</span><span>예금주 김은영(스토어1900)</span></div>
+
+    <form id="orderForm" name="memory-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="memory-order">
+      <p hidden><label>이 칸은 비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="scope" id="fScope">
+      <input type="hidden" name="qty" id="fQty">
+      <input type="hidden" name="unit-price" id="fUnit">
+      <input type="hidden" name="total" id="fTotal">
+      <textarea name="work-summary" id="fSummary" hidden></textarea>
+
+      <label for="depositor">입금자명 <i class="req">*</i></label>
+      <input type="text" id="depositor" name="depositor" placeholder="입금하실 분 이름" autocomplete="name">
+
+      <label for="contact">연락처 (이메일 또는 휴대폰) <i class="req">*</i></label>
+      <input type="text" id="contact" name="contact" placeholder="예: 010-0000-0000 또는 me@mail.com">
+
+      <span class="lb">현금영수증 발급 <i class="req">*</i></span>
+      <div class="radios">
+        <label><input type="radio" name="cash-receipt" value="발급 안 함"><span>발급 안 함</span></label>
+        <label><input type="radio" name="cash-receipt" value="개인 소득공제용 (휴대폰번호)"><span>개인 소득공제용 · 휴대폰번호</span></label>
+        <label><input type="radio" name="cash-receipt" value="사업자 지출증빙용 (사업자번호)"><span>사업자 지출증빙용 · 사업자번호</span></label>
+      </div>
+      <div id="receiptBox" hidden>
+        <label for="receiptNo">현금영수증 번호</label>
+        <input type="text" id="receiptNo" name="receipt-no" inputmode="numeric" placeholder="휴대폰번호 숫자만">
+      </div>
+
+      <span class="lb">수령 방식 <i class="req">*</i></span>
+      <div class="radios">
+        <label><input type="radio" name="delivery" value="인쇄용 PDF 이메일 수령" data-v="pdf" checked><span>인쇄용 PDF 이메일 수령 (기본)</span></label>
+        <label><input type="radio" name="delivery" value="실물 제본 인쇄본 배송" data-v="print"><span>실물 제본 인쇄본 배송 <b style="color:var(--g);white-space:nowrap">(+권당 20,000원)</b></span></label>
+      </div>
+      <div id="addrBox" hidden>
+        <label for="address">배송받으실 주소</label>
+        <input type="text" id="address" name="address" placeholder="받으실 주소와 받는 분">
+        <p class="om-note">실물 제본 인쇄본은 제작 일정과 배송비를 입금 확인 후 함께 안내드립니다.</p>
+      </div>
+
+      <label for="memo">요청사항 (선택)</label>
+      <textarea id="memo" name="memo" placeholder="예: 표지 사진을 조금 더 크게 넣어 주세요"></textarea>
+
+      <p id="omErr" hidden></p>
+      <button type="submit" class="btn main" id="omSubmit">주문 신청 보내기</button>
+      <p class="om-note" style="text-align:center;margin-top:8px">보내신 주문은 마음토닥 메일(<b>goodbooksedu2026@gmail.com</b>)로 접수됩니다.</p>
+    </form>
+
+    <div id="omDone" class="om-done" hidden>
+      <div class="ck">✓</div>
+      <h3>주문 및 현금영수증 신청이 접수되었습니다.</h3>
+      <p>입금 확인 후 인쇄·PDF 파일 제공(또는 제작)이 확정됩니다.</p>
+      <div class="osum" style="margin-top:14px;text-align:left">
+        <div><span>입금 계좌</span><b style="font-size:14px">신한은행 110-516-687712</b></div>
+        <div><span>예금주</span><b style="font-size:14px">김은영(스토어1900)</b></div>
+        <div><span>수령 방식</span><b style="font-size:14px" id="omDoneDeliv">인쇄용 PDF</b></div>
+        <div class="tot"><span>입금하실 금액</span><b id="omDoneTotal">15,000원</b></div>
+      </div>
+      <p class="om-note" id="omDoneShip" hidden>실물 인쇄본은 배송비가 별도입니다. 입금 확인 후 제작 일정과 배송비를 함께 안내드립니다.</p>
+      <p style="margin-top:12px"><b>작업 파일 저장(.json)</b> 버튼을 눌러 보관하시면 입금 확인 후 바로 제작·발송해 드립니다.<br>저장한 작업 파일을 goodbooksedu2026@gmail.com 으로 보내 주세요.</p>
+      <div class="btns">
+        <button type="button" class="btn main sm" id="omSave">작업 파일 저장(.json)</button>
+        <button type="button" class="btn sm" data-close="1">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="printRoot"></div>
+<style id="pageSize">@page{size:148mm 210mm;margin:0}</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODS=['씩씩한','웃음이 예쁜','끝까지 해내는','배려 깊은','호기심 많은','성실한','반짝이는','다정한','용기 있는','꿈이 큰'];
+const OCC={
+ grad:{w:'졸업',titles:['So Will I, So Did I','한 페이지씩 자란 나','Look How Far You’ve Come','새 학년, 새 출발'],
+  greet:`사랑하는 {이름}에게
+
+처음 학원 문을 열고 들어오던 날의 조금 긴장한 얼굴을 아직도 기억해요.
+단어 하나, 문장 하나를 쌓아 가던 시간들이 모여 오늘의 {이름}이 되었네요.
+
+어려운 문제 앞에서도 포기하지 않던 그 마음이면
+앞으로 어떤 길에서도 분명 잘 해낼 거예요.
+
+졸업을 진심으로 축하합니다.
+이제 새 학교, 새 학년도 우리 함께 차근차근 잘 준비해 보자꾸나!`,
+  cheer:['{부름},\n여기까지 걸어온 너에게 큰 박수를 보내.\n다음 문을 여는 손도 분명 씩씩할 거야.\n졸업 축하해!','끝은 언제나 새로운 시작이래.\n{부름}, 네가 쌓은 시간들이\n앞으로의 길을 환하게 비춰 줄 거야.\n졸업을 진심으로 축하해.','{키워드} {부름},\n새 학교, 새 학년도\n우리 함께 멋지게 준비해 보자.\n졸업 축하해!']},
+ bday:{w:'생일',titles:['오늘의 주인공','Happy Birthday, My Star','한 살 더 반짝이는 나','태어나 줘서 고마워'],
+  greet:`사랑하는 {이름}에게
+
+{이름}이 태어난 오늘은
+우리 모두에게도 특별한 날이에요.
+
+한 해 동안 더 키도 크고, 마음도 크고,
+웃음도 더 많아진 {이름}을 보면 참 뿌듯해요.
+
+생일을 진심으로 축하합니다.
+새로운 한 해도 지금처럼 빛나길 바라요.`,
+  cheer:['{부름},\n태어나 줘서 정말 고마워.\n올 한 해도 너답게, 신나게!\n생일 축하해!','한 살 더 자란 {부름},\n네가 웃으면 우리도 웃게 돼.\n오늘은 마음껏 주인공이 되렴.\n생일 축하해!','{키워드} {부름},\n너의 새 한 해를 응원할게.\n좋은 일이 가득하길!\n생일 축하해!']},
+ etc:{w:'기념일',titles:['우리의 특별한 날','오늘을 기억해','반짝이는 하루','함께라서 좋은 날'],
+  greet:`사랑하는 {이름}에게
+
+오늘처럼 특별한 날을
+{이름}과 함께할 수 있어 정말 기뻐요.
+
+지금까지 쌓아 온 시간들이 모여
+이렇게 멋진 하루가 되었네요.
+
+진심으로 축하합니다.
+앞으로의 날들도 늘 응원할게요.`,
+  cheer:['{부름},\n오늘의 너를 진심으로 축하해.\n앞으로도 지금처럼 멋지게!\n늘 응원할게.','특별한 오늘을 기억하자, {부름}.\n네가 걸어온 길이 자랑스러워.\n다음 걸음도 함께 응원할게.','{키워드} {부름},\n이 날을 함께해서 행복해.\n축하해, 그리고 고마워!']}};
+const eul=w=>w+(hasB(w)?'을':'를');
+const occW=()=>S.occ==='etc'?(S.occName.trim()||'기념일'):OCC[S.occ].w;
+const blankStudent=()=>({id:Date.now()+Math.random(),name:'',teacher:'',mods:[],parent:'',useParent:false,tmsg:'',useTeacher:false,cheer:'',cheerSeed:0,sketch:'',photos:Array.from({length:10},()=>({img:'',memo:'',text:'',seed:0}))});
+let S={occ:'grad',occName:'',kind:'group',acad:'쏘윌아이영어학원',year:'2027',title:OCC.grad.titles[0],titleC:'',greet:OCC.grad.greet,sign:'쏘윌아이영어학원 원장',mode:'a5',delivery:'pdf',cur:0,students:[blankStudent()]};
+
+/* ---------- 자동 글 ---------- */
+const hasB=w=>{const c=(w||'').trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0};
+const given=n=>{n=(n||'').trim();return n.length>=3&&/^[가-힣]+$/.test(n)?n.slice(1):n};
+const SCENE=[
+ '{부름},\n이 장면을 오래 기억할게.\n네가 웃던 오후, 모든 게 조금 더 밝았거든.',
+ '사진 속 너는 아직 모르겠지.\n이 평범한 하루가\n얼마나 반짝이고 있었는지.',
+ '{키워드} 너의 모습,\n한 장으로는 모자라서\n마음에 한 장 더 찍어 둘게.',
+ '함께 앉았던 자리,\n함께 웃었던 시간,\n그 한가운데엔 늘 네가 있었어.',
+ 'Hello로 시작해\nSee you로 끝나던 하루들.\n그 사이가 전부 너의 이야기야.',
+ '{부름}, 기억나?\n어려운 순간 앞에서도\n끝까지 손을 들던 너.',
+ '시간은 빨리 지나가도\n이 사진은 그대로 남아\n오늘의 너를 응원할 거야.'];
+const SCENE_M=['{메모}.\n그날의 {부름},\n웃음소리까지 이 사진에 다 담겼어.','{메모}.\n별것 아닌 듯한 그 순간이\n지금 보니 참 소중하다, {부름}.'];
+const STUDY=[
+ '지우고 또 쓴 자국,\n그건 실수가 아니라\n{부름}, 네가 자란 길이야.',
+ '빨간 줄이 많던 페이지도\n결국 너의 문장이 되었지.\nSo will I — 그리고 넌 해냈어.',
+ '한 줄 한 줄 꾹꾹 눌러 쓴\n{키워드} 너의 글씨.\n그 힘으로 어디든 갈 수 있어.',
+ '단어 하나를 외우던 밤들이\n모이고 모여 오늘이 되었어.\n{부름}, 정말 수고했어.',
+ '틀린 문제 옆 작은 별표는\n다시 보겠다는 약속이었지.\n그 약속을 지킨 네가 자랑스러워.',
+ '규칙은 어려웠지만\n이 노트는 너의 고집이었어.\n포기하지 않는 멋진 고집.',
+ '연필 끝이 닳은 만큼\n너의 생각도 자라났어.\n이 흔적이 그 증거야.'];
+const STUDY_M=['{메모}.\n이 흔적 하나에도\n{부름}, 너의 시간이 고스란히 있어.','{메모}.\n그때는 힘들었지만\n지금은 웃으며 볼 수 있지, {부름}?'];
+function fill(t,st,seed,memo){const g=given(st.name)||'친구',m=st.mods.length?st.mods:['반짝이는'];
+  return t.replace(/\{부름\}/g,g+(hasB(g)?'아':'야')).replace(/\{키워드\}/g,m[seed%m.length]).replace(/\{메모\}/g,memo||'')}
+function poem(st,i){const p=st.photos[i],study=i>=5,memo=(p.memo||'').trim().replace(/[.。]+$/,'');
+  const pool=memo?(study?STUDY_M:SCENE_M).concat(study?STUDY:SCENE):(study?STUDY:SCENE);
+  return fill(pool[(i*3+p.seed)%pool.length],st,i+p.seed,memo)}
+function cheer(st){const c=OCC[S.occ].cheer;return fill(c[st.cheerSeed%c.length],st,st.cheerSeed)}
+
+/* ---------- 이미지 ---------- */
+function loadImg(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}
+function shrink(im,max=1500){const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
+function blur(src,w,h,r){const out=new Float32Array(w*h),tmp=new Float32Array(w*h);
+  for(let y=0;y<h;y++){let s=0;for(let x=-r;x<=r;x++)s+=src[y*w+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){tmp[y*w+x]=s/(2*r+1);s+=src[y*w+Math.min(w-1,x+r+1)]-src[y*w+Math.max(0,x-r)]}}
+  for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=tmp[Math.min(h-1,Math.max(0,y))*w+x];for(let y=0;y<h;y++){out[y*w+x]=s/(2*r+1);s+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x]}}
+  return out}
+function sketch(im){const c=shrink(im,900),w=c.width,h=c.height,ctx=c.getContext('2d'),d=ctx.getImageData(0,0,w,h),px=d.data,g=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)g[i]=.299*px[i*4]+.587*px[i*4+1]+.114*px[i*4+2];
+  const inv=g.map(v=>255-v),r=Math.max(3,Math.round(w/90)),b=blur(blur(inv,w,h,r),w,h,r);
+  for(let i=0;i<w*h;i++){let v=b[i]>=254?255:Math.min(255,g[i]*255/(255-b[i]));v=Math.max(0,Math.min(255,255-Math.pow((255-v)/255,.8)*255*1.15));px[i*4]=v;px[i*4+1]=v*.99;px[i*4+2]=v*.96;px[i*4+3]=255}
+  ctx.putImageData(d,0,0);return c.toDataURL('image/jpeg',.9)}
+
+/* ---------- 저장 (IndexedDB) ---------- */
+let db=null;
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('mt-grad',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{db&&db.transaction('p','readwrite').objectStore('p').put(S,'proj')}catch(e){}},600)}
+function load(){return new Promise(r=>{try{const q=db.transaction('p').objectStore('p').get('proj');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})}
+function upgrade(d){const b=blankStudent();d.students=(d.students||[]).map(s=>{s={...b,...s};if(!Array.isArray(s.mods))s.mods=(s.keys||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean).slice(0,3);return s});
+  return {...S,...d,occ:d.occ||'grad',kind:d.kind||'group',sign:d.sign??((d.acad||'')+' 원장 '+(d.dir||'')).trim()}}
+
+/* ---------- 책 페이지 ---------- */
+const br=s=>esc(s).replace(/\n/g,'<br>');
+const bg=u=>u?`background-image:url('${u}')`:'';
+const title=()=>S.titleC.trim()||S.title;
+function pages(st){const nm=st.name||'이름',g=given(st.name)||'이름',w=occW(),P=[];
+  const imgs=st.photos.map(p=>p.img).filter(Boolean);
+  P.push(`<div class="pg cover"><div style="font-size:9pt;font-family:'Gowun Dodum';opacity:.8">${esc([S.acad,w+' 기념'].filter(Boolean).join(' '))}</div><div class="t">${esc(title())}</div><div class="sub">${esc(nm)}의 ${esc(w)} 이야기</div><div class="oval" style="${bg(st.sketch)}"></div><div class="bot">${esc([S.year,S.acad].filter(Boolean).join(' · '))}</div></div>`);
+  P.push(`<div class="pg prof"><div class="ch">이 책의 주인공</div><div class="big">${esc(nm)}</div>${st.mods.length?`<div class="mods">${st.mods.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}
+   <dl>${st.teacher?`<dt>담임 선생님</dt><dd>${esc(st.teacher)}</dd>`:''}<dt>${esc(w)}</dt><dd>${esc([S.year,S.acad].filter(Boolean).join(' '))}</dd></dl>
+   <div class="toc"><div><span>축하 인사</span><span>3</span></div><div><span>${st.useParent?'부모님의 편지':'사진으로 보는 우리'}</span><span>4</span></div><div><span>1장 · 우리가 함께한 장면</span><span>5</span></div><div><span>2장 · 내가 남긴 흔적</span><span>10</span></div><div><span>${st.useTeacher?'선생님의 편지':'축하와 응원의 한마디'}</span><span>15</span></div></div><div class="pn">2</div></div>`);
+  P.push(`<div class="pg letter"><h3>${esc(eul(w))} 축하합니다</h3><div class="hand">${br(S.greet.replace(/\{이름\}/g,g))}</div><div class="sign">${esc(S.sign)}</div><div class="pn">3</div></div>`);
+  if(st.useParent)P.push(`<div class="pg letter parent"><h3>${esc(g)}에게, 부모님이</h3><div class="hand">${br(st.parent)}</div><div class="pn">4</div></div>`);
+  else{const pick=[0,5,1,6,2].map(i=>st.photos[i].img).filter(Boolean),fillers=imgs.filter(x=>!pick.includes(x)),c=pick.concat(fillers).slice(0,5);
+    P.push(`<div class="pg collage"><h3>사진으로 보는 우리</h3><div class="grid">${[0,1,2,3,4].map(k=>`<div style="${bg(c[k])}"></div>`).join('')}</div><div class="pn">4</div></div>`)}
+  st.photos.forEach((p,i)=>{const study=i>=5,first=i===0||i===5;
+    P.push(`<div class="pg photo ${study?'study':''} ${first?'open':''}"><div class="ch">${study?'2장 · 내가 남긴 흔적':'1장 · 우리가 함께한 장면'}</div>${first?`<div class="opener">${study?'내가 남긴 흔적':'우리가 함께한 장면'}</div>`:''}<div class="fr" style="${bg(p.img)}${first?';height:100mm':''}"></div>${p.memo?`<div class="memo">${esc(p.memo)}</div>`:''}<div class="poem">${br(p.text)}</div><div class="pn">${i+5}</div></div>`)});
+  P.push(st.useTeacher
+   ?`<div class="pg letter"><h3>선생님의 편지</h3><div class="hand" style="font-size:16pt">${br(st.tmsg)}</div><div class="sign">${esc(st.teacher)}</div><div class="future"><div style="font-size:9.5pt;color:#2f5d4a">미래의 나에게 한 줄</div><div class="ln"></div><div class="ln"></div></div><div class="pn">15</div></div>`
+   :`<div class="pg letter"><h3>축하와 응원의 한마디</h3><div class="cheer">${br(st.cheer||cheer(st))}</div><div class="future" style="margin-top:16mm"><div style="font-size:9.5pt;color:#2f5d4a">미래의 나에게 한 줄</div><div class="ln"></div><div class="ln"></div></div><div class="pn">15</div></div>`);
+  P.push(`<div class="pg back"><div class="t">${esc(title())}</div><div class="m">${esc(nm)}의 ${esc(eul(w))} 축하하며${S.acad?'<br>'+esc(S.acad):''}</div><div class="pub">도서출판 마음토닥</div></div>`);
+  return P}
+function impose(P){const n=P.length,out=[];for(let i=0;i<n/2;i++){const [a,b]=i%2===0?[n-1-i,i]:[i,n-1-i];out.push(`<div class="sheet">${P[a]}${P[b]}</div>`)}return out}
+
+/* ---------- 화면 ---------- */
+const cur=()=>S.students[S.cur];
+const press=(box,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function renderTop(){press($('#occ'),S.occ);press($('#kind'),S.kind);$('#occEtcBox').hidden=S.occ!=='etc';
+  const T=OCC[S.occ].titles;if(!T.includes(S.title))S.title=T[0];
+  $('#titles').innerHTML=T.map(t=>`<button type="button" aria-pressed="${t===S.title}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  const grp=S.kind==='group';$('#groupBox').hidden=!grp;$('#printAll').hidden=!grp;
+  $('#s2hint').textContent=grp?'학생을 추가하고 각자 정보와 사진을 올려 주세요. 입력 내용은 이 기기 브라우저에 자동 저장됩니다.':'책 주인공의 정보와 사진을 올려 주세요. 입력 내용은 이 기기 브라우저에 자동 저장됩니다.'}
+function renderTabs(){$('#tabs').innerHTML=S.students.map((s,i)=>`<button type="button" data-i="${i}" aria-current="${i===S.cur}">${esc(s.name||('학생 '+(i+1)))}</button>`).join('')}
+function renderMods(){const st=cur(),full=st.mods.length>=3;$('#modCnt').textContent=`${st.mods.length}/3`;
+  $('#mods').innerHTML=MODS.map(m=>{const on=st.mods.includes(m);return `<button type="button" data-m="${esc(m)}" aria-pressed="${on}" ${full&&!on?'disabled':''}>${esc(m)}</button>`}).join('')}
+function renderOpts(){const st=cur();$('#useParent').checked=st.useParent;$('#parentBox').hidden=!st.useParent;$('#useTeacher').checked=st.useTeacher;$('#teacherBox').hidden=!st.useTeacher;$('#cheerBox').hidden=st.useTeacher;
+  if(!st.useTeacher&&!st.cheer){st.cheer=cheer(st)}$('#sCheer').value=st.cheer}
+function renderStudent(){const st=cur();document.querySelectorAll('[data-k]').forEach(el=>el.value=st[el.dataset.k]||'');
+  const pv=$('#facePv');pv.style.backgroundImage=st.sketch?`url('${st.sketch}')`:'';pv.textContent=st.sketch?'':'사진 없음';
+  renderMods();renderOpts();
+  $('#photos').innerHTML=st.photos.map((p,i)=>`<div class="ph"><h3>${i<5?'장면 '+(i+1):'흔적 '+(i-4)} · ${i+5}쪽</h3>
+   <label class="img" for="pi${i}" style="${bg(p.img)}">${p.img?'':'사진 올리기'}</label><input class="file" type="file" accept="image/*" id="pi${i}" data-pi="${i}">
+   <label for="pm${i}">한 줄 메모 (선택)</label><input type="text" id="pm${i}" data-pm="${i}" value="${esc(p.memo)}" placeholder="${i<5?'예: 할로윈 파티 날':'예: 세 번 고쳐 쓴 영작 노트'}">
+   <label for="pt${i}">사진 글</label><textarea id="pt${i}" data-pt="${i}">${esc(p.text)}</textarea>
+   <div class="btns" style="margin-top:6px"><button type="button" class="btn sm" data-re="${i}">다시 짓기</button></div></div>`).join('')}
+let prevT;function renderPreview(){clearTimeout(prevT);prevT=setTimeout(()=>{$('#preview').innerHTML=pages(cur()).map((h,i)=>`<div class="pw">${h}<span class="no">${i+1}</span></div>`).join('');fit()},150)}
+function fit(){document.querySelectorAll('.pw').forEach(w=>{const pg=w.querySelector('.pg');pg.style.transform=`scale(${w.clientWidth/pg.offsetWidth})`})}
+const ro=new ResizeObserver(fit);ro.observe($('#preview'));
+function renderAll(){['acad','year','titleC','greet','sign','occName'].forEach(k=>$('#'+k).value=S[k]||'');$('#mode').value=S.mode||'a5';renderTop();renderTabs();renderStudent();renderPrice();renderPreview()}
+const changed=()=>{save();renderPrice();renderPreview()};
+const msg=t=>$('#status').textContent=t;
+
+/* ---------- 가격 · 주문(현금송금) ---------- */
+const MODE_LABEL={a5:'낱장 A5 16쪽',booklet:'소책자 배열 A4 가로',bleed3:'인쇄소용 · 여분 3mm',bleed5:'인쇄소용 · 여분 5mm'};
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const PRINT_ADD=20000;
+const qtyNow=()=>S.kind==='one'?1:Math.max(1,S.students.length);
+const pdfUnitFor=q=>q>=10?12000:15000;
+const unitFor=(q,print)=>pdfUnitFor(q)+(print?PRINT_ADD:0);
+const isPrint=()=>S.delivery==='print';
+function renderPrice(){const q=qtyNow(),pr=isPrint(),u=unitFor(q,pr);
+  press($('#deliv'),pr?'print':'pdf');
+  $('#priceNow').innerHTML=`지금 주문 <b>${q}권</b> · ${pr?'실물 인쇄본 포함':'인쇄용 PDF'} · <span style="white-space:nowrap">권당 ${won(u)}</span> · <b style="white-space:nowrap">총 ${won(q*u)}</b>`
+   +(q>=10?'':'<span class="tiny">10권 이상이면 인쇄용 PDF 권당 12,000원입니다.</span>')
+   +(pr?'<span class="tiny">실물 인쇄본은 배송비가 별도입니다.</span>':'')}
+function modeLabel(){return MODE_LABEL[S.mode]||MODE_LABEL.a5}
+function workSummary(scope,q,u,pr){const names=S.students.map((s,i)=>s.name||('학생 '+(i+1)));
+  return ['주문 범위: '+(scope==='all'?'전체 학생':'현재 책 한 권'),
+    '권수: '+q+'권',
+    '수령 방식: '+(pr?'실물 제본 인쇄본 배송 (배송비 별도)':'인쇄용 PDF 이메일 수령'),
+    '단가: '+u+'원 (PDF '+pdfUnitFor(q)+'원'+(pr?' + 실물 인쇄 20,000원':'')+')',
+    '총액: '+(q*u)+'원'+(pr?' + 배송비 별도':''),
+    '만드는 형태: '+(S.kind==='one'?'개인':'단체'),
+    '기념일: '+occW(),'학원·기관: '+(S.acad||'-'),'날짜·연도: '+(S.year||'-'),
+    '책 제목: '+title(),'인쇄 방식: '+modeLabel(),'학생: '+names.join(', ')].join('\n')}
+let opOk=false,omScope='one';
+const orderQty=()=>omScope==='all'?Math.max(1,S.students.length):1;
+function syncOrder(){const q=orderQty();
+  const cr=$('#orderForm').querySelector('input[name="delivery"]:checked');
+  const pr=cr?cr.dataset.v==='print':isPrint(),u=unitFor(q,pr),tot=q*u;
+  $('#omKind').textContent=omScope==='all'?`단체 ${q}권`:'개인 1권';
+  $('#omDeliv').textContent=pr?'실물 인쇄본 (배송비 별도)':'인쇄용 PDF';
+  $('#omUnit').textContent=won(u);$('#omTotal').textContent=won(tot);$('#omDoneTotal').textContent=won(tot);
+  $('#omDoneDeliv').textContent=pr?'실물 인쇄본 (배송비 별도)':'인쇄용 PDF';
+  $('#omShipNote').hidden=!pr;$('#omDoneShip').hidden=!pr;
+  $('#fScope').value=omScope==='all'?'전체 학생':'한 권';$('#fQty').value=q;$('#fUnit').value=u;$('#fTotal').value=tot;
+  $('#fSummary').value=workSummary(omScope,q,u,pr);
+  $('#addrBox').hidden=!pr;
+}
+function openOrder(scope){
+  if(opOk){doPrint(scope==='all'?S.students:[cur()]);return}
+  omScope=scope;
+  const pr=isPrint();
+  $('#orderForm').querySelectorAll('input[name="delivery"]').forEach(r=>r.checked=(r.dataset.v===(pr?'print':'pdf')));
+  syncOrder();
+  $('#omErr').hidden=true;$('#omDone').hidden=true;$('#orderForm').hidden=false;
+  $('#omTitle').textContent='현금송금 · 주문 신청';$('#omLead').hidden=false;$('#omSum').hidden=false;$('#omAcct').hidden=false;
+  $('#orderModal').hidden=false;document.body.style.overflow='hidden';
+  setTimeout(()=>{const el=$('#depositor');if(el&&!$('#orderForm').hidden){try{el.focus()}catch(e){}}},80)}
+function closeOrder(){$('#orderModal').hidden=true;document.body.style.overflow=''}
+$('#orderModal').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeOrder()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#orderModal').hidden)closeOrder()});
+$('#orderForm').addEventListener('change',e=>{const t=e.target;
+  if(t.name==='cash-receipt'){const on=t.value!=='발급 안 함';$('#receiptBox').hidden=!on;
+    if(on)$('#receiptNo').placeholder=t.value.indexOf('사업자')>=0?'사업자등록번호 숫자만':'휴대폰번호 숫자만'}
+  if(t.name==='delivery'){S.delivery=t.dataset.v==='print'?'print':'pdf';syncOrder();save();renderPrice()}});
+$('#orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=$('#omErr'),btn=$('#omSubmit'),form=$('#orderForm');
+  const fail=m=>{err.textContent=m;err.hidden=false;msg('');try{err.scrollIntoView({block:'nearest'})}catch(_){}};
+  err.hidden=true;
+  const dep=$('#depositor').value.trim(),con=$('#contact').value.trim();
+  const cr=form.querySelector('input[name="cash-receipt"]:checked');
+  const dl=form.querySelector('input[name="delivery"]:checked');
+  const no=$('#receiptNo').value.trim(),addr=$('#address').value.trim();
+  if(!dep){fail('입금자명을 적어 주세요.');$('#depositor').focus();return}
+  if(!con){fail('연락처(이메일 또는 휴대폰)를 적어 주세요.');$('#contact').focus();return}
+  if(!cr){fail('현금영수증 발급 여부를 골라 주세요.');return}
+  if(cr.value!=='발급 안 함'&&!no){fail('현금영수증 발급 번호를 적어 주세요.');$('#receiptNo').focus();return}
+  if(dl&&dl.value==='실물 제본 배송'&&!addr){fail('배송받으실 주소를 적어 주세요.');$('#address').focus();return}
+  btn.disabled=true;btn.textContent='보내는 중…';
+  const body=new URLSearchParams(new FormData(form)).toString();
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body})
+   .then(res=>{if(!res.ok)throw new Error(res.status);
+     form.hidden=true;$('#omDone').hidden=false;
+     $('#omTitle').textContent='주문 접수 완료';$('#omLead').hidden=true;$('#omSum').hidden=true;$('#omAcct').hidden=true;
+     try{$('#omDone').scrollIntoView({block:'center'})}catch(_){}
+     msg('주문이 접수되었습니다. 입금 확인 후 제작·발송해 드립니다.');
+     btn.disabled=false;btn.textContent='주문 신청 보내기'})
+   .catch(()=>{btn.disabled=false;btn.textContent='주문 신청 보내기';
+     const d=new FormData(form);
+     const lines=['입금자명: '+(d.get('depositor')||''),'연락처: '+(d.get('contact')||''),
+       '현금영수증: '+(d.get('cash-receipt')||''),'현금영수증 번호: '+(d.get('receipt-no')||''),
+       '수령 방식: '+(d.get('delivery')||''),'주소: '+(d.get('address')||''),
+       '요청사항: '+(d.get('memo')||''),'','[작업 정보]',''+(d.get('work-summary')||'')].join('\n');
+     err.innerHTML='지금은 신청이 바로 전송되지 않았습니다. 아래 메일로 같은 내용을 보내 주시면 바로 챙기겠습니다.<br>'
+       +'<a href="mailto:goodbooksedu2026@gmail.com?subject='+encodeURIComponent('[마음토닥] 추억도서 주문 신청')
+       +'&body='+encodeURIComponent(lines)+'">메일로 주문 신청하기 →</a>';
+     err.hidden=false});
+});
+$('#omSave').onclick=()=>$('#exp').click();
+
+/* 제작자용 인쇄 — 주문받은 작업 파일(.json)을 불러와 바로 인쇄할 때 */
+const OP_HASH='33cd28e1bdb41a334cbcfff3b1fb071ecfe27e8e67a81cd45a656295b14b704d';
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function opOn(){opOk=true;try{sessionStorage.setItem('mt-op','1')}catch(e){}
+  $('#opBox').hidden=true;$('#opCode').value='';
+  $('#opState').textContent='제작자 인쇄가 열렸습니다. 인쇄·PDF 저장을 누르면 바로 인쇄됩니다.'}
+$('#opBtn').onclick=()=>{$('#opBox').hidden=!$('#opBox').hidden;if(!$('#opBox').hidden){try{$('#opCode').focus()}catch(e){}}};
+$('#opGo').onclick=async()=>{const v=$('#opCode').value.trim();if(!v)return;
+  try{if(await sha256(v)===OP_HASH)opOn();else msg('제작자 코드가 맞지 않습니다.')}
+  catch(e){msg('이 브라우저에서는 코드를 확인할 수 없습니다.')}};
+$('#opCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#opGo').click()}});
+try{if(sessionStorage.getItem('mt-op')==='1'){opOk=true;$('#opState').textContent='제작자 인쇄가 열려 있습니다.'}}catch(e){}
+
+['acad','year','titleC','greet','sign','occName'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=e.target.value;changed()}));
+$('#mode').addEventListener('change',e=>{S.mode=e.target.value;save()});
+$('#deliv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.delivery=b.dataset.v==='print'?'print':'pdf';save();renderPrice()});
+$('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.occ)return;
+  const wasDefault=Object.values(OCC).some(o=>o.greet===S.greet);S.occ=b.dataset.v;if(wasDefault){S.greet=OCC[S.occ].greet;$('#greet').value=S.greet}
+  S.students.forEach(s=>{if(!s.useTeacher)s.cheer=cheer(s)});renderTop();renderOpts();changed()});
+$('#kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.kind=b.dataset.v;renderTop();changed()});
+$('#titles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.title=b.dataset.t;renderTop();changed()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;renderTabs();renderStudent();renderPreview()});
+$('#addS').onclick=()=>{S.students.push(blankStudent());S.cur=S.students.length-1;renderTabs();renderStudent();changed();$('#sName').focus()};
+$('#delS').onclick=()=>{const b=$('#delS');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='정말 삭제할까요? 한 번 더 누르기';setTimeout(()=>{b.dataset.ok='';b.textContent='이 학생 삭제'},3000);return}
+  b.dataset.ok='';b.textContent='이 학생 삭제';S.students.splice(S.cur,1);if(!S.students.length)S.students.push(blankStudent());S.cur=Math.max(0,S.cur-1);renderTabs();renderStudent();changed()};
+const autoCheer=()=>{const st=cur();if(!st.useTeacher&&!st.cheerEdited){st.cheer=cheer(st);$('#sCheer').value=st.cheer}};
+document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{const st=cur(),k=el.dataset.k;st[k]=el.value;if(k==='cheer')st.cheerEdited=true;if(k==='name'){renderTabs();autoCheer()}changed()}));
+$('#mods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const st=cur(),m=b.dataset.m,i=st.mods.indexOf(m);
+  if(i>=0)st.mods.splice(i,1);else if(st.mods.length<3)st.mods.push(m);renderMods();autoCheer();changed()});
+$('#useParent').addEventListener('change',e=>{cur().useParent=e.target.checked;renderOpts();changed()});
+$('#useTeacher').addEventListener('change',e=>{cur().useTeacher=e.target.checked;renderOpts();changed()});
+$('#reCheer').onclick=()=>{const st=cur();st.cheerSeed++;st.cheerEdited=false;st.cheer=cheer(st);$('#sCheer').value=st.cheer;changed()};
+$('#faceIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;msg('스케치로 바꾸는 중…');try{const im=await loadImg(f);cur().sketch=sketch(im);renderStudent();changed();msg('표지 스케치 완성')}catch(err){msg('이 사진은 읽을 수 없어요. JPG나 PNG로 다시 올려 주세요.')}e.target.value=''});
+$('#photos').addEventListener('change',async e=>{const i=e.target.dataset.pi;if(i==null)return;const f=e.target.files[0];if(!f)return;msg('사진 넣는 중…');
+  try{const im=await loadImg(f),st=cur(),p=st.photos[i];p.img=shrink(im).toDataURL('image/jpeg',.86);if(!p.text.trim())p.text=poem(st,+i);renderStudent();changed();msg('')}catch(err){msg('이 사진은 읽을 수 없어요. JPG나 PNG로 다시 올려 주세요.')}});
+$('#photos').addEventListener('input',e=>{const t=e.target,st=cur();if(t.dataset.pm!=null)st.photos[t.dataset.pm].memo=t.value;else if(t.dataset.pt!=null)st.photos[t.dataset.pt].text=t.value;else return;changed()});
+$('#photos').addEventListener('click',e=>{const i=e.target.dataset.re;if(i==null)return;const st=cur(),p=st.photos[i];p.seed++;p.text=poem(st,+i);$('#pt'+i).value=p.text;changed()});
+
+function bleedWrap(P,b){return P.map(h=>{const c=/class="pg (cover|back)/.test(h)?'#2f5d4a':/class="pg letter parent/.test(h)?'#fbf5e6':'#fff';return `<div class="bl" style="width:${148+2*b}mm;height:${210+2*b}mm;background:${c}">${h}</div>`})}
+function doPrint(list){const m=S.mode||'a5',booklet=m==='booklet',b=m==='bleed3'?3:m==='bleed5'?5:0;
+  $('#pageSize').textContent=booklet?'@page{size:297mm 210mm;margin:0}':`@page{size:${148+2*b}mm ${210+2*b}mm;margin:0}`;
+  const html=list.map(st=>{const P=pages(st);return booklet?impose(P).join(''):b?bleedWrap(P,b).join(''):P.join('')}).join('');
+  $('#printRoot').innerHTML=html;
+  const imgs=[...html.matchAll(/url\('([^']+)'\)/g)].map(m=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=m[1]}));
+  msg('인쇄 준비 중…');Promise.all([document.fonts.ready,...imgs]).then(()=>{msg('');document.documentElement.classList.add('mt-printing');window.print()})}
+$('#printOne').onclick=()=>openOrder('one');
+$('#printAll').onclick=()=>openOrder('all');
+window.addEventListener('afterprint',()=>{$('#printRoot').innerHTML='';document.documentElement.classList.remove('mt-printing')});
+
+$('#exp').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`추억도서_${occW()}_${S.year||''}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);msg('작업 파일을 저장했어요. 다른 컴퓨터에서 불러오면 이어서 작업할 수 있어요.')};
+$('#impIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=upgrade(JSON.parse(await f.text()));if(!d.students.length)throw 0;
+  const keep=S.students.length===1&&!S.students[0].name?[]:S.students;S={...d,students:keep.concat(d.students),cur:keep.length};renderAll();save();msg(`${d.students.length}명을 불러왔어요.`)}catch(err){msg('작업 파일 형식이 아니에요.')}e.target.value=''});
+
+renderAll();
+openDB().then(async d=>{db=d;const p=db&&await load();if(p&&p.students){S=upgrade(p);S.cur=Math.min(p.cur||0,S.students.length-1);renderAll()}});
+}
+</script>
+</body>
+</html>
