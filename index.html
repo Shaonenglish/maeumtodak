@@ -1915,19 +1915,20 @@ section[id]{scroll-margin-top:92px;}
     submitBtn.disabled=true; submitBtn.textContent='보내는 중…';
 
     if(GH_PAGES){
-      var mailBody=mailBodyOf(no, c, name, dep);
-      var mailHref='mailto:'+MAIL_TO+'?subject='+encodeURIComponent('[주문] '+no+' '+name)+'&body='+encodeURIComponent(mailBody);
-      $('sucHead').textContent='주문서가 준비되었습니다';
-      $('sucLead').innerHTML='주문번호 <b>'+esc(no)+'</b><br>메일로 주문서를 보낸 뒤 아래 계좌로 <b>'+money(c.total)+'</b>을 입금해 주세요.';
-      $('sucNo').textContent=no;
-      $('sucTotal').textContent=money(c.total);
-      $('sucAmt').textContent=money(c.total);
-      $('sucDep').textContent=dep;
-      $('sucMailBtn').href=mailHref;
-      $('sucMailText').value=mailBody;
-      $('sucMail').hidden=false;
-      cdBody.classList.add('off'); cdSuccess.classList.add('on'); cdSuccess.scrollTop=0;
-      submitBtn.disabled=false; submitBtn.textContent=label;
+      try{
+        var mailBody=mailBodyOf(no, c, name, dep);
+        var mailHref='mailto:'+MAIL_TO+'?subject='+encodeURIComponent('[주문] '+no+' '+name)+'&body='+encodeURIComponent(mailBody);
+        $('sucHead').textContent='주문서가 준비되었습니다';
+        $('sucLead').innerHTML='주문번호 <b id="sucNo">'+esc(no)+'</b><br>메일로 주문서를 보낸 뒤 아래 계좌로 <b id="sucTotal">'+esc(money(c.total))+'</b>을 입금해 주세요.';
+        $('sucAmt').textContent=money(c.total);
+        $('sucDep').textContent=dep;
+        $('sucMailBtn').href=mailHref;
+        $('sucMailText').value=mailBody;
+        $('sucMail').hidden=false;
+        cdBody.classList.add('off'); cdSuccess.classList.add('on'); cdSuccess.scrollTop=0;
+      } finally {
+        submitBtn.disabled=false; submitBtn.textContent=label;
+      }
       return;
     }
 
