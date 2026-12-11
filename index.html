@@ -167,6 +167,8 @@ h1,h2,h3,h4,p{margin:0;}
 /* ─────────────────────────────  Section shell  ───────────────────────────── */
 section{position:relative;}
 section[id]{scroll-margin-top:92px;}
+/* 딥링크 앵커: 시리즈·권별 카드가 상단 고정 헤더에 가리지 않도록 */
+article.series[id],.pcard[id]{scroll-margin-top:96px;}
 .sec{padding:clamp(72px,8.5vw,118px) 0;}
 .h2{
   font-family:'SerifKR',serif; font-weight:700; color:var(--ink);
@@ -1026,7 +1028,7 @@ section[id]{scroll-margin-top:92px;}
       <div class="lineup-wrap reveal">
         <div class="mini-label"><h4>전 8권 · 표지에서 바로 담기</h4><span>전자책 PDF 11,000원 · 종이책 15,000원 · 카드결제는 스마트스토어</span></div>
         <div class="lineup">
-          <div class="pcard">
+          <div class="pcard" id="pil-1">
             <div class="book ar-cover"><img src="assets/covers/pil_01_cover.jpg" alt="1권 표지" loading="lazy"></div>
             <div class="pc-t"><b>1권 · 씨앗</b><span>저학년 한글</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1036,7 +1038,7 @@ section[id]{scroll-margin-top:92px;}
             </div>
             <div class="pc-opt"><span>종이책 <b>15,000원</b></span><button class="b-btn add" type="button" data-add="pil-1p">담기</button></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="pil-2">
             <div class="book ar-cover"><img src="assets/covers/pil_02_cover.jpg" alt="2권 표지" loading="lazy"></div>
             <div class="pc-t"><b>2권 · 씨앗</b><span>저학년 영어</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1046,7 +1048,7 @@ section[id]{scroll-margin-top:92px;}
             </div>
             <div class="pc-opt"><span>종이책 <b>15,000원</b></span><button class="b-btn add" type="button" data-add="pil-2p">담기</button></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="pil-3">
             <div class="book ar-cover"><img src="assets/covers/pil_03_cover.jpg" alt="3권 표지" loading="lazy"></div>
             <div class="pc-t"><b>3권 · 새싹</b><span>고학년 한글</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1056,7 +1058,7 @@ section[id]{scroll-margin-top:92px;}
             </div>
             <div class="pc-opt soon"><span>종이책 <b>15,000원</b> · 12월 중순 출시 예정</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="pil-4">
             <div class="book ar-cover"><img src="assets/covers/pil_04_cover.jpg" alt="4권 표지" loading="lazy"></div>
             <div class="pc-t"><b>4권 · 새싹</b><span>고학년 영어</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1066,7 +1068,7 @@ section[id]{scroll-margin-top:92px;}
             </div>
             <div class="pc-opt soon"><span>종이책 <b>15,000원</b> · 12월 중순 출시 예정</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="pil-5">
             <div class="book ar-cover"><img src="assets/covers/pil_05_cover.jpg" alt="5권 표지" loading="lazy"></div>
             <div class="pc-t"><b>5권 · 나무</b><span>중학 1단계 한글</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1076,7 +1078,7 @@ section[id]{scroll-margin-top:92px;}
             </div>
             <div class="pc-opt soon"><span>종이책 <b>15,000원</b> · 12월 중순 출시 예정</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="pil-6">
             <div class="book ar-cover"><img src="assets/covers/pil_06_cover.jpg" alt="6권 표지" loading="lazy"></div>
             <div class="pc-t"><b>6권 · 나무</b><span>중학 1단계 영어</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1086,7 +1088,7 @@ section[id]{scroll-margin-top:92px;}
             </div>
             <div class="pc-opt soon"><span>종이책 <b>15,000원</b> · 12월 중순 출시 예정</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="pil-7">
             <div class="book ar-cover"><img src="assets/covers/pil_07_cover.jpg" alt="7권 표지" loading="lazy"></div>
             <div class="pc-t"><b>7권 · 숲</b><span>중학 2단계 한글</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1096,7 +1098,7 @@ section[id]{scroll-margin-top:92px;}
             </div>
             <div class="pc-opt soon"><span>종이책 <b>15,000원</b> · 12월 중순 출시 예정</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="pil-8">
             <div class="book ar-cover"><img src="assets/covers/pil_08_cover.jpg" alt="8권 표지" loading="lazy"></div>
             <div class="pc-t"><b>8권 · 숲</b><span>중학 2단계 영어</span></div>
             <div class="pc-price"><b>11,000원</b><span>전자책 PDF</span></div>
@@ -1181,7 +1183,7 @@ section[id]{scroll-margin-top:92px;}
       <div class="lineup-wrap reveal">
         <div class="mini-label"><h4>전 5권 + 쓰기노트 · 표지에서 바로 담기</h4><span>Level 1–4 16,000원 · 속성 18,000원 · 쓰기노트 5,000 / 3,000원</span></div>
         <div class="lineup five">
-          <div class="pcard">
+          <div class="pcard" id="wp-l1">
             <div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="Level 1 표지" loading="lazy"></div>
             <div class="pc-t"><b>Level 1</b><span>알파벳 음가 A~Z</span></div>
             <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
@@ -1190,7 +1192,7 @@ section[id]{scroll-margin-top:92px;}
               <button class="b-btn order" type="button" data-order="wp-l1">바로 주문</button>
             </div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="wp-l2">
             <div class="book ar-wp"><img src="assets/covers/wp2_cover.jpg" alt="Level 2 표지" loading="lazy"></div>
             <div class="pc-t"><b>Level 2</b><span>단모음 · CVC</span></div>
             <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
@@ -1199,7 +1201,7 @@ section[id]{scroll-margin-top:92px;}
               <button class="b-btn order" type="button" data-order="wp-l2">바로 주문</button>
             </div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="wp-l3">
             <div class="book ar-wp"><img src="assets/covers/wp3_cover.jpg" alt="Level 3 표지" loading="lazy"></div>
             <div class="pc-t"><b>Level 3</b><span>장모음 · 이중모음</span></div>
             <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
@@ -1208,7 +1210,7 @@ section[id]{scroll-margin-top:92px;}
               <button class="b-btn order" type="button" data-order="wp-l3">바로 주문</button>
             </div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="wp-l4">
             <div class="book ar-wp"><img src="assets/covers/wp4_cover.jpg" alt="Level 4 표지" loading="lazy"></div>
             <div class="pc-t"><b>Level 4</b><span>이중자음</span></div>
             <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
@@ -1217,7 +1219,7 @@ section[id]{scroll-margin-top:92px;}
               <button class="b-btn order" type="button" data-order="wp-l4">바로 주문</button>
             </div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="wp-sp">
             <div class="book ar-wp"><img src="assets/covers/wpsp_cover.jpg" alt="속성파닉스 표지" loading="lazy"></div>
             <div class="pc-t"><b>속성파닉스</b><span>16 Units · 144단어</span></div>
             <div class="pc-price"><b>18,000원</b><span>종이책 + PDF</span></div>
@@ -1226,7 +1228,7 @@ section[id]{scroll-margin-top:92px;}
               <button class="b-btn order" type="button" data-order="wp-sp">바로 주문</button>
             </div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="wp-wn">
             <div class="book ar-wp note-cover">
               <span class="nc-k">Writing Note</span>
               <b class="nc-t">쓰기노트</b>
@@ -1316,7 +1318,7 @@ section[id]{scroll-margin-top:92px;}
       <div class="lineup-wrap reveal">
         <div class="mini-label"><h4>전 6권 · 표지에서 바로 담기</h4><span>초급 2권 출간 · 중급·고급 준비 중</span></div>
         <div class="lineup six">
-          <div class="pcard">
+          <div class="pcard" id="kh-1">
             <div class="book ar-kh"><img src="assets/covers/kh_1.jpg" alt="초급 1 표지" loading="lazy"></div>
             <div class="pc-t"><b>초급 1</b><span>Beginner 1 · 단어 · 발음 · 읽기</span></div>
             <div class="pc-price"><b>14,000원</b><span>종이책 · 예약</span></div>
@@ -1326,7 +1328,7 @@ section[id]{scroll-margin-top:92px;}
               <a class="b-btn card" href="https://koreanwithclara.gumroad.com/l/beginner-1" target="_blank" rel="noopener">해외 카드결제</a>
             </div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="kh-2">
             <div class="book ar-kh"><img src="assets/covers/kh_2.jpg" alt="초급 2 표지" loading="lazy"></div>
             <div class="pc-t"><b>초급 2</b><span>Beginner 2 · 문장 · 대화</span></div>
             <div class="pc-price"><b>14,000원</b><span>종이책 · 예약</span></div>
@@ -1336,25 +1338,25 @@ section[id]{scroll-margin-top:92px;}
               <a class="b-btn card" href="https://koreanwithclara.gumroad.com/l/beginner-2" target="_blank" rel="noopener">해외 카드결제</a>
             </div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="kh-3">
             <div class="book ar-kh"><img src="assets/covers/kh_3.jpg" alt="중급 1 표지" loading="lazy"></div>
             <div class="pc-t"><b>중급 1</b><span>Intermediate 1 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
             <div class="pc-btns"><span class="soon-chip">출간 준비중</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="kh-4">
             <div class="book ar-kh"><img src="assets/covers/kh_4.jpg" alt="중급 2 표지" loading="lazy"></div>
             <div class="pc-t"><b>중급 2</b><span>Intermediate 2 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
             <div class="pc-btns"><span class="soon-chip">출간 준비중</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="kh-5">
             <div class="book ar-kh"><img src="assets/covers/kh_5.jpg" alt="고급 1 표지" loading="lazy"></div>
             <div class="pc-t"><b>고급 1</b><span>Advanced 1 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
             <div class="pc-btns"><span class="soon-chip">출간 준비중</span></div>
           </div>
-          <div class="pcard">
+          <div class="pcard" id="kh-6">
             <div class="book ar-kh"><img src="assets/covers/kh_6.jpg" alt="고급 2 표지" loading="lazy"></div>
             <div class="pc-t"><b>고급 2</b><span>Advanced 2 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
