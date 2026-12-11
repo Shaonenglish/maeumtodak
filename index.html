@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>도서출판 마음토닥 · Maeum Todak Press</title>
-<meta name="description" content="마음챙김과 언어학습의 중요성을 바탕으로 책을 만드는 곳, 도서출판 마음토닥. 『마음이의 토닥토닥 필사』 8권 · 『와우파닉스』 5권 · 『안녕, 한글!』 6권.">
+<meta name="description" content="마음챙김과 언어학습의 중요성을 바탕으로 책을 만드는 곳, 도서출판 마음토닥. 『마음이의 토닥토닥 필사』 8권 · 『와우파닉스』 5권 · 『맘 상하게 하는 말, 우아하게 박살내기』 · 『안녕, 한글!』 6권.">
 <link rel="icon" href="assets/logo_v.png">
 <style>
 /* ─────────────────────────────  Fonts  ───────────────────────────── */
@@ -163,6 +163,7 @@ h1,h2,h3,h4,p{margin:0;}
 .ar-kh{aspect-ratio:2/3;}
 .ar-wp{aspect-ratio:989/1400;}
 .ar-page{aspect-ratio:990/1400;}
+.ar-bs{aspect-ratio:744/1087;}
 
 /* ─────────────────────────────  Section shell  ───────────────────────────── */
 section{position:relative;}
@@ -308,6 +309,9 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
 .s3 .series-no,.s3 .feat .n{color:var(--indigo);}
 .s3 .series-desc b,.s3 .spec dd b{color:var(--indigo-d);}
 .s3 .book{box-shadow:0 20px 40px rgba(63,70,111,.20),0 4px 12px rgba(63,70,111,.10);}
+.s4 .series-no,.s4 .feat .n{color:var(--coral);}
+.s4 .series-desc b,.s4 .spec dd b{color:var(--coral-d);}
+.s4 .book{box-shadow:0 20px 40px rgba(194,74,51,.18),0 4px 12px rgba(194,74,51,.10);}
 
 /* Lineup + previews */
 .lineup-wrap{margin-top:clamp(46px,5vw,64px);}
@@ -317,6 +321,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
 .mini-label::after{content:''; flex:1; height:1px; background:var(--hair);}
 .lineup{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; align-items:stretch;}
 .lineup.five,.lineup.six{grid-template-columns:repeat(3,1fr);}
+.lineup.two{grid-template-columns:repeat(2,1fr); max-width:760px;}
 
 /* 표지 아래 가격·담기·구매 버튼이 붙은 서점 카드 */
 .pcard{
@@ -529,6 +534,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
   .lineup{grid-template-columns:repeat(3,1fr); gap:14px;}
   .lineup.six{grid-template-columns:repeat(3,1fr);}
   .lineup.five{grid-template-columns:repeat(3,1fr);}
+  .lineup.two{grid-template-columns:repeat(2,1fr); gap:14px; max-width:none;}
   .previews,.previews.three{grid-template-columns:repeat(2,1fr); gap:14px;}
   .feats{grid-template-columns:1fr 1fr; gap:20px;}
   .author-grid{grid-template-columns:1fr;}
@@ -581,6 +587,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
 .s1{--accent:var(--sage-d); --accent-l:var(--sage-l);}
 .s2{--accent:var(--coral-d); --accent-l:var(--coral-l);}
 .s3{--accent:var(--indigo-d); --accent-l:var(--indigo-l);}
+.s4{--accent:var(--coral-d); --accent-l:var(--coral-l);}
 .hdr-acts{display:flex; align-items:center; gap:10px;}
 .cart-btn{
   position:relative; display:inline-flex; align-items:center; gap:8px; padding:9px 15px 9px 13px;
@@ -734,6 +741,30 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
 }
 </style>
 <link rel="stylesheet" href="assets/themes.css">
+<script>
+/* 딥링크(#s2, #wp-l1 등)로 들어올 때는 페이지 맨 위에서 부드럽게 굴러 내려가지 않고
+   그 자리에서 바로 시작합니다. 들어온 뒤의 메뉴 이동은 원래대로 부드럽게 움직입니다.
+   등장 애니메이션·이미지 로딩으로 목표 위치가 조금씩 밀리므로, 안정될 때까지 한 번 더 맞춥니다. */
+(function(){
+  if(!location.hash) return;
+  var d=document.documentElement, stop=false;
+  function done(){ if(!stop){ stop=true; d.style.scrollBehavior=''; } }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(e){
+    window.addEventListener(e, done, {passive:true, once:true});
+  });
+  function jump(){
+    if(stop) return;
+    var el=null;
+    try{ el=document.getElementById(decodeURIComponent(location.hash.slice(1))); }catch(e){}
+    if(el) el.scrollIntoView({block:'start', inline:'nearest'});
+  }
+  d.style.scrollBehavior='auto';
+  jump();
+  window.addEventListener('load', function(){
+    jump(); setTimeout(jump,200); setTimeout(jump,600); setTimeout(done, 1000);
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -765,8 +796,9 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
 
 <nav class="subnav wrap" aria-label="바로가기">
   <a href="#about">출판사 소개</a>
-  <a href="#s1">필사 8권</a>
   <a href="#s2">와우파닉스</a>
+  <a href="#s1">필사 8권</a>
+  <a href="#s4">박살내기</a>
   <a href="#s3">안녕, 한글!</a>
   <a href="memory.html">추억도서만들기</a>
   <a href="story.html">나만의 책 만들기</a>
@@ -831,7 +863,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
         </div>
         <p class="body reveal">
           도서출판 마음토닥은 <b>마음챙김과 언어학습</b>을 두 축으로 책을 짓습니다.
-          지금은 <b>『마음이의 토닥토닥 필사』</b>, <b>『와우파닉스』</b>, <b>『안녕, 한글!』</b>을 펴냈고,
+          지금은 <b>『마음이의 토닥토닥 필사』</b>, <b>『와우파닉스』</b>, <b>『맘 상하게 하는 말, 우아하게 박살내기』</b>, <b>『안녕, 한글!』</b>을 펴냈고,
           그 뒤로도 마음과 언어를 잇는 책을 계속 선보입니다.
         </p>
         <p class="body reveal">
@@ -971,11 +1003,143 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
       <p class="note reveal">마음챙김과 언어학습을 바탕으로 지은 책을 한자리에 모았습니다. 펴낼 때마다 이 자리에 차곡차곡 쌓입니다. 각 권의 <b>[담기]</b>로 장바구니에 모아 한 번에 주문하시고, 카드결제는 스토어·검로드에서 바로 하실 수 있습니다.</p>
     </div>
 
-    <!-- ─────────── Series 01 · 필사 ─────────── -->
-    <article class="series s1" id="s1">
+    <!-- ─────────── Series 01 · 와우파닉스 ─────────── -->
+    <article class="series s2" id="s2">
       <div class="series-head">
         <div class="reveal">
           <div class="series-no">SERIES 01</div>
+          <h3 class="series-title">소리에서 이야기까지, 다섯 걸음</h3>
+          <div class="series-en">Wow Phonics — Level 1–4 &amp; Fast Track · Writing Note</div>
+        </div>
+        <p class="series-desc reveal">
+          알파벳 음가에서 단모음, 장모음·이중모음, 이중자음, 그리고 전체를 한 번에 정리하는 <b>속성 과정</b>까지.
+          배운 소리로만 만든 이야기를 읽으며 처음 읽는 사람도 끝까지 읽어 냅니다.
+        </p>
+      </div>
+
+      <div class="series-body">
+        <div class="gallery reveal">
+          <div class="g-main">
+            <div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="와우파닉스 Level 1 표지"></div>
+            <div class="cap"><b>Level 1</b>알파벳 음가 A~Z</div>
+          </div>
+          <div>
+            <div class="book ar-wp"><img src="assets/covers/wpsp_cover.jpg" alt="속성파닉스 표지"></div>
+            <div class="cap"><b>속성파닉스</b>전체 총정리</div>
+          </div>
+          <div class="paperbox">
+            <img src="assets/pages/wp_cut_practice.jpg" alt="와우파닉스 Practice 내지">
+            <div class="cap"><b>Practice</b>잇기 · 소리 고르기</div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <dl class="spec">
+            <div class="row"><dt>대상</dt><dd>파닉스를 처음 시작하는 학습자</dd></div>
+            <div class="row"><dt>구성</dt><dd>Level 1~4 + 속성파닉스 · 쓰기노트</dd></div>
+            <div class="row"><dt>Level 1~4</dt><dd>각 <b class="price">16,000원</b> · 8 Units · 80쪽</dd></div>
+            <div class="row"><dt>속성파닉스</dt><dd><b class="price">18,000원</b> · 16 Units · 144단어 · 104쪽</dd></div>
+            <div class="row"><dt>쓰기노트</dt><dd>종이책 <b class="price">5,000원</b> · 전자책 PDF <b class="price">3,000원</b></dd></div>
+            <div class="row"><dt>부록</dt><dd>단어 카드 · 정답 · My Progress 학습 기록표</dd></div>
+          </dl>
+
+          <div class="feats">
+            <div class="feat"><div class="n">01</div><div class="t">다섯 걸음</div><div class="x">소리 → 글자 → 단어 → 문장 → 이야기. 같은 순서로 반복합니다.</div></div>
+            <div class="feat"><div class="n">02</div><div class="t">QR 따라 읽기</div><div class="x">유닛마다 QR을 찍어 원어민 음원을 듣고 따라 읽습니다.</div></div>
+            <div class="feat"><div class="n">03</div><div class="t">스토리 4편</div><div class="x">배운 단어로만 만든 8문장 이야기. 읽고 장면을 그립니다.</div></div>
+            <div class="feat"><div class="n">04</div><div class="t">단어 카드 · 기록표</div><div class="x">오려 쓰는 단어 카드와 스스로 색칠하는 진도표.</div></div>
+          </div>
+
+          <div class="links">
+            <a class="lnk solid" href="#contact">교재 문의 <span class="arr">→</span></a>
+            <a class="lnk" href="#supply">학원 납품가 보기 <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lineup-wrap reveal">
+        <div class="mini-label"><h4>전 5권 + 쓰기노트 · 표지에서 바로 담기</h4><span>Level 1–4 16,000원 · 속성 18,000원 · 쓰기노트 5,000 / 3,000원</span></div>
+        <div class="lineup five">
+          <div class="pcard" id="wp-l1">
+            <div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="Level 1 표지" loading="lazy"></div>
+            <div class="pc-t"><b>Level 1</b><span>알파벳 음가 A~Z</span></div>
+            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="wp-l1">담기</button>
+              <button class="b-btn order" type="button" data-order="wp-l1">바로 주문</button>
+            </div>
+          </div>
+          <div class="pcard" id="wp-l2">
+            <div class="book ar-wp"><img src="assets/covers/wp2_cover.jpg" alt="Level 2 표지" loading="lazy"></div>
+            <div class="pc-t"><b>Level 2</b><span>단모음 · CVC</span></div>
+            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="wp-l2">담기</button>
+              <button class="b-btn order" type="button" data-order="wp-l2">바로 주문</button>
+            </div>
+          </div>
+          <div class="pcard" id="wp-l3">
+            <div class="book ar-wp"><img src="assets/covers/wp3_cover.jpg" alt="Level 3 표지" loading="lazy"></div>
+            <div class="pc-t"><b>Level 3</b><span>장모음 · 이중모음</span></div>
+            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="wp-l3">담기</button>
+              <button class="b-btn order" type="button" data-order="wp-l3">바로 주문</button>
+            </div>
+          </div>
+          <div class="pcard" id="wp-l4">
+            <div class="book ar-wp"><img src="assets/covers/wp4_cover.jpg" alt="Level 4 표지" loading="lazy"></div>
+            <div class="pc-t"><b>Level 4</b><span>이중자음</span></div>
+            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="wp-l4">담기</button>
+              <button class="b-btn order" type="button" data-order="wp-l4">바로 주문</button>
+            </div>
+          </div>
+          <div class="pcard" id="wp-sp">
+            <div class="book ar-wp"><img src="assets/covers/wpsp_cover.jpg" alt="속성파닉스 표지" loading="lazy"></div>
+            <div class="pc-t"><b>속성파닉스</b><span>16 Units · 144단어</span></div>
+            <div class="pc-price"><b>18,000원</b><span>종이책 + PDF</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="wp-sp">담기</button>
+              <button class="b-btn order" type="button" data-order="wp-sp">바로 주문</button>
+            </div>
+          </div>
+          <div class="pcard" id="wp-wn">
+            <div class="book ar-wp note-cover">
+              <span class="nc-k">Writing Note</span>
+              <b class="nc-t">쓰기노트</b>
+              <i class="nc-line"></i>
+              <span class="nc-x">따라 쓰기 전용<br>44쪽 · A4</span>
+            </div>
+            <div class="pc-t"><b>쓰기노트</b><span>종이책과 PDF 중에 고르세요</span></div>
+            <div class="pc-opt"><span>종이책 <b>5,000원</b></span><button class="b-btn add" type="button" data-add="wp-wn">담기</button></div>
+            <div class="pc-opt"><span>PDF <b>3,000원</b></span><button class="b-btn add" type="button" data-add="wp-wnpdf">담기</button></div>
+          </div>
+        </div>
+        <div class="bundlebar">
+          <div class="bb-l"><b>묶음 구매</b><span>10권 이상이면 학원·기관 20% 할인이 자동 적용됩니다.</span></div>
+          <button class="b-btn add" type="button" data-add-all="wp">전 5권 + 쓰기노트 한 번에 담기</button>
+        </div>
+      </div>
+
+      <div class="lineup-wrap reveal">
+        <div class="mini-label"><h4>내지 미리보기</h4><span>Level 1 Unit 1 기준</span></div>
+        <div class="previews three">
+          <figure><div class="paperbox"><img src="assets/pages/wp_cut_words.jpg" alt="Level 1 Unit 1 단어 페이지" loading="lazy"></div><figcaption><b>Let’s Learn</b>그림과 함께 익히는 9단어</figcaption></figure>
+          <figure><div class="paperbox"><img src="assets/pages/wp_cut_practice.jpg" alt="Practice 페이지" loading="lazy"></div><figcaption><b>Practice</b>잇기 · 빈칸 · 철자 배열</figcaption></figure>
+          <figure><div class="paperbox"><img src="assets/pages/wp_cut_progress.jpg" alt="My Progress 페이지" loading="lazy"></div><figcaption><b>My Progress</b>유닛별 학습 기록</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="pull reveal"><span class="l"></span><p>배운 소리로만 만든 이야기라, 처음 읽는 사람도 끝까지 읽어 냅니다.</p><span class="l"></span></div>
+    </article>
+
+    <!-- ─────────── Series 02 · 필사 ─────────── -->
+    <article class="series s1" id="s1">
+      <div class="series-head">
+        <div class="reveal">
+          <div class="series-no">SERIES 02</div>
           <h3 class="series-title">하루 한 장, 24일의 마음</h3>
           <div class="series-en">Maeumi’s Todak Todak Copybook — 8 Volumes</div>
         </div>
@@ -1126,51 +1290,53 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
       </div>
     </article>
 
-    <!-- ─────────── Series 02 · 와우파닉스 ─────────── -->
-    <article class="series s2" id="s2">
+        <!-- ─────────── Series 03 · 박살내기 ─────────── -->
+    <article class="series s4" id="s4">
       <div class="series-head">
         <div class="reveal">
-          <div class="series-no">SERIES 02</div>
-          <h3 class="series-title">소리에서 이야기까지, 다섯 걸음</h3>
-          <div class="series-en">Wow Phonics — Level 1–4 &amp; Fast Track · Writing Note</div>
+          <div class="series-no">SERIES 03</div>
+          <h3 class="series-title">맘 상하게 하는 말,<br>우아하게 박살내기</h3>
+          <div class="series-en">10대를 위한 대답 사전 ① — 100 Situations, 100 Comebacks</div>
         </div>
         <p class="series-desc reveal">
-          알파벳 음가에서 단모음, 장모음·이중모음, 이중자음, 그리고 전체를 한 번에 정리하는 <b>속성 과정</b>까지.
-          배운 소리로만 만든 이야기를 읽으며 처음 읽는 사람도 끝까지 읽어 냅니다.
+          “장난인데 왜 정색해?” “너 살찐 것 같은데?” 듣는 순간 얼굴은 화끈해지는데 입은 얼어붙습니다.
+          그 말에 어떻게 답할지 미리 챙겨 두는 <b>100가지 대답 사전</b>입니다.
+          한 상황마다 두 쪽 — 공격 멘트, 한 줄 박살, 태도 포인트, 내 입에 붙이기.
         </p>
       </div>
 
       <div class="series-body">
         <div class="gallery reveal">
           <div class="g-main">
-            <div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="와우파닉스 Level 1 표지"></div>
-            <div class="cap"><b>Level 1</b>알파벳 음가 A~Z</div>
+            <div class="book ar-bs"><img src="assets/covers/bs_cover.jpg" alt="10대를 위한 맘 상하게 하는 말, 우아하게 박살내기 표지"></div>
+            <div class="cap"><b>표지</b>대답 사전 시리즈 ①</div>
           </div>
           <div>
-            <div class="book ar-wp"><img src="assets/covers/wpsp_cover.jpg" alt="속성파닉스 표지"></div>
-            <div class="cap"><b>속성파닉스</b>전체 총정리</div>
+            <div class="book ar-page"><img src="assets/pages/bs_body.jpg" alt="01번 상황 본문"></div>
+            <div class="cap"><b>01번 상황</b>공격 멘트와 한 줄 박살</div>
           </div>
           <div class="paperbox">
-            <img src="assets/pages/wp_cut_practice.jpg" alt="와우파닉스 Practice 내지">
-            <div class="cap"><b>Practice</b>잇기 · 소리 고르기</div>
+            <img src="assets/pages/bs_toc.jpg" alt="차례">
+            <div class="cap"><b>차례</b>5개 PART · 100가지 상황</div>
           </div>
         </div>
 
         <div class="reveal">
           <dl class="spec">
-            <div class="row"><dt>대상</dt><dd>파닉스를 처음 시작하는 학습자</dd></div>
-            <div class="row"><dt>구성</dt><dd>Level 1~4 + 속성파닉스 · 쓰기노트</dd></div>
-            <div class="row"><dt>Level 1~4</dt><dd>각 <b class="price">16,000원</b> · 8 Units · 80쪽</dd></div>
-            <div class="row"><dt>속성파닉스</dt><dd><b class="price">18,000원</b> · 16 Units · 144단어 · 104쪽</dd></div>
-            <div class="row"><dt>쓰기노트</dt><dd>종이책 <b class="price">5,000원</b> · 전자책 PDF <b class="price">3,000원</b></dd></div>
-            <div class="row"><dt>부록</dt><dd>단어 카드 · 정답 · My Progress 학습 기록표</dd></div>
+            <div class="row"><dt>구성</dt><dd>5개 PART · <b>100가지 상황</b> · 224쪽</dd></div>
+            <div class="row"><dt>한 상황</dt><dd>공격 멘트 · 한 줄 박살 두 가지 · 태도 포인트 · 내 입에 붙이기</dd></div>
+            <div class="row"><dt>판형</dt><dd>158×231mm · 풀컬러</dd></div>
+            <div class="row"><dt>가격</dt><dd><b class="price">종이책 17,000원</b> · <b class="price">전자책 PDF 12,000원</b></dd></div>
+            <div class="row"><dt>납품</dt><dd>학원·기관 <b class="price">정가 10% 할인 15,300원</b></dd></div>
+            <div class="row"><dt>ISBN</dt><dd>종이책 979-11-223782-7-6 · 전자책 979-11-223782-0-7</dd></div>
+            <div class="row"><dt>부록</dt><dd>222쪽 QR로 지은이 응원 영상</dd></div>
           </dl>
 
           <div class="feats">
-            <div class="feat"><div class="n">01</div><div class="t">다섯 걸음</div><div class="x">소리 → 글자 → 단어 → 문장 → 이야기. 같은 순서로 반복합니다.</div></div>
-            <div class="feat"><div class="n">02</div><div class="t">QR 따라 읽기</div><div class="x">유닛마다 QR을 찍어 원어민 음원을 듣고 따라 읽습니다.</div></div>
-            <div class="feat"><div class="n">03</div><div class="t">스토리 4편</div><div class="x">배운 단어로만 만든 8문장 이야기. 읽고 장면을 그립니다.</div></div>
-            <div class="feat"><div class="n">04</div><div class="t">단어 카드 · 기록표</div><div class="x">오려 쓰는 단어 카드와 스스로 색칠하는 진도표.</div></div>
+            <div class="feat"><div class="n">01</div><div class="t">한 상황에 두 쪽</div><div class="x">진짜 듣는 공격 멘트와, 그 자리에서 쓸 답이 마주 봅니다.</div></div>
+            <div class="feat"><div class="n">02</div><div class="t">두 가지 버전</div><div class="x">부드럽지만 단호한 말, 유쾌하게 받아치는 말 중에 고릅니다.</div></div>
+            <div class="feat"><div class="n">03</div><div class="t">태도 포인트</div><div class="x">표정, 말투, 시선 처리까지 함께 둡니다.</div></div>
+            <div class="feat"><div class="n">04</div><div class="t">내 입에 붙이기</div><div class="x">내 상황에 맞게 한 줄을 직접 써 봅니다.</div></div>
           </div>
 
           <div class="links">
@@ -1181,88 +1347,48 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
       </div>
 
       <div class="lineup-wrap reveal">
-        <div class="mini-label"><h4>전 5권 + 쓰기노트 · 표지에서 바로 담기</h4><span>Level 1–4 16,000원 · 속성 18,000원 · 쓰기노트 5,000 / 3,000원</span></div>
-        <div class="lineup five">
-          <div class="pcard" id="wp-l1">
-            <div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="Level 1 표지" loading="lazy"></div>
-            <div class="pc-t"><b>Level 1</b><span>알파벳 음가 A~Z</span></div>
-            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
+        <div class="mini-label"><h4>종이책 · 전자책</h4><span>종이책 17,000원 · 전자책 PDF 12,000원 · 카드결제는 스마트스토어</span></div>
+        <div class="lineup two">
+          <div class="pcard" id="bs-paper">
+            <div class="book ar-bs"><img src="assets/covers/bs_cover.jpg" alt="종이책 표지" loading="lazy"></div>
+            <div class="pc-t"><b>종이책</b><span>158×231mm · 224쪽</span></div>
+            <div class="pc-price"><b>17,000원</b><span>정가</span></div>
             <div class="pc-btns">
-              <button class="b-btn add" type="button" data-add="wp-l1">담기</button>
-              <button class="b-btn order" type="button" data-order="wp-l1">바로 주문</button>
+              <button class="b-btn add" type="button" data-add="bs-paper">담기</button>
+              <button class="b-btn order" type="button" data-order="bs-paper">바로 주문</button>
             </div>
           </div>
-          <div class="pcard" id="wp-l2">
-            <div class="book ar-wp"><img src="assets/covers/wp2_cover.jpg" alt="Level 2 표지" loading="lazy"></div>
-            <div class="pc-t"><b>Level 2</b><span>단모음 · CVC</span></div>
-            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
+          <div class="pcard" id="bs-pdf">
+            <div class="book ar-bs"><img src="assets/covers/bs_cover.jpg" alt="전자책 표지" loading="lazy"></div>
+            <div class="pc-t"><b>전자책</b><span>PDF · 224쪽</span></div>
+            <div class="pc-price"><b>12,000원</b><span>PDF 전자책</span></div>
             <div class="pc-btns">
-              <button class="b-btn add" type="button" data-add="wp-l2">담기</button>
-              <button class="b-btn order" type="button" data-order="wp-l2">바로 주문</button>
+              <button class="b-btn add" type="button" data-add="bs-pdf">담기</button>
+              <button class="b-btn order" type="button" data-order="bs-pdf">바로 주문</button>
             </div>
-          </div>
-          <div class="pcard" id="wp-l3">
-            <div class="book ar-wp"><img src="assets/covers/wp3_cover.jpg" alt="Level 3 표지" loading="lazy"></div>
-            <div class="pc-t"><b>Level 3</b><span>장모음 · 이중모음</span></div>
-            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
-            <div class="pc-btns">
-              <button class="b-btn add" type="button" data-add="wp-l3">담기</button>
-              <button class="b-btn order" type="button" data-order="wp-l3">바로 주문</button>
-            </div>
-          </div>
-          <div class="pcard" id="wp-l4">
-            <div class="book ar-wp"><img src="assets/covers/wp4_cover.jpg" alt="Level 4 표지" loading="lazy"></div>
-            <div class="pc-t"><b>Level 4</b><span>이중자음</span></div>
-            <div class="pc-price"><b>16,000원</b><span>종이책 + PDF</span></div>
-            <div class="pc-btns">
-              <button class="b-btn add" type="button" data-add="wp-l4">담기</button>
-              <button class="b-btn order" type="button" data-order="wp-l4">바로 주문</button>
-            </div>
-          </div>
-          <div class="pcard" id="wp-sp">
-            <div class="book ar-wp"><img src="assets/covers/wpsp_cover.jpg" alt="속성파닉스 표지" loading="lazy"></div>
-            <div class="pc-t"><b>속성파닉스</b><span>16 Units · 144단어</span></div>
-            <div class="pc-price"><b>18,000원</b><span>종이책 + PDF</span></div>
-            <div class="pc-btns">
-              <button class="b-btn add" type="button" data-add="wp-sp">담기</button>
-              <button class="b-btn order" type="button" data-order="wp-sp">바로 주문</button>
-            </div>
-          </div>
-          <div class="pcard" id="wp-wn">
-            <div class="book ar-wp note-cover">
-              <span class="nc-k">Writing Note</span>
-              <b class="nc-t">쓰기노트</b>
-              <i class="nc-line"></i>
-              <span class="nc-x">따라 쓰기 전용<br>44쪽 · A4</span>
-            </div>
-            <div class="pc-t"><b>쓰기노트</b><span>종이책과 PDF 중에 고르세요</span></div>
-            <div class="pc-opt"><span>종이책 <b>5,000원</b></span><button class="b-btn add" type="button" data-add="wp-wn">담기</button></div>
-            <div class="pc-opt"><span>PDF <b>3,000원</b></span><button class="b-btn add" type="button" data-add="wp-wnpdf">담기</button></div>
           </div>
         </div>
         <div class="bundlebar">
-          <div class="bb-l"><b>묶음 구매</b><span>10권 이상이면 학원·기관 20% 할인이 자동 적용됩니다.</span></div>
-          <button class="b-btn add" type="button" data-add-all="wp">전 5권 + 쓰기노트 한 번에 담기</button>
+          <div class="bb-l"><b>학원·기관 납품</b><span>정가 10% 할인 15,300원 · 견적서로 안내드립니다.</span></div>
+          <a class="b-btn card" href="#supply">납품 안내 보기</a>
         </div>
       </div>
 
       <div class="lineup-wrap reveal">
-        <div class="mini-label"><h4>내지 미리보기</h4><span>Level 1 Unit 1 기준</span></div>
+        <div class="mini-label"><h4>내지 미리보기</h4><span>한 상황, 두 쪽</span></div>
         <div class="previews three">
-          <figure><div class="paperbox"><img src="assets/pages/wp_cut_words.jpg" alt="Level 1 Unit 1 단어 페이지" loading="lazy"></div><figcaption><b>Let’s Learn</b>그림과 함께 익히는 9단어</figcaption></figure>
-          <figure><div class="paperbox"><img src="assets/pages/wp_cut_practice.jpg" alt="Practice 페이지" loading="lazy"></div><figcaption><b>Practice</b>잇기 · 빈칸 · 철자 배열</figcaption></figure>
-          <figure><div class="paperbox"><img src="assets/pages/wp_cut_progress.jpg" alt="My Progress 페이지" loading="lazy"></div><figcaption><b>My Progress</b>유닛별 학습 기록</figcaption></figure>
+          <figure><div class="paperbox"><img src="assets/pages/bs_toc.jpg" alt="차례" loading="lazy"></div><figcaption><b>차례</b>5개 PART · 100가지 상황</figcaption></figure>
+          <figure><div class="paperbox"><img src="assets/pages/bs_body.jpg" alt="01번 상황" loading="lazy"></div><figcaption><b>01번 상황</b>공격 멘트와 한 줄 박살</figcaption></figure>
+          <figure><div class="paperbox"><img src="assets/pages/bs_talk.jpg" alt="지은이의 한마디" loading="lazy"></div><figcaption><b>지은이의 한마디</b>QR로 응원 영상</figcaption></figure>
         </div>
       </div>
-
-      <div class="pull reveal"><span class="l"></span><p>배운 소리로만 만든 이야기라, 처음 읽는 사람도 끝까지 읽어 냅니다.</p><span class="l"></span></div>
     </article>
 
-    <!-- ─────────── Series 03 · 안녕, 한글! ─────────── -->
+<!-- ─────────── Series 04 · 안녕, 한글! ─────────── -->
     <article class="series s3" id="s3">
       <div class="series-head">
         <div class="reveal">
-          <div class="series-no">SERIES 03</div>
+          <div class="series-no">SERIES 04</div>
           <h3 class="series-title">드라마 한 줄에서 시작하는 한국어</h3>
           <div class="series-en">Annyeong, Hangeul! with Clara — 6 Volumes</div>
         </div>
@@ -1325,6 +1451,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
             <div class="pc-price sub"><b>$9.99</b><span>PDF · 해외</span></div>
             <div class="pc-btns">
               <button class="b-btn add" type="button" data-add="kh-1">담기</button>
+              <button class="b-btn order" type="button" data-order="kh-1">바로 주문</button>
               <a class="b-btn card" href="https://koreanwithclara.gumroad.com/l/beginner-1" target="_blank" rel="noopener">해외 카드결제</a>
             </div>
           </div>
@@ -1335,6 +1462,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
             <div class="pc-price sub"><b>$9.99</b><span>PDF · 해외</span></div>
             <div class="pc-btns">
               <button class="b-btn add" type="button" data-add="kh-2">담기</button>
+              <button class="b-btn order" type="button" data-order="kh-2">바로 주문</button>
               <a class="b-btn card" href="https://koreanwithclara.gumroad.com/l/beginner-2" target="_blank" rel="noopener">해외 카드결제</a>
             </div>
           </div>
@@ -1342,25 +1470,37 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
             <div class="book ar-kh"><img src="assets/covers/kh_3.jpg" alt="중급 1 표지" loading="lazy"></div>
             <div class="pc-t"><b>중급 1</b><span>Intermediate 1 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
-            <div class="pc-btns"><span class="soon-chip">출간 준비중</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="kh-3">담기</button>
+              <button class="b-btn order" type="button" data-order="kh-3">바로 주문</button>
+            </div>
           </div>
           <div class="pcard" id="kh-4">
             <div class="book ar-kh"><img src="assets/covers/kh_4.jpg" alt="중급 2 표지" loading="lazy"></div>
             <div class="pc-t"><b>중급 2</b><span>Intermediate 2 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
-            <div class="pc-btns"><span class="soon-chip">출간 준비중</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="kh-4">담기</button>
+              <button class="b-btn order" type="button" data-order="kh-4">바로 주문</button>
+            </div>
           </div>
           <div class="pcard" id="kh-5">
             <div class="book ar-kh"><img src="assets/covers/kh_5.jpg" alt="고급 1 표지" loading="lazy"></div>
             <div class="pc-t"><b>고급 1</b><span>Advanced 1 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
-            <div class="pc-btns"><span class="soon-chip">출간 준비중</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="kh-5">담기</button>
+              <button class="b-btn order" type="button" data-order="kh-5">바로 주문</button>
+            </div>
           </div>
           <div class="pcard" id="kh-6">
             <div class="book ar-kh"><img src="assets/covers/kh_6.jpg" alt="고급 2 표지" loading="lazy"></div>
             <div class="pc-t"><b>고급 2</b><span>Advanced 2 · 출간 준비중</span></div>
             <div class="pc-price"><b>14,000원</b><span>출간 준비중</span></div>
-            <div class="pc-btns"><span class="soon-chip">출간 준비중</span></div>
+            <div class="pc-btns">
+              <button class="b-btn add" type="button" data-add="kh-6">담기</button>
+              <button class="b-btn order" type="button" data-order="kh-6">바로 주문</button>
+            </div>
           </div>
         </div>
         <div class="bundlebar">
@@ -1371,7 +1511,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
             <a class="b-btn card" href="https://koreanwithclara.gumroad.com/l/bundle" target="_blank" rel="noopener">PDF 세트 · $15.99</a>
           </div>
         </div>
-        <p class="buy-note">국내 종이책은 입금 확인 후 제작되어 1~2주 안에 발송됩니다. 중급·고급은 출간 준비 중이며, 나오는 대로 이 자리에 추가합니다.</p>
+        <p class="buy-note">국내 종이책은 입금 확인 후 제작되어 1~2주 안에 발송됩니다. 중급·고급은 출간 준비 중이며, 예약 주문으로 받습니다.</p>
       </div>
 
       <div class="lineup-wrap reveal">
@@ -1397,6 +1537,7 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
           『와우파닉스』를 반 교재로 쓰실 때 정가에서 <b>20% 할인</b>된 가격으로 드립니다.
           10부 이상부터 적용되며, <b>도서 면세</b>로 전자계산서를 발행합니다.
           『필사』와 『안녕, 한글!』은 권수에 따라 별도로 견적해 드립니다.
+          『맘 상하게 하는 말, 우아하게 박살내기』는 정가에서 10% 할인한 15,300원입니다.
         </p>
         <a class="btn btn-light" href="mailto:goodbooksedu2026@gmail.com?subject=%5B%EB%82%A9%ED%92%88%20%EB%AC%B8%EC%9D%98%5D%20%EA%B5%90%EC%9E%AC%20%EB%82%A9%ED%92%88%20%EC%83%81%EB%8B%B4">납품 문의 메일 보내기 <span class="arr">→</span></a>
         <p style="font-size:12.5px; color:#AFC4B4; margin-top:16px; letter-spacing:.02em;">goodbooksedu2026@gmail.com · 견적서 요청 환영</p>
@@ -1499,8 +1640,9 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
       <div>
         <h5>Series</h5>
         <ul>
-          <li><a href="#s1">마음이의 토닥토닥 필사</a></li>
           <li><a href="#s2">와우파닉스</a></li>
+          <li><a href="#s1">마음이의 토닥토닥 필사</a></li>
+          <li><a href="#s4">맘 상하게 하는 말, 우아하게 박살내기</a></li>
           <li><a href="#s3">안녕, 한글!</a></li>
           <li><a href="story.html">나만의 책 만들기</a></li>
           <li><a href="memory.html">추억도서만들기</a></li>
@@ -1725,9 +1867,15 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
     'wp-wnpdf':{n:'와우파닉스 쓰기노트 (PDF)', d:'따라 쓰기 전용 · 44쪽', p:3000, t:'pdf'},
     'kh-1':{n:'안녕, 한글! 초급 1 (종이책)', d:'국내 발송 · 예약 주문', p:14000, t:'paper'},
     'kh-2':{n:'안녕, 한글! 초급 2 (종이책)', d:'국내 발송 · 예약 주문', p:14000, t:'paper'},
-    'kh-set':{n:'안녕, 한글! 초급 1+2 세트 (종이책)', d:'국내 발송 · 예약 주문', p:28000, t:'paper'}
+    'kh-3':{n:'안녕, 한글! 중급 1 (종이책)', d:'국내 발송 · 예약 주문', p:14000, t:'paper'},
+    'kh-4':{n:'안녕, 한글! 중급 2 (종이책)', d:'국내 발송 · 예약 주문', p:14000, t:'paper'},
+    'kh-5':{n:'안녕, 한글! 고급 1 (종이책)', d:'국내 발송 · 예약 주문', p:14000, t:'paper'},
+    'kh-6':{n:'안녕, 한글! 고급 2 (종이책)', d:'국내 발송 · 예약 주문', p:14000, t:'paper'},
+    'kh-set':{n:'안녕, 한글! 초급 1+2 세트 (종이책)', d:'국내 발송 · 예약 주문', p:28000, t:'paper'},
+    'bs-paper':{n:'10대를 위한 맘 상하게 하는 말, 우아하게 박살내기 (종이책)', d:'224쪽 · 158×231mm', p:17000, t:'paper'},
+    'bs-pdf':{n:'10대를 위한 맘 상하게 하는 말, 우아하게 박살내기 (전자책 PDF)', d:'224쪽 · PDF', p:12000, t:'pdf'}
   };
-  var ORDER=['pil-1','pil-1p','pil-2','pil-2p','pil-3','pil-4','pil-5','pil-6','pil-7','pil-8','wp-l1','wp-l2','wp-l3','wp-l4','wp-sp','wp-wn','wp-wnpdf','kh-1','kh-2','kh-set'];
+  var ORDER=['pil-1','pil-1p','pil-2','pil-2p','pil-3','pil-4','pil-5','pil-6','pil-7','pil-8','wp-l1','wp-l2','wp-l3','wp-l4','wp-sp','wp-wn','wp-wnpdf','kh-1','kh-2','kh-3','kh-4','kh-5','kh-6','kh-set','bs-paper','bs-pdf'];
   var BUNDLES={'pil':['pil-1','pil-2','pil-3','pil-4','pil-5','pil-6','pil-7','pil-8'],'wp':['wp-l1','wp-l2','wp-l3','wp-l4','wp-sp','wp-wn']};
   var KEY='mtCart.v1';
   var cart={};
