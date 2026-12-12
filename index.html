@@ -392,6 +392,56 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
 .pull .l{width:44px; height:1px; background:var(--gold-l);}
 .pull p{font-family:'SerifKR',serif; font-size:clamp(15px,1.7vw,18px); color:#544B3A; letter-spacing:-.02em; line-height:1.8;}
 
+/* 교재 영상 맛보기 */
+.film{
+  display:grid; grid-template-columns:236px minmax(0,640px); justify-content:center; gap:clamp(24px,3.6vw,46px); align-items:center;
+  padding:clamp(18px,2.2vw,26px); border:1px solid var(--hair); border-radius:22px;
+  background:linear-gradient(155deg,#FFFDF9 0%,#FBF2E5 100%);
+  box-shadow:0 14px 34px rgba(93,74,48,.07);
+}
+.film-player{
+  position:relative; width:100%; max-width:236px; justify-self:center; aspect-ratio:9/16;
+  border-radius:16px; overflow:hidden; background:#1A1713; cursor:pointer;
+  box-shadow:0 18px 32px rgba(42,37,31,.22), 0 3px 8px rgba(42,37,31,.14);
+}
+.film-player:focus-visible{outline:2px solid var(--accent,#C0A16C); outline-offset:3px;}
+.film-player.playing{cursor:default;}
+.film-video{display:block; width:100%; height:100%; object-fit:cover; background:#1A1713;}
+.film-facade{display:block; width:100%; height:100%; object-fit:cover;}
+.film-player iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:#1A1713;}
+.film-play{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px;
+  pointer-events:none; text-align:center;
+  background:linear-gradient(180deg, rgba(20,17,13,.10) 0%, rgba(20,17,13,.16) 42%, rgba(20,17,13,.62) 100%);
+}
+.film-play .pb{
+  width:54px; height:54px; border-radius:50%; background:rgba(253,251,247,.95); color:var(--ink);
+  display:flex; align-items:center; justify-content:center; font-size:16px; padding-left:3px;
+  box-shadow:0 10px 24px rgba(0,0,0,.3);
+}
+.film-play .pt{font-size:11px; font-weight:700; letter-spacing:.06em; color:#FDFBF7; background:rgba(20,17,13,.52); padding:4px 12px; border-radius:999px; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);}
+.film-player.playing .film-play{display:none;}
+.film-k{font-size:10.5px; font-weight:700; letter-spacing:.18em; color:var(--accent,var(--mut));}
+.film-t{font-family:'SerifKR',serif; font-weight:700; color:var(--ink); font-size:clamp(19px,2.1vw,24px); line-height:1.58; letter-spacing:-.03em; margin-top:10px;}
+.film-x{font-size:14px; line-height:1.95; color:#5B5245; margin-top:12px; max-width:54ch;}
+.film-x b{color:var(--ink); font-weight:600;}
+.film-foot{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:18px;}
+.film-time{
+  display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
+  background:#fff; border:1px solid var(--hair); font-size:11.5px; font-weight:700; color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+.film-hint{font-size:11.5px; color:var(--mut); letter-spacing:.02em;}
+.film-link{font-size:12px; font-weight:700; color:var(--accent,var(--ink)); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:1px;}
+.film-link:hover{opacity:.72;}
+.film-link .arr{font-family:'Cormorant',serif; font-size:13px; margin-left:2px;}
+@media (max-width:760px){
+  .film{grid-template-columns:1fr; gap:22px; padding:18px 16px 22px; border-radius:18px; text-align:center;}
+  .film-player{max-width:208px;}
+  .film-x{max-width:none;}
+  .film-foot{justify-content:center;}
+}
+
 /* Supply band */
 .supply{background:var(--deep); color:#E7EFE6; overflow:hidden; position:relative;}
 .supply::before{
@@ -1058,6 +1108,28 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
       </div>
 
       <div class="lineup-wrap reveal">
+        <div class="mini-label"><h4>🎬 교재 영상 맛보기</h4><span>1분 소개 영상 · 소리 켜고 보세요</span></div>
+        <div class="film">
+          <div class="film-player" role="button" tabindex="0" aria-label="『와우파닉스』 소개 영상 재생">
+            <video class="film-video" playsinline preload="none" poster="assets/video/wow-poster.jpg" width="1080" height="1920" aria-label="『와우파닉스』 전 5권 소개 영상">
+              <source src="assets/video/wow-phonics-intro.mp4" type="video/mp4">
+              영상이 재생되지 않으면 <a href="assets/video/wow-phonics-intro.mp4">영상 파일</a>을 내려받아 보세요.
+            </video>
+            <span class="film-play" aria-hidden="true"><span class="pb">▶</span><span class="pt">1분 맛보기</span></span>
+          </div>
+          <div class="film-copy">
+            <div class="film-k">WOW PHONICS · 전 5권 + 쓰기노트</div>
+            <h4 class="film-t">1분이면, 다섯 걸음이<br>쌓이는 순서가 보입니다</h4>
+            <p class="film-x">1·2권은 알파벳 음가와 단모음, 3·4권은 장모음과 이중자음, 5권 속성파닉스는 전체를 한 번에 정리합니다. <b>배운 소리로만 만든 이야기</b>까지 이어지는 흐름을 영상에 그대로 담았습니다.</p>
+            <div class="film-foot">
+              <span class="film-time">0:58</span>
+              <span class="film-hint">표지를 넘기며 Unit 구성과 음원을 함께 보실 수 있습니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lineup-wrap reveal">
         <div class="mini-label"><h4>전 5권 + 쓰기노트 · 표지에서 바로 담기</h4><span>Level 1–4 16,000원 · 속성 18,000원 · 쓰기노트 5,000 / 3,000원</span></div>
         <div class="lineup five">
           <div class="pcard" id="wp-l1">
@@ -1185,6 +1257,28 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
           <div class="links">
             <a class="lnk solid" href="https://smartstore.naver.com/cafe1900/category/50007286" target="_blank" rel="noopener">스마트스토어에서 구매 <span class="arr">→</span></a>
             <a class="lnk" href="https://youtube.com/shorts/zt841iZYpBM" target="_blank" rel="noopener"><span class="ico">▶</span> 소개 쇼츠 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lineup-wrap reveal">
+        <div class="mini-label"><h4>🎬 교재 영상 맛보기</h4><span>1분 소개 영상 · 소리 켜고 보세요</span></div>
+        <div class="film">
+          <div class="film-player" role="button" tabindex="0" aria-label="『마음이의 토닥토닥 필사』 소개 영상 재생">
+            <video class="film-video" playsinline preload="none" poster="assets/video/toddak-poster.jpg" width="1080" height="1920" aria-label="『마음이의 토닥토닥 필사』 8권 소개 영상">
+              <source src="assets/video/toddak-pilseo-intro.mp4" type="video/mp4">
+              영상이 재생되지 않으면 <a href="assets/video/toddak-pilseo-intro.mp4">영상 파일</a>을 내려받아 보세요.
+            </video>
+            <span class="film-play" aria-hidden="true"><span class="pb">▶</span><span class="pt">1분 맛보기</span></span>
+          </div>
+          <div class="film-copy">
+            <div class="film-k">TODAK TODAK · 8 BOOKS</div>
+            <h4 class="film-t">한 장을 쓰는 10분이<br>한 권으로 쌓이는 과정</h4>
+            <p class="film-x">저학년·고학년·중학 1·2단계를 한글편과 영어편으로 나눈 8권입니다. 같은 마음의 문장을 <b>한글과 영어로 나란히</b> 쓰며, 하루 한 장 24일이 한 권이 됩니다.</p>
+            <div class="film-foot">
+              <span class="film-time">0:58</span>
+              <span class="film-hint">단계별 지면과 문장의 길이 차이를 영상으로 비교해 보세요.</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1347,6 +1441,28 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
       </div>
 
       <div class="lineup-wrap reveal">
+        <div class="mini-label"><h4>🎬 교재 영상 맛보기</h4><span>1분 소개 영상 · 소리 켜고 보세요</span></div>
+        <div class="film">
+          <div class="film-player" role="button" tabindex="0" aria-label="『박살내기』 소개 영상 재생">
+            <video class="film-video" playsinline preload="none" poster="assets/video/baksal-poster.jpg" width="1080" height="1920" aria-label="『10대를 위한 맘 상하게 하는 말, 우아하게 박살내기』 소개 영상">
+              <source src="assets/video/baksal-intro.mp4" type="video/mp4">
+              영상이 재생되지 않으면 <a href="assets/video/baksal-intro.mp4">영상 파일</a>을 내려받아 보세요.
+            </video>
+            <span class="film-play" aria-hidden="true"><span class="pb">▶</span><span class="pt">1분 맛보기</span></span>
+          </div>
+          <div class="film-copy">
+            <div class="film-k">100 SITUATIONS · 224쪽</div>
+            <h4 class="film-t">듣는 순간 얼어붙는 말,<br>미리 답을 봐 둡니다</h4>
+            <p class="film-x">10대가 실제로 듣는 말 100가지에 <b>한 줄 대답</b>을 붙였습니다. 공격 멘트, 두 가지 대답, 태도 포인트, 내 입에 붙이기 — 한 상황 두 쪽을 영상에서 넘겨 봅니다.</p>
+            <div class="film-foot">
+              <span class="film-time">0:51</span>
+              <a class="film-link" href="https://youtube.com/shorts/2pWdU_D_hJA" target="_blank" rel="noopener">지은이 응원 영상 (222쪽 QR)<span class="arr">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lineup-wrap reveal">
         <div class="mini-label"><h4>종이책 · 전자책</h4><span>종이책 17,000원 · 전자책 PDF 12,000원 · 카드결제는 스마트스토어</span></div>
         <div class="lineup two">
           <div class="pcard" id="bs-paper">
@@ -1437,6 +1553,25 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
             <a class="lnk solid" href="https://koreanwithclara.gumroad.com" target="_blank" rel="noopener">검로드에서 구매 <span class="arr">→</span></a>
             <a class="lnk" href="https://www.youtube.com/@KoreanwithClara" target="_blank" rel="noopener"><span class="ico">▶</span> 유튜브 65편</a>
             <a class="lnk" href="https://youtube.com/shorts/HCku3n3dS7U" target="_blank" rel="noopener"><span class="ico">▶</span> 소개 쇼츠</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lineup-wrap reveal">
+        <div class="mini-label"><h4>🎬 교재 영상 맛보기</h4><span>1분 소개 영상 · 소리 켜고 보세요</span></div>
+        <div class="film">
+          <div class="film-player yt" role="button" tabindex="0" aria-label="『안녕, 한글!』 공식 소개 영상 재생 (유튜브)" data-yt="HCku3n3dS7U">
+            <img class="film-facade" src="https://i.ytimg.com/vi/HCku3n3dS7U/oardefault.jpg" alt="『안녕, 한글!』 소개 영상 미리보기" width="1080" height="1920" loading="lazy">
+            <span class="film-play" aria-hidden="true"><span class="pb">▶</span><span class="pt">1분 맛보기</span></span>
+          </div>
+          <div class="film-copy">
+            <div class="film-k">ANNYEONG, HANGEUL! · 전 6권</div>
+            <h4 class="film-t">드라마 한 줄에서<br>시작하는 한국어</h4>
+            <p class="film-x">초급 1·2는 모음·자음과 첫 단어부터, 중급은 K-드라마 대사로 감정과 말투를, 고급은 대사 사이의 마음까지. <b>6권의 지면과 음성</b>이 영상 한 편에 담겼습니다.</p>
+            <div class="film-foot">
+              <span class="film-time">약 1분</span>
+              <span class="film-hint">유튜브 공식 소개 영상 · 영어 자막이 함께 나옵니다.</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1841,6 +1976,45 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
     });
   },{rootMargin:'0px 0px -8% 0px', threshold:0.06});
   els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+
+<script>
+/* 교재 영상 맛보기 — 재생을 누르면 안내를 걷우고 재생 버튼을 띄우며, 한 번에 한 편만 재생합니다 */
+(function(){
+  var players=[].slice.call(document.querySelectorAll('.film-player'));
+  players.forEach(function(p){
+    var v=p.querySelector('video'); if(!v) return;
+    function start(){ if(v.paused) v.play(); }
+    p.addEventListener('click', function(){ if(!v.controls) start(); });
+    p.addEventListener('keydown', function(e){
+      if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(!v.controls) start(); }
+    });
+    v.addEventListener('play', function(){
+      players.forEach(function(o){ var ov=o.querySelector('video'); if(ov && ov!==v && !ov.paused) ov.pause(); });
+      p.classList.add('playing'); v.controls=true;
+    });
+  });
+
+  /* 유튜브 영상은 누를 때만 불러옵니다(그 전에는 썸네일만) */
+  players.forEach(function(p){
+    var id=p.getAttribute('data-yt'); if(!id) return;
+    function load(){
+      if(p.classList.contains('playing')) return;
+      players.forEach(function(o){ var ov=o.querySelector('video'); if(ov && !ov.paused) ov.pause(); });
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+      f.title='교재 소개 영상';
+      f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      f.setAttribute('allowfullscreen','');
+      p.appendChild(f);
+      p.classList.add('playing');
+    }
+    p.addEventListener('click', load);
+    p.addEventListener('keydown', function(e){
+      if(e.key===' '||e.key==='Enter'){ e.preventDefault(); load(); }
+    });
+  });
 })();
 </script>
 
