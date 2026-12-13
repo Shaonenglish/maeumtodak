@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는 50대입니다 · 이달의 기도</title>
+<meta name="claude:search" content="50대를 위한 월별 기도문 페이지. 책의 QR을 찍으면 그 달의 기도문과 성경 말씀이 나오고, 맑은 피아노 반주에 맞춰 기도문이 한 줄씩 밝아진다. 1월부터 12월까지 달을 골라 볼 수 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10181a);--ink:light-dark(#1c1c1c,#eef2f1);--mute:light-dark(#5b6664,#a4b3b1);--teal:light-dark(#2f5f62,#7fb3b5);--band:#2f5f62;--soft:light-dark(#e7efee,#1a2a2c);--line:light-dark(#cfdcda,#2c4245);--gold:#c9a45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Gowun Batang",serif;line-height:1.2;margin:0}
+button,a{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#f3ead8;padding:22px 18px 30px}
+.top .in{max-width:680px;margin:auto}
+.top .s{font-size:14px;opacity:.85}
+.top .mon{font:700 clamp(46px,13vw,64px)/1 "Gowun Batang",serif;margin:10px 0 0;display:flex;align-items:baseline;gap:12px}
+.top .mon span{font:17px "Gowun Dodum";opacity:.9}
+.top h1{font-size:clamp(26px,6.5vw,34px);margin-top:12px}
+</style>
+<header class="top"><div class="in">
+  <div class="s">나를 위한 기도문 · 나는 50대입니다</div>
+  <div class="mon" id="mon">1월<span>새 시작</span></div>
+  <h1 id="ttl">다시, 새해 앞에서</h1>
+</div></header>
+
+<style>
+main{max-width:680px;margin:auto;padding:22px 18px 40px}
+.vsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.vsel button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer}.vsel button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#f3ead8}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--gold);color:#1c1c1c;font-size:19px;font-weight:700;cursor:pointer}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0 22px}
+.bar div{height:100%;width:0;background:var(--teal)}
+.pray{font-family:"Gowun Batang",serif;font-size:clamp(19px,4.8vw,22px);line-height:1.85}
+.pray p{margin:0;padding:1px 8px;border-radius:8px;transition:background .35s,color .35s}
+.pray p.amen{margin-top:12px}
+.pray p.on{background:var(--soft);color:var(--teal)}
+.verse{background:var(--soft);border-radius:14px;padding:18px 18px 14px;margin:28px 0 0;font-family:"Gowun Batang",serif;font-size:18px;line-height:1.8}
+.verse .lab{font:14px "Gowun Dodum";color:var(--teal);margin-bottom:6px}
+.verse .ref{font:14px "Gowun Dodum";color:var(--teal);text-align:right;margin-top:6px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<main>
+  <div class="vsel" role="group" aria-label="낭독 목소리"><button data-v="f" aria-pressed="true">여성 낭독</button><button data-v="m" aria-pressed="false">남성 낭독</button><button data-v="" aria-pressed="false">반주만</button></div>
+  <button class="play" id="play">▶ 피아노와 함께 기도하기</button>
+  <div class="bar" aria-hidden="true"><div id="pg"></div></div>
+  <div class="pray" id="pray"></div>
+  <div class="verse"><div class="lab">이달의 말씀</div><div id="vs"></div><div class="ref" id="ref"></div></div>
+  <p class="note" id="note">반주에 맞춰 기도문이 한 줄씩 밝아져요. 소리가 안 들리면 무음 모드를 꺼주세요.</p>
+
+<style>
+.months{margin:34px 0 0}
+.months h2{font-size:20px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;border:2px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:17px;line-height:1.25}
+.grid a small{font-size:12.5px;color:var(--mute)}
+.grid a[aria-current=page]{background:var(--band);border-color:var(--band);color:#f3ead8}
+.grid a[aria-current=page] small{color:#d7e4e2}
+.me{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:18px;border-radius:14px;background:var(--band);color:#f3ead8;text-decoration:none}
+.me b{font:700 20px "Gowun Batang",serif;display:block}
+.me span{font-size:15px;opacity:.9}
+.me i{font-style:normal;font-size:26px;margin-left:auto}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:24px 16px 34px}
+footer a{color:var(--teal)}
+</style>
+  <section class="months"><h2>다른 달의 기도</h2><div class="grid" id="grid"></div></section>
+  <a class="me" href="me/index.html"><div><b>하나님은 나를</b><span>세 가지 질문에 답하고 나만을 위한 시 받기</span></div><i>→</i></a>
+</main>
+<footer>도서출판 마음토닥 · <a href="https://shaonenglish.github.io/maeumtodak/">홈페이지</a></footer>
+
+<script>
+{
+const D=[{"m": 1, "theme": "새 시작", "title": "다시, 새해 앞에서", "body": ["하나님,", "쉰이 넘은 나이에도", "새해는 여전히 설레고, 조금은 두렵습니다.", "지나간 해의 아쉬움을 붙들기보다", "주님이 오늘 여시는 새 길을 보게 하소서.", "이 나이에 무엇을 새로 하겠느냐는 생각이 들 때마다", "광야에 길을 내시는 주님을 기억하게 하소서.", "올해는 서두르지 않고", "주님과 발맞추어 걷는 한 해가 되게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "보라 내가 새 일을 행하리니 이제 나타낼 것이라 너희가 그것을 알지 못하겠느냐 정녕히 내가 광야에 길과 사막에 강을 내리니", "ref": "이사야 43:19"}, {"m": 2, "theme": "나를 사랑하기", "title": "거울 앞에서", "body": ["하나님,", "거울 속 얼굴에 주름이 늘고", "몸이 예전 같지 않다는 것을 느낍니다.", "가족을 챙기느라 나를 돌보는 일은", "늘 맨 뒤로 미뤄 두었습니다.", "그런 나를 주님은 보배롭고 존귀하다 하시니", "오늘은 나도 나를 그렇게 바라보게 하소서.", "지친 몸을 탓하지 않고 아껴 주며", "나에게도 따뜻한 말을 건네게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "내가 너를 보배롭고 존귀하게 여기고 너를 사랑하였은즉", "ref": "이사야 43:4 중에서"}, {"m": 3, "theme": "용기", "title": "두려움이 찾아올 때", "body": ["하나님,", "검사 결과를 기다리는 날,", "일터에서 내 자리가 흔들리는 날,", "마음 한구석이 자꾸 움츠러듭니다.", "젊을 때보다 지킬 것이 많아져서인지", "두려움이 더 크게 느껴집니다.", "그때마다 “두려워 말라” 하시는 음성을 듣게 하소서.", "주님의 오른손이 나를 붙들고 계심을 믿고", "오늘 할 일을 담대히 하게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라", "ref": "이사야 41:10"}, {"m": 4, "theme": "관계", "title": "오래된 사이를 위하여", "body": ["하나님,", "오랜 친구와 형제자매,", "긴 세월 곁을 지켜 준 이름들을 떠올립니다.", "바쁘다는 핑계로 연락을 미루었고", "서운한 마음을 오래 품기도 했습니다.", "먼저 안부를 묻고, 먼저 고맙다고 말하는", "넉넉한 사람이 되게 하소서.", "남은 날들 동안 곁에 있는 사람들을", "더 많이 존중하고 아끼게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "형제를 사랑하여 서로 우애하고 존경하기를 서로 먼저 하며", "ref": "로마서 12:10"}, {"m": 5, "theme": "가족", "title": "부모와 자녀 사이에서", "body": ["하나님,", "연로하신 부모님을 돌보고", "제 길을 찾아가는 자녀를 지켜보며", "그 사이에 선 제 어깨가 무겁습니다.", "부모님께는 남은 시간이 아쉽고", "자녀에게는 다 해 주지 못해 미안합니다.", "우리 집을 세우시는 분이 주님이심을 기억하게 하소서.", "내가 다 짊어지려 하지 않고", "가족 하나하나를 주님 손에 맡기게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "여호와께서 집을 세우지 아니하시면 세우는 자의 수고가 헛되며 여호와께서 성을 지키지 아니하시면 파숫군의 경성함이 허사로다", "ref": "시편 127:1"}, {"m": 6, "theme": "일과 꿈", "title": "후반전의 꿈", "body": ["하나님,", "열심히 달려온 일터에서", "이제는 물러날 때를 생각하게 됩니다.", "쌓아 온 경험이 쓸모없어질까 불안하고", "아직 이루지 못한 꿈이 마음에 남아 있습니다.", "인생의 후반전에도 맡기실 일이 있음을 믿습니다.", "나의 계획을 주님께 맡기오니", "남은 힘과 지혜를 귀하게 쓰게 하소서.", "꿈꾸기에 늦은 나이는 없음을 알게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "너의 행사를 여호와께 맡기라 그리하면 너의 경영하는 것이 이루리라", "ref": "잠언 16:3"}, {"m": 7, "theme": "쉼", "title": "잠시 멈추어", "body": ["하나님,", "쉬는 법을 잊고 살았습니다.", "쉬면 뒤처질 것 같아서,", "내가 아니면 안 될 것 같아서", "늘 무언가를 붙들고 있었습니다.", "무거운 짐 진 자에게 “내게로 오라” 하시는 주님,", "이 여름에는 짐을 잠시 내려놓고", "주님 품에서 깊이 숨 쉬게 하소서.", "몸과 마음이 새로워지는 쉼을 주소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라", "ref": "마태복음 11:28"}, {"m": 8, "theme": "견딤", "title": "지치지 않게", "body": ["하나님,", "뜻대로 풀리지 않는 날이 길어집니다.", "몸은 쉽게 지치고, 마음은 더 쉽게 무너집니다.", "그래도 오늘 하루를 버텨 낸 저를", "주님은 다 알고 계십니다.", "주님을 앙망하는 자에게 새 힘을 주신다는", "약속을 붙듭니다.", "달려가지 못하는 날에는 걸어가게 하시고", "다시 날아오를 날을 기대하게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리의 날개치며 올라감 같을 것이요 달음박질하여도 곤비치 아니하겠고 걸어가도 피곤치 아니하리로다", "ref": "이사야 40:31"}, {"m": 9, "theme": "감사", "title": "이만큼 온 것에 감사", "body": ["하나님,", "돌아보니 감사할 것이 참 많습니다.", "고비마다 넘어지지 않게 붙잡아 주셨고", "필요한 때마다 사람을 보내 주셨습니다.", "당연하게 여겼던 오늘 아침의 숨,", "함께 밥을 먹을 수 있는 사람들,", "아직 일할 수 있는 두 손에 감사합니다.", "불평보다 감사를 먼저 말하는", "가을이 되게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라", "ref": "데살로니가전서 5:16-18"}, {"m": 10, "theme": "내려놓음", "title": "맡기는 연습", "body": ["하나님,", "자녀의 앞날, 노후의 걱정, 건강에 대한 염려가", "밤마다 머릿속을 맴돕니다.", "걱정한다고 달라지지 않는 줄 알면서도", "손에서 놓지 못하고 있습니다.", "“너희 염려를 다 주께 맡겨 버리라” 하신 말씀대로", "오늘 밤에는 하나씩 주님께 내려놓습니다.", "내가 붙들 수 없는 것은 주님이 붙드심을 믿고", "편안히 잠들게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "너희 염려를 다 주께 맡겨 버리라 이는 저가 너희를 권고하심이니라", "ref": "베드로전서 5:7"}, {"m": 11, "theme": "돌아봄", "title": "나의 날을 세며", "body": ["하나님,", "한 해가 저물어 가듯", "내 인생의 계절도 가을에 와 있음을 느낍니다.", "지나온 날에는 후회도 있고", "다시 돌아가고 싶은 순간도 있습니다.", "그 모든 날에 주님이 함께 계셨음을 고백합니다.", "남은 날을 헛되이 보내지 않도록", "지혜로운 마음을 주소서.", "더 사랑하고, 더 용서하며 살게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "우리에게 우리 날 계수함을 가르치사 지혜의 마음을 얻게 하소서", "ref": "시편 90:12"}, {"m": 12, "theme": "축복과 소망", "title": "다가올 날을 향하여", "body": ["하나님,", "한 해를 지켜 주신 은혜에 감사드립니다.", "쉰의 고개를 넘어가는 지금,", "앞으로의 날들이 더 깊고 따뜻하기를 소망합니다.", "나이 들어 가는 것이 잃어 가는 것이 아니라", "주님을 더 알아 가는 것이 되게 하소서.", "나의 가족과 이웃에게", "주님의 복과 평강이 머물게 하소서.", "새해에도 주님의 얼굴 빛 아래 살게 하소서.", "예수님의 이름으로 기도합니다. 아멘."], "verse": "여호와는 네게 복을 주시고 너를 지키시기를 원하며 여호와는 그 얼굴로 네게 비취사 은혜 베푸시기를 원하며 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라", "ref": "민수기 6:24-26 중에서"}];
+const BAR=3.529,INTRO=2*BAR;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let VOICE='f';try{const v=localStorage.getItem('pray-voice');if(v!==null)VOICE=v}catch(e){}
+let cur=0,ctx=null,G=null,srcs=[],raf=0,playing=false,piano=null,marks=[],end=0,t0=0;
+
+function pick(){
+ let m=1;
+ try{const q=new URLSearchParams(location.search).get('m');if(q)m=parseInt(q,10)}catch(e){}
+ const h=parseInt((location.hash||'').replace('#m','').replace('#',''),10);if(h)m=h;
+ return Math.min(12,Math.max(1,m||1))-1;
+}
+function render(){
+ const d=D[cur];
+ $('mon').innerHTML=`${d.m}월<span>${esc(d.theme)}</span>`;
+ $('ttl').textContent=d.title;
+ document.title=`${d.m}월의 기도 · 나는 50대입니다`;
+ $('pray').innerHTML=d.body.map((l,i)=>`<p data-i="${i}" class="${i===d.body.length-1?'amen':''}">${esc(l)}</p>`).join('');
+ $('vs').textContent=d.verse;$('ref').textContent=d.ref;
+ $('grid').innerHTML=D.map((x,i)=>`<a href="?m=${String(x.m).padStart(2,'0')}" data-i="${i}" ${i===cur?'aria-current="page"':''}>${x.m}월<small>${esc(x.theme)}</small></a>`).join('');
+}
+$('grid').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();stop();cur=+a.dataset.i;
+ try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){} render();window.scrollTo({top:0,behavior:'smooth'})};
+
+const hl=i=>{for(const p of $('pray').children)p.classList.toggle('on',+p.dataset.i===i)};
+function stop(){
+ playing=false;cancelAnimationFrame(raf);
+ for(const s of srcs){try{s.stop()}catch(e){}}srcs=[];
+ hl(-1);$('pg').style.width='0';$('play').textContent='▶ 피아노와 함께 기도하기';
+}
+async function buf(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return ctx.decodeAudioData(await r.arrayBuffer())}
+$('play').onclick=async()=>{
+ if(playing){stop();return}
+ playing=true;$('play').textContent='준비 중…';
+ try{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();G=ctx.createGain();G.connect(ctx.destination)}
+  await ctx.resume();
+  if(!piano)piano=await buf('../pray-assets/piano.mp3');
+  const d=D[cur];
+  /* 낭독 녹음: audio/01-f.mp3(여성), audio/01-m.mp3(남성) … 올라오면 자동 재생 */
+  let voice=null;if(VOICE){try{voice=await buf(`audio/${String(d.m).padStart(2,'0')}-${VOICE}.mp3`)}catch(e){$('note').textContent='이 달의 '+(VOICE==='f'?'여성':'남성')+' 낭독은 준비 중이에요. 반주에 맞춰 함께 읽어 보세요.'}}
+  if(!playing)return;
+  t0=ctx.currentTime+.15;
+  G.gain.cancelScheduledValues(0);G.gain.setValueAtTime(1,t0);
+  const pg=ctx.createGain();pg.connect(G);pg.gain.setValueAtTime(.9,t0);
+  const ps=ctx.createBufferSource();ps.buffer=piano;ps.connect(pg);ps.start(t0);srcs.push(ps);
+  marks=[];let t=t0+INTRO;
+  if(voice){
+   pg.gain.setTargetAtTime(.35,t-.8,.5);
+   const vs=ctx.createBufferSource();vs.buffer=voice;vs.connect(G);vs.start(t);srcs.push(vs);
+   const per=voice.duration/d.body.length;d.body.forEach((_,i)=>marks.push([t+i*per,i]));
+   end=t+voice.duration;pg.gain.setTargetAtTime(.9,end,.8);
+  }else{
+   d.body.forEach((l,i)=>{marks.push([t,i]);t+=Math.max(2.6,l.length*.24)+(i===0||i===d.body.length-2?1.2:.5)});
+   end=t;
+  }
+  const fin=end+BAR;
+  G.gain.setValueAtTime(1,fin);G.gain.linearRampToValueAtTime(0,fin+5);
+  $('play').textContent='■ 멈추기';
+  const loop=()=>{
+   if(!playing)return;
+   const now=ctx.currentTime;let c=-1;
+   for(const [tm,i] of marks)if(now>=tm)c=i;
+   hl(now>end+1?-1:c);
+   $('pg').style.width=Math.min(100,(now-t0)/(fin+5-t0)*100)+'%';
+   if(now>fin+5.2){stop();return}
+   raf=requestAnimationFrame(loop);
+  };loop();
+ }catch(e){stop();$('note').textContent='소리를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
+};
+const vb=()=>{for(const b of document.querySelectorAll('.vsel button'))b.setAttribute('aria-pressed',b.dataset.v===VOICE)};
+document.querySelector('.vsel').onclick=e=>{const b=e.target.closest('button');if(!b)return;VOICE=b.dataset.v;try{localStorage.setItem('pray-voice',VOICE)}catch(_){}vb();if(playing)stop()};
+cur=pick();render();vb();
+}
+</script>
+</body>
+</html>
