@@ -890,11 +890,24 @@ function phaseText(e){
   return { open:'지금 쓸 수 있습니다. 마감 ' + e.deadline, late:'지난 달 기록입니다. 12월 21일 전까지 채울 수 있습니다.', later:'아직 열리지 않았습니다.', closed:'마감되었습니다.', ready:(Number(e.month) === 1 ? '지금 쓸 수 있습니다.' : YEAR + '년 ' + e.month + '월 1일에 열립니다.') }[e.phase] || '';
 }
 
+/* 저장된 내용이 있는지 (빈 저장은 없는 것으로 본다) */
+function hasContent(e){
+  if(!e) return false;
+  var s = e.subj || {}, m = e.mc || {};
+  if(Object.keys(s).some(function(k){ return String(s[k] || '').trim(); })) return true;
+  if(Object.keys(m).some(function(k){ return String(m[k] || '').trim(); })) return true;
+  return !!(e.photo1 || e.photo2);
+}
+
+function headHtml(e){
+  return '<b>' + e.month + '월 질문지</b> · ' + esc(phaseText(e)) + (hasContent(e) && e.updatedAt ? ' · 마지막 저장 ' + esc(e.updatedAt) : '');
+}
+
 function renderMonth(e){
   S.entry = e;
   var box = $('monthPanel'); box.innerHTML = '';
   var head = el('div','status-line');
-  head.innerHTML = '<b>' + e.month + '월 질문지</b> · ' + esc(phaseText(e)) + (e.updatedAt ? ' · 마지막 저장 ' + esc(e.updatedAt) : '');
+  head.innerHTML = headHtml(e);
   head.style.marginBottom = '14px';
   box.appendChild(head);
 
@@ -980,8 +993,7 @@ function renderMonth(e){
   }
 
   /* 저장된 내용이 있으면 보기 상태로, 비어 있으면 바로 쓰기 상태로 */
-  var hasContent = !!(e.updatedAt || (e.subj && Object.keys(e.subj).some(function(k){ return String(e.subj[k] || '').trim(); })) || (e.mc && Object.keys(e.mc).some(function(k){ return String(e.mc[k] || '').trim(); })) || e.photo1 || e.photo2);
-  setEditState(e.open && !hasContent, false);
+  setEditState(e.open && !hasContent(e), false);
   setRoomTools(!!e.open);
 }
 
@@ -1033,7 +1045,7 @@ function setSaveMsg(text, isErr){
 function refreshHead(){
   var st = document.querySelector('#monthPanel .status-line');
   if(!st || !S.entry) return;
-  st.innerHTML = '<b>' + S.entry.month + '월 질문지</b> · ' + esc(phaseText(S.entry)) + (S.entry.updatedAt ? ' · 마지막 저장 ' + esc(S.entry.updatedAt) : '');
+  st.innerHTML = headHtml(S.entry);
 }
 
 var photoData = { 1:'', 2:'' };
@@ -1116,7 +1128,7 @@ function saveEntry(){
     S.saving = false;
     btns.forEach(function(b){ b.disabled = false; b.textContent = b.dataset.label || '저장하기'; });
     if(!r.ok){ setSaveMsg(r.error || '저장하지 못했습니다.', true); return; }
-    if(S.entry){ S.entry.updatedAt = r.savedAt; }
+    if(S.entry){ S.entry.updatedAt = r.savedAt; S.entry.subj = subj; S.entry.mc = mc; }
     refreshHead();
     setSaveMsg('저장했습니다 (' + r.savedAt + ')', false);
     var note = $('editNote');
