@@ -720,6 +720,9 @@ function openRoom(token){
   api({action:'status', token:token}).then(function(r){
     if(!r.ok){
       if(r.needPay){ setLookup(''); $('lookupBox').hidden = true; $('roomCard').hidden = false; $('roomHero').innerHTML = esc((r.member&&r.member.hero)||'기록실') + '<small>입금 확인을 기다리고 있습니다.</small>'; $('monthTabs').innerHTML=''; $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">입금이 아직 확인되지 않았습니다. 입금 후 영업일 기준 하루 안에 확인되며, 확인되는 즉시 이 메일로 기록실 링크가 발송됩니다.</div>'; $('decBox').hidden = true; return; }
+      try{ localStorage.removeItem(STORE_KEY); }catch(x){}
+      $('lookupBox').hidden = false; $('roomCard').hidden = true;
+      $('tokenInput').value = '';
       setLookup(r.error || '기록실을 열 수 없습니다.');
       return;
     }
