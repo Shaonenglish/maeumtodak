@@ -868,13 +868,14 @@ function loadMonth(month){
 function renderMonth(e){
   var box = $('monthPanel'); box.innerHTML = '';
   var head = el('div','status-line');
-  var phaseTxt = { open:'지금 쓸 수 있습니다. 마감 ' + e.deadline, late:'지난 달 기록입니다. 12월 21일 전까지 채울 수 있습니다.', later:'아직 열리지 않았습니다.', closed:'마감되었습니다.', ready:'2027년 1월 1일에 열립니다.' }[e.phase] || '';
+  var phaseTxt = { open:'지금 쓸 수 있습니다. 마감 ' + e.deadline, late:'지난 달 기록입니다. 12월 21일 전까지 채울 수 있습니다.', later:'아직 열리지 않았습니다.', closed:'마감되었습니다.', ready:(Number(e.month) === 1 ? '지금 쓸 수 있습니다.' : YEAR + '년 ' + e.month + '월 1일에 열립니다.') }[e.phase] || '';
   head.innerHTML = '<b>' + e.month + '월 질문지</b> · ' + esc(phaseTxt) + (e.updatedAt ? ' · 마지막 저장 ' + esc(e.updatedAt) : '');
   head.style.marginBottom = '18px';
   box.appendChild(head);
 
   if(!e.open){
-    box.appendChild(el('div','result','<b>지금은 저장할 수 없습니다.</b><br>' + esc(phaseTxt) + '<br>지난 기록은 12월 21일까지 채울 수 있습니다.'));
+    var extra = (e.phase === 'late' || e.phase === 'closed') ? '<br>지난 기록은 12월 21일까지 채울 수 있습니다.' : '';
+    box.appendChild(el('div','result','<b>지금은 저장할 수 없습니다.</b><br>' + esc(phaseTxt) + extra));
     // 보기용으로 내용은 보여 준다
   }
 
