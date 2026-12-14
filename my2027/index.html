@@ -481,7 +481,7 @@ textarea{resize:vertical; min-height:84px;}
         <div class="months" id="monthTabs"></div>
         <div id="monthPanel"></div>
 
-        <div class="dec-box" id="decBox">
+        <div class="dec-box" id="decBox" hidden>
           <h3>12월 — 표지와 책 제목</h3>
           <p class="hint" style="margin-bottom:14px;">표지 10종 중 하나를 고르고, 책 제목과 지은이를 적어 주세요. 고른 표지로 실제 책이 인쇄됩니다. 12월 21일까지 고칠 수 있습니다.</p>
           <div class="cv-stage">
@@ -733,7 +733,7 @@ function openRoom(token){
     loadMonth(first);
     loadBook();
     setLookup('');
-  }).catch(function(){ setLookup('연결이 잠시 막혔습니다. 잠시 뒤 다시 시도해 주세요.'); });
+  }).catch(function(err){ setLookup('연결이 잠시 막혔습니다. ' + String(err && (err.message || err))); });
 }
 
 function setLookup(msg){ $('lookupMsg').textContent = msg || ''; }
@@ -764,8 +764,8 @@ function loadMonth(month){
     renderMonth(r.entry);
     $('decBox').hidden = (month !== 12);
     if(month === 12) refreshRoomCover();
-  }).catch(function(){
-    $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">연결이 잠시 막혔습니다. 다시 눌러 주세요.</div>';
+  }).catch(function(err){
+    $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">연결이 잠시 막혔습니다. 다시 눌러 주세요.<br><small style="color:#8D8271;">' + esc(String(err && (err.message || err))) + '</small></div>';
   });
 }
 
