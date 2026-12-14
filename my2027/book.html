@@ -114,7 +114,7 @@ textarea{min-height:70px; resize:vertical; line-height:1.75;}
 .bk-page h2{font-size:17pt; line-height:1.4; letter-spacing:-.02em;}
 .bk-page .small{font-family:'Pretendard'; font-size:7.6pt; color:#8D8271; letter-spacing:.16em; text-transform:uppercase;}
 .bk-page .body{font-size:9.6pt; line-height:1.95; color:#3A3229; white-space:pre-wrap;}
-.bk-monthnum{font-family:'Cormorant',serif; font-size:44pt; line-height:1; color:#C0A16C;}
+.bk-monthnum{font-family:'SerifKR',serif; font-weight:700; font-size:34pt; line-height:1; color:#C0A16C;}
 .bk-mc{display:flex; flex-wrap:wrap; gap:5pt; margin:6mm 0;}
 .bk-mc span{font-family:'Pretendard'; font-size:7.2pt; border:0.4pt solid #E0D3BB; border-radius:20pt; padding:1.6pt 6pt; color:#6E614E;}
 .bk-sub{margin-top:5mm;}
@@ -145,10 +145,12 @@ textarea{min-height:70px; resize:vertical; line-height:1.75;}
   .bk-scale{zoom:.52;}
 }
 @media print{
-  body{background:#fff;}
-  .top,.sect,.editor,.noprint{display:none !important;}
+  body{background:#fff; padding:0;}
+  .top,.side,.sect,.noprint,#dashView,#loginView{display:none !important;}
+  .editor{display:block; padding:0 !important; gap:0 !important;}
+  .editor-main > .panel{display:none !important;}
   .book-shell{background:#fff; padding:0; border-radius:0; overflow:visible;}
-  .bk-scale{zoom:1;}
+  .bk-scale{zoom:1 !important;}
   #book{gap:0; display:block;}
   .bk-page{box-shadow:none; margin:0; break-after:page; page-break-after:always;}
   .bk-page:last-child{break-after:auto; page-break-after:auto;}
@@ -674,9 +676,10 @@ function renderBook(){
     var photos = '';
     if(e.photo1 || e.photo2){
       var n = (e.photo1 && e.photo2) ? 2 : 1;
-      photos = '<div class="bk-photos" style="grid-template-columns:' + (n===2?'1fr 1fr':'1fr') + '; margin-bottom:6mm;">' +
-        (e.photo1 ? '<img src="' + esc(e.photo1) + '" alt="">' : '') +
-        (e.photo2 ? '<img src="' + esc(e.photo2) + '" alt="">' : '') +
+      var hgt = (n === 2) ? '52mm' : '96mm';
+      photos = '<div class="bk-photos" style="grid-template-columns:' + (n===2?'1fr 1fr':'1fr') + '; margin-bottom:7mm;">' +
+        (e.photo1 ? '<img src="' + esc(e.photo1) + '" alt="" style="height:' + hgt + ';">' : '') +
+        (e.photo2 ? '<img src="' + esc(e.photo2) + '" alt="" style="height:' + hgt + ';">' : '') +
         '</div>';
     }
     var poemBlock = (hasSubj || photos)
@@ -689,7 +692,7 @@ function renderBook(){
 
   /* 6. 판권지 */
   var today = new Date();
-  var pubDate = (YEAR + 1) + '년 1월 ' + '5' + '일';
+  var pubDate = (YEAR + 1) + '년 1월';
   pages.push('<div class="bk-page"><div class="pad">' +
     '<div style="margin-top:60mm; text-align:center;">' +
     '<div style="font-family:SerifKR; font-size:13pt;">' + esc(title) + '</div>' +
