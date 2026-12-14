@@ -178,6 +178,21 @@ textarea{resize:vertical; min-height:84px;}
 .status-line b{color:var(--green2);}
 .save-msg{font-size:13px; color:var(--green2); font-weight:700;}
 .save-msg.err{color:var(--terra-d);}
+.room-tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+.btn:disabled{opacity:.6; cursor:default; transform:none; box-shadow:none;}
+.edit-note{font-size:13px; border-radius:12px; padding:11px 14px; margin-bottom:16px; line-height:1.7;}
+.edit-note.read{background:var(--paper2); border:1px solid var(--hair); color:#6C6252;}
+.edit-note.edit{background:var(--terra-l); border:1px solid #EBC3B6; color:var(--terra-d);}
+.edit-note b{font-weight:700;}
+.save-bottom{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:22px; padding-top:18px; border-top:1px dashed var(--hair);}
+.save-bottom .btn{min-width:136px;}
+.save-hint{font-size:12.2px; color:var(--mut); line-height:1.7; flex:1 1 160px;}
+.form-wrap.read .chips,
+.form-wrap.read .score,
+.form-wrap.read .photo-wrap{pointer-events:none;}
+.form-wrap.read textarea{background:#F7F1E5; cursor:default;}
+.form-wrap.read .chip,
+.form-wrap.read .score button{cursor:default;}
 .dec-box{margin-top:26px; padding-top:22px; border-top:1px dashed var(--hair);}
 .dec-box .acts{margin-top:14px;}
 .dec-box h3{font-family:'SerifKR',serif; font-size:17px; color:var(--ink); margin-bottom:6px;}
@@ -262,6 +277,10 @@ body.intro-mode .room-bar{display:block;}
   body.room-mode .room-hero small{font-size:11.8px;}
   body.room-mode .mtab{width:calc((100% - 35px)/6); padding:7px 0; font-size:12px;}
   body.room-mode .months{gap:5px; margin-bottom:16px;}
+  body.room-mode .room-tools{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; width:100%;}
+  body.room-mode .room-tools .btn{padding:8px 6px; font-size:12.2px; white-space:nowrap;}
+  .save-bottom .btn{min-width:0; flex:1 1 auto;}
+  .save-hint{flex:1 1 100%;}
   .room-bar-in{gap:6px; min-height:38px; font-size:11.8px;}
   .room-bar button{padding:4px 10px; font-size:11.2px;}
   .room-bar-txt{max-width:190px;}
@@ -530,8 +549,9 @@ body.intro-mode .room-bar{display:block;}
       <div id="roomCard" class="room-card" hidden>
         <div class="room-top">
           <div class="room-hero" id="roomHero">기록실</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="room-tools">
             <button class="btn btn-ghost btn-sm" type="button" id="roomSwitch">다른 링크로 열기</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="editBtn">수정하기</button>
             <button class="btn btn-terra btn-sm" type="button" id="saveBtn">저장하기</button>
           </div>
         </div>
@@ -764,7 +784,7 @@ $('copyAcct').addEventListener('click', function(){ copy('110-516-687712', this,
 $('copyAmt').addEventListener('click', function(){ copy('120000', this, '복사했어요'); });
 
 /* ─── 기록실 ───────────────────────────────────────────── */
-var S = { token:'', member:null, months:[], cur:1, entry:null, book:{cover:7,title:'',author:''} };
+var S = { token:'', member:null, months:[], cur:1, entry:null, book:{cover:7,title:'',author:''}, editing:false, saving:false };
 
 /* ─── 기록실 전용 모드 ─────────────────────────────────── */
 function roomLabel(hero){
@@ -792,7 +812,7 @@ function showRoomLoading(){
   $('monthTabs').innerHTML = '';
   $('monthPanel').innerHTML = '<div class="status-line">기록실을 여는 중…</div>';
   $('decBox').hidden = true;
-  $('saveBtn').style.display = 'none';
+  setRoomTools(false);
   window.scrollTo(0,0);
 }
 
@@ -801,7 +821,7 @@ function openRoom(token){
   setLookup('여는 중…');
   api({action:'status', token:token}).then(function(r){
     if(!r.ok){
-      if(r.needPay){ enterRoomMode((r.member&&r.member.hero)||''); setLookup(''); $('lookupBox').hidden = true; $('roomCard').hidden = false; $('roomHero').innerHTML = esc((r.member&&r.member.hero)||'기록실') + '<small>입금 확인을 기다리고 있습니다.</small>'; $('monthTabs').innerHTML=''; $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">입금이 아직 확인되지 않았습니다. 입금 후 영업일 기준 하루 안에 확인되며, 확인되는 즉시 이 메일로 기록실 링크가 발송됩니다.</div>'; $('decBox').hidden = true; return; }
+      if(r.needPay){ enterRoomMode((r.member&&r.member.hero)||''); setLookup(''); $('lookupBox').hidden = true; $('roomCard').hidden = false; $('roomHero').innerHTML = esc((r.member&&r.member.hero)||'기록실') + '<small>입금 확인을 기다리고 있습니다.</small>'; $('monthTabs').innerHTML=''; $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">입금이 아직 확인되지 않았습니다. 입금 후 영업일 기준 하루 안에 확인되며, 확인되는 즉시 이 메일로 기록실 링크가 발송됩니다.</div>'; $('decBox').hidden = true; setRoomTools(false); return; }
       leaveRoomMode();
       try{ localStorage.removeItem(STORE_KEY); }catch(x){}
       $('lookupBox').hidden = false; $('roomCard').hidden = true;
@@ -827,7 +847,7 @@ function openRoom(token){
     setLookup('연결이 잠시 막혔습니다. ' + why);
     if(document.body.classList.contains('room-mode')){
       $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;"><b>기록실을 열지 못했습니다.</b><br>잠시 뒤 다시 열어 주세요.<br><small style="color:#8D8271;">' + esc(why) + '</small></div>';
-      $('saveBtn').style.display = 'none';
+      setRoomTools(false);
     }
   });
 }
@@ -853,7 +873,7 @@ function loadMonth(month){
   renderTabs();
   $('monthPanel').innerHTML = '<div class="status-line">불러오는 중…</div>';
   api({action:'getEntry', token:S.token, month:month}).then(function(r){
-    if(!r.ok){ $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">' + esc(r.error||'불러오지 못했습니다.') + '</div>'; return; }
+    if(!r.ok){ $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">' + esc(r.error||'불러오지 못했습니다.') + '</div>'; setRoomTools(false); return; }
     S.entry = r.entry;
     photoData[1] = r.entry.photo1 || '';
     photoData[2] = r.entry.photo2 || '';
@@ -862,25 +882,34 @@ function loadMonth(month){
     if(month === 12) refreshRoomCover();
   }).catch(function(err){
     $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;">연결이 잠시 막혔습니다. 다시 눌러 주세요.<br><small style="color:#8D8271;">' + esc(String(err && (err.message || err))) + '</small></div>';
+    setRoomTools(false);
   });
 }
 
+function phaseText(e){
+  return { open:'지금 쓸 수 있습니다. 마감 ' + e.deadline, late:'지난 달 기록입니다. 12월 21일 전까지 채울 수 있습니다.', later:'아직 열리지 않았습니다.', closed:'마감되었습니다.', ready:(Number(e.month) === 1 ? '지금 쓸 수 있습니다.' : YEAR + '년 ' + e.month + '월 1일에 열립니다.') }[e.phase] || '';
+}
+
 function renderMonth(e){
+  S.entry = e;
   var box = $('monthPanel'); box.innerHTML = '';
   var head = el('div','status-line');
-  var phaseTxt = { open:'지금 쓸 수 있습니다. 마감 ' + e.deadline, late:'지난 달 기록입니다. 12월 21일 전까지 채울 수 있습니다.', later:'아직 열리지 않았습니다.', closed:'마감되었습니다.', ready:(Number(e.month) === 1 ? '지금 쓸 수 있습니다.' : YEAR + '년 ' + e.month + '월 1일에 열립니다.') }[e.phase] || '';
-  head.innerHTML = '<b>' + e.month + '월 질문지</b> · ' + esc(phaseTxt) + (e.updatedAt ? ' · 마지막 저장 ' + esc(e.updatedAt) : '');
-  head.style.marginBottom = '18px';
+  head.innerHTML = '<b>' + e.month + '월 질문지</b> · ' + esc(phaseText(e)) + (e.updatedAt ? ' · 마지막 저장 ' + esc(e.updatedAt) : '');
+  head.style.marginBottom = '14px';
   box.appendChild(head);
 
   if(!e.open){
     var extra = (e.phase === 'late' || e.phase === 'closed') ? '<br>지난 기록은 12월 21일까지 채울 수 있습니다.' : '';
-    box.appendChild(el('div','result','<b>지금은 저장할 수 없습니다.</b><br>' + esc(phaseTxt) + extra));
+    box.appendChild(el('div','result','<b>지금은 저장할 수 없습니다.</b><br>' + esc(phaseText(e)) + extra));
     // 보기용으로 내용은 보여 준다
   }
 
-  var wrap = el('div');
-  wrap.style.opacity = e.open ? '1' : '.65';
+  /* 보기 ↔ 쓰기 안내 */
+  var note = el('div','edit-note'); note.id = 'editNote';
+  box.appendChild(note);
+
+  var wrap = el('div','form-wrap'); wrap.id = 'formWrap';
+  wrap.style.opacity = e.open ? '1' : '.6';
   wrap.style.pointerEvents = e.open ? 'auto' : 'none';
 
   /* 객관식 */
@@ -937,8 +966,74 @@ function renderMonth(e){
 
   box.appendChild(wrap);
 
-  /* 저장 버튼 상태 */
-  $('saveBtn').style.display = e.open ? '' : 'none';
+  /* 하단 저장하기 */
+  if(e.open){
+    var btm = el('div','save-bottom');
+    var b2 = el('button','btn btn-terra','저장하기');
+    b2.type = 'button'; b2.id = 'saveBtnB';
+    b2.addEventListener('click', function(){ saveEntry(); });
+    btm.appendChild(b2);
+    var msg2 = el('span','save-msg'); msg2.id = 'saveMsgB';
+    btm.appendChild(msg2);
+    btm.appendChild(el('div','save-hint','고친 내용은 저장하기를 눌러야 책에 반영됩니다. 한 번 저장한 뒤에도 마감 전이라면 몇 번이든 다시 고칠 수 있습니다.'));
+    box.appendChild(btm);
+  }
+
+  /* 저장된 내용이 있으면 보기 상태로, 비어 있으면 바로 쓰기 상태로 */
+  var hasContent = !!(e.updatedAt || (e.subj && Object.keys(e.subj).some(function(k){ return String(e.subj[k] || '').trim(); })) || (e.mc && Object.keys(e.mc).some(function(k){ return String(e.mc[k] || '').trim(); })) || e.photo1 || e.photo2);
+  setEditState(e.open && !hasContent, false);
+  setRoomTools(!!e.open);
+}
+
+/* 저장 버튼·수정하기 버튼 보임/숨김 */
+function setRoomTools(open){
+  var s = $('saveBtn'), b = $('editBtn');
+  if(s) s.style.display = open ? '' : 'none';
+  if(b) b.style.display = open ? '' : 'none';
+}
+
+/* 보기 ↔ 쓰기 상태 */
+function setEditState(on, focusFirst){
+  var wrap = $('formWrap');
+  if(!wrap) return;
+  var open = !!(S.entry && S.entry.open);
+  var editing = !!open && !!on;
+  S.editing = editing;
+  wrap.classList.toggle('read', !editing);
+  Array.prototype.forEach.call(wrap.querySelectorAll('textarea[data-k]'), function(ta){ ta.readOnly = !editing; });
+  var note = $('editNote');
+  if(note){
+    if(!open){
+      note.hidden = true; note.className = 'edit-note'; note.innerHTML = '';
+    } else if(editing){
+      note.hidden = false; note.className = 'edit-note edit';
+      note.innerHTML = '<b>고칠 내용을 적어 주세요.</b> 다 적으셨으면 <b>저장하기</b>를 눌러 주세요.';
+    } else {
+      note.hidden = false; note.className = 'edit-note read';
+      note.innerHTML = '저장된 기록입니다. 고치려면 위의 <b>수정하기</b>를 눌러 주세요.';
+    }
+  }
+  var eb = $('editBtn');
+  if(eb) eb.setAttribute('aria-pressed', editing ? 'true' : 'false');
+  if(focusFirst && editing){
+    var firstQ = wrap.querySelector('.q');
+    if(firstQ){ try{ firstQ.scrollIntoView({behavior:'smooth', block:'center'}); }catch(x){ firstQ.scrollIntoView(); } }
+    var f = wrap.querySelector('.score button');
+    if(f) setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(x){ try{ f.focus(); }catch(y){} } }, 340);
+  }
+}
+
+function setSaveMsg(text, isErr){
+  var m = $('saveMsgB');
+  if(!m) return;
+  m.className = 'save-msg' + (isErr ? ' err' : '');
+  m.textContent = text || '';
+}
+
+function refreshHead(){
+  var st = document.querySelector('#monthPanel .status-line');
+  if(!st || !S.entry) return;
+  st.innerHTML = '<b>' + S.entry.month + '월 질문지</b> · ' + esc(phaseText(S.entry)) + (S.entry.updatedAt ? ' · 마지막 저장 ' + esc(S.entry.updatedAt) : '');
 }
 
 var photoData = { 1:'', 2:'' };
@@ -994,8 +1089,10 @@ function resizeImage(file, maxSide, quality){
   });
 }
 
-/* 저장 */
-$('saveBtn').addEventListener('click', function(){
+/* 저장 — 상단·하단 저장하기 버튼 공용 */
+function saveEntry(){
+  if(S.saving) return;
+  var btns = [$('saveBtn'), $('saveBtnB')].filter(function(b){ return !!b; });
   var mc = {};
   var sc = document.querySelector('#monthPanel .score');
   if(sc){ var on = sc.querySelector('.on'); if(on) mc.cond = on.dataset.v; }
@@ -1008,22 +1105,46 @@ $('saveBtn').addEventListener('click', function(){
   var subj = {};
   document.querySelectorAll('#monthPanel textarea[data-k]').forEach(function(ta){ subj[ta.dataset.k] = ta.value; });
 
-  var btn = $('saveBtn'); btn.disabled = true; btn.textContent = '저장 중…';
+  S.saving = true;
+  btns.forEach(function(b){ b.disabled = true; b.dataset.label = b.textContent; b.textContent = '저장 중…'; });
+  setSaveMsg('', false);
   api({ action:'saveEntry', token:S.token, month:S.cur,
         mc: mc, subj: subj,
         photo1: photoData[1] || (S.entry && S.entry.photo1) || '',
         photo2: photoData[2] || (S.entry && S.entry.photo2) || '' })
   .then(function(r){
-    btn.disabled = false; btn.textContent = '저장하기';
-    if(!r.ok){ alert(r.error || '저장하지 못했습니다.'); return; }
-    var msg = document.querySelector('#monthPanel .status-line');
-    if(msg) msg.innerHTML = msg.innerHTML + ' · <b>저장했습니다 (' + esc(r.savedAt) + ')</b>';
-    api({action:'status', token:S.token}).then(function(s){ if(s.ok){ S.months = s.months; renderTabs(); } });
+    S.saving = false;
+    btns.forEach(function(b){ b.disabled = false; b.textContent = b.dataset.label || '저장하기'; });
+    if(!r.ok){ setSaveMsg(r.error || '저장하지 못했습니다.', true); return; }
+    if(S.entry){ S.entry.updatedAt = r.savedAt; }
+    refreshHead();
+    setSaveMsg('저장했습니다 (' + r.savedAt + ')', false);
+    var note = $('editNote');
+    if(note && S.entry && S.entry.open && !S.editing){
+      note.className = 'edit-note read';
+      note.innerHTML = '저장된 기록입니다. 고치려면 위의 <b>수정하기</b>를 눌러 주세요.';
+    }
+    api({action:'status', token:S.token}).then(function(s){ if(s.ok){ S.months = s.months; renderTabs(); } }).catch(function(){});
     loadBook();
   }).catch(function(){
-    btn.disabled = false; btn.textContent = '저장하기';
-    alert('연결이 잠시 막혔습니다. 다시 눌러 주세요.');
+    S.saving = false;
+    btns.forEach(function(b){ b.disabled = false; b.textContent = b.dataset.label || '저장하기'; });
+    setSaveMsg('연결이 잠시 막혔습니다. 다시 눌러 주세요.', true);
   });
+}
+$('saveBtn').addEventListener('click', function(){ saveEntry(); });
+
+/* 수정하기 — 저장된 기록을 다시 고칠 수 있게 열어 준다 */
+$('editBtn').addEventListener('click', function(){
+  var e = S.entry;
+  if(!e) return;
+  if(!e.open){
+    var msg = e.phase === 'ready' ? (YEAR + '년 ' + e.month + '월 1일에 열립니다.') : phaseText(e);
+    setSaveMsg(msg, true);
+    return;
+  }
+  setEditState(true, true);
+  setSaveMsg('', false);
 });
 
 /* 12월 책 정보 */
