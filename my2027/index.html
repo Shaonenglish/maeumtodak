@@ -802,7 +802,7 @@ function renderMonth(e){
   [['keyword','02'],['emotion','03'],['season','04']].forEach(function(pair){
     var key = pair[0], no = pair[1];
     var q = el('div','q');
-    q.innerHTML = '<div class="ql"><span>' + no + '</span>' + MC[key === 'keyword' ? 'keyword' : key] + '</div>';
+    q.innerHTML = '<div class="ql"><span>' + no + '</span>' + MC_LABEL[key] + '</div>';
     var cbox = el('div','chips');
     Q[key === 'keyword' ? 'keywords' : (key === 'emotion' ? 'emotions' : 'seasons')].forEach(function(v){
       var b = el('button', mc[key] === v ? 'chip on' : 'chip', v); b.type='button';
