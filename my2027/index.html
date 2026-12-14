@@ -822,7 +822,14 @@ function openRoom(token){
     loadMonth(first);
     loadBook();
     setLookup('');
-  }).catch(function(err){ setLookup('연결이 잠시 막혔습니다. ' + String(err && (err.message || err))); });
+  }).catch(function(err){
+    var why = String(err && (err.message || err));
+    setLookup('연결이 잠시 막혔습니다. ' + why);
+    if(document.body.classList.contains('room-mode')){
+      $('monthPanel').innerHTML = '<div class="result" style="background:#FBEAE3;border-color:#EBC3B6;"><b>기록실을 열지 못했습니다.</b><br>잠시 뒤 다시 열어 주세요.<br><small style="color:#8D8271;">' + esc(why) + '</small></div>';
+      $('saveBtn').style.display = 'none';
+    }
+  });
 }
 
 function setLookup(msg){ $('lookupMsg').textContent = msg || ''; }
