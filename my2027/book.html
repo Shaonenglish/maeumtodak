@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About 2027 · 관리자 · 책 조판 · 도서출판 마음토닥</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/logo_v.png">
+<style>
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'SerifKR';src:url('../assets/fonts/NotoSerifKR-Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'SerifKR';src:url('../assets/fonts/NotoSerifKR-Bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Cormorant';src:url('../assets/fonts/CormorantGaramond.woff2') format('woff2');font-weight:300 700;font-display:swap;}
+
+:root{
+  --paper:#FDFAF3; --ink:#2A231C; --ink2:#4E4437; --mut:#8D8271; --hair:#EADFCB;
+  --green:#2F4A3E; --green2:#3E5C4E; --terra:#C0593F; --terra-d:#A8482F; --gold:#C0A16C;
+  --shadow:0 10px 26px rgba(88,68,44,.10);
+}
+*{box-sizing:border-box;}
+body{margin:0; background:#F4EEE3; color:var(--ink2); font-family:'Pretendard',sans-serif; font-size:14.5px; line-height:1.7; letter-spacing:-.012em; word-break:keep-all;}
+h1,h2,h3,h4,p{margin:0;}
+a{color:inherit;}
+.wrap{width:min(1240px,calc(100% - 32px)); margin:0 auto;}
+.mono{font-variant-numeric:tabular-nums;}
+
+/* topbar */
+.top{background:var(--green); color:#EDF2EC; position:sticky; top:0; z-index:30;}
+.top-in{display:flex; align-items:center; justify-content:space-between; gap:14px; height:58px;}
+.top .b{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.01em;}
+.top .b img{height:26px; filter:brightness(0) invert(1); opacity:.95;}
+.top .b small{font-weight:400; color:#B7C9BB; font-size:12px;}
+.top .r{display:flex; gap:8px; align-items:center;}
+.btn{border:0; border-radius:999px; padding:9px 16px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
+.btn-p{background:var(--terra); color:#fff;}
+.btn-p:hover{background:var(--terra-d);}
+.btn-g{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.28);}
+.btn-g:hover{background:rgba(255,255,255,.24);}
+.btn-o{background:#fff; color:var(--ink); border:1px solid var(--hair);}
+.btn-o:hover{border-color:var(--gold);}
+.btn-s{padding:6px 12px; font-size:12.3px;}
+.btn:disabled{opacity:.5; cursor:default;}
+
+/* login */
+.login{max-width:420px; margin:12vh auto; background:#fff; border-radius:18px; box-shadow:var(--shadow); padding:32px;}
+.login h1{font-family:'SerifKR',serif; font-size:22px; color:var(--ink); margin-bottom:6px;}
+.login p{font-size:13px; color:var(--mut); margin-bottom:18px;}
+input[type=text],input[type=password],textarea{width:100%; border:1px solid #E2D6C0; background:#FDFBF6; border-radius:11px; padding:11px 13px; font-family:inherit; font-size:14px; color:var(--ink); outline:none;}
+input:focus,textarea:focus{border-color:var(--green); background:#fff;}
+.lbl{display:block; font-size:12.4px; font-weight:700; color:var(--ink); margin:0 0 6px;}
+.msg{font-size:13px; color:var(--terra-d); margin-top:10px; min-height:20px;}
+
+/* dashboard */
+.sect{padding:22px 0 10px;}
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px;}
+.stat{background:#fff; border-radius:14px; padding:16px 18px; box-shadow:var(--shadow);}
+.stat .k{font-size:11.5px; color:var(--mut); font-weight:700; letter-spacing:.06em;}
+.stat .v{font-family:'SerifKR',serif; font-size:26px; color:var(--ink); margin-top:4px;}
+.stat .v small{font-family:'Pretendard'; font-size:12px; color:var(--mut);}
+.panel{background:#fff; border-radius:16px; box-shadow:var(--shadow); overflow:hidden;}
+.panel-h{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--hair);}
+.panel-h h2{font-family:'SerifKR',serif; font-size:16.5px; color:var(--ink);}
+table{width:100%; border-collapse:collapse; font-size:13.2px;}
+th,td{padding:10px 8px; text-align:left; border-bottom:1px solid #F1E9DA; vertical-align:middle;}
+th{font-size:11.5px; color:var(--mut); font-weight:700; letter-spacing:.04em; background:#FDFBF6; position:sticky; top:58px;}
+td.c,th.c{text-align:center;}
+tr:hover td{background:#FEFCF7;}
+.tag{display:inline-block; font-size:11px; font-weight:700; border-radius:999px; padding:2px 8px;}
+.tag.paid{background:#E7F0E9; color:#2F5C46;}
+.tag.wait{background:#FBEAE3; color:#A8482F;}
+.tag.test{background:#FFF3D6; color:#8A6A1F;}
+.mgrid{display:flex; gap:2px; justify-content:center;}
+.mgrid span{width:13px; height:13px; border-radius:3px; background:#F0E8D9; display:block; font-size:0;}
+.mgrid span.v1{background:#E8C9A8;}
+.mgrid span.v2{background:#6E9A85;}
+.mgrid span.cl{background:#EFEDE8;}
+.tbl-scroll{max-height:58vh; overflow:auto;}
+.empty{padding:40px; text-align:center; color:var(--mut); font-size:13.5px;}
+
+/* editor */
+.editor{display:grid; grid-template-columns:330px 1fr; gap:16px; padding:16px 0 60px; align-items:start;}
+.side{position:sticky; top:74px;}
+.side .panel{margin-bottom:12px;}
+.mlist{max-height:52vh; overflow:auto;}
+.mrow{display:flex; gap:8px; align-items:center; padding:9px 14px; border-bottom:1px solid #F4EDE0; cursor:pointer; font-size:12.8px;}
+.mrow:hover{background:#FEFCF7;}
+.mrow.on{background:#F2F6F1;}
+.mrow .no{width:26px; font-weight:700; color:var(--ink);}
+.mrow .st{flex:1; color:var(--mut); font-size:11.6px;}
+.mrow .dot{width:8px; height:8px; border-radius:50%; background:#E4DAC8;}
+.mrow .dot.v1{background:#D9A87A;}
+.mrow .dot.v2{background:#5E9078;}
+.editor-main .panel{padding:18px;}
+.fld{margin-bottom:12px;}
+.fld label{display:block; font-size:12.4px; font-weight:700; color:var(--ink); margin-bottom:5px;}
+.fld .hint{font-size:11.8px; color:var(--mut); margin-top:4px;}
+textarea{min-height:70px; resize:vertical; line-height:1.75;}
+.toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
+.blank-note{background:#FBF6EC; border:1px solid #EEDFC6; border-radius:10px; padding:10px 12px; font-size:12.4px; color:#7A6A50; margin-bottom:12px;}
+
+/* book */
+.book-shell{background:#EDE6D9; border-radius:16px; padding:18px; overflow:auto;}
+.bk-scale{zoom:.78; transform-origin:top center;}
+#book{display:flex; flex-direction:column; align-items:center; gap:14px;}
+.bk-page{
+  width:148mm; height:210mm; background:#fff; position:relative; overflow:hidden;
+  box-shadow:0 8px 22px rgba(60,45,30,.18); page-break-after:always; break-after:page;
+  font-family:'SerifKR',serif; color:#2A231C;
+}
+.bk-page .pad{position:absolute; inset:16mm 15mm;}
+.bk-page h2{font-size:17pt; line-height:1.4; letter-spacing:-.02em;}
+.bk-page .small{font-family:'Pretendard'; font-size:7.6pt; color:#8D8271; letter-spacing:.16em; text-transform:uppercase;}
+.bk-page .body{font-size:9.6pt; line-height:1.95; color:#3A3229; white-space:pre-wrap;}
+.bk-monthnum{font-family:'Cormorant',serif; font-size:44pt; line-height:1; color:#C0A16C;}
+.bk-mc{display:flex; flex-wrap:wrap; gap:5pt; margin:6mm 0;}
+.bk-mc span{font-family:'Pretendard'; font-size:7.2pt; border:0.4pt solid #E0D3BB; border-radius:20pt; padding:1.6pt 6pt; color:#6E614E;}
+.bk-sub{margin-top:5mm;}
+.bk-sub h4{font-family:'Pretendard'; font-size:7.8pt; font-weight:700; color:#A8482F; letter-spacing:.1em; margin-bottom:1.4mm;}
+.bk-photos{display:grid; gap:4mm;}
+.bk-photos img{width:100%; object-fit:cover; border-radius:1.5mm; display:block;}
+.bk-poem{font-size:9.6pt; line-height:2.1; white-space:pre-wrap; color:#3A3229;}
+.bk-poem .t{font-family:'Pretendard'; font-size:7.6pt; letter-spacing:.16em; color:#A8482F; margin-bottom:2mm;}
+.bk-cover svg{width:100%; height:100%; display:block;}
+.bk-tole{display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; text-align:center;}
+.bk-tole .t{font-family:'SerifKR'; font-size:22pt; line-height:1.5;}
+.bk-tole .a{font-size:11pt; color:#4E4437; margin-top:10mm;}
+.bk-tole .p{font-family:'Pretendard'; font-size:8pt; color:#8D8271; letter-spacing:.2em; margin-top:16mm;}
+.bk-toc li{font-size:9.6pt; line-height:2.2; list-style:none; border-bottom:0.3pt dotted #DCCFB8; display:flex; justify-content:space-between;}
+.bk-toc{padding:0; margin:6mm 0 0;}
+.bk-toc .k{color:#8D8271; font-size:8.4pt;}
+.bk-sum table{width:100%; border-collapse:collapse; font-size:8.4pt; font-family:'Pretendard';}
+.bk-sum th,.bk-sum td{border-bottom:0.3pt solid #E6DAC6; padding:2.2mm 1mm; text-align:center;}
+.bk-sum th{color:#8D8271; font-size:7.4pt;}
+.bk-copy{position:absolute; bottom:14mm; left:15mm; right:15mm; font-family:'Pretendard'; font-size:8pt; line-height:1.9; color:#5B5142;}
+.bk-copy b{color:#2A231C;}
+.bk-memo{display:flex; align-items:center; justify-content:center; color:#D9CDB8; font-family:'Pretendard'; font-size:9pt; letter-spacing:.3em;}
+
+@media (max-width:980px){
+  .editor{grid-template-columns:1fr;}
+  .side{position:static;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .bk-scale{zoom:.52;}
+}
+@media print{
+  body{background:#fff;}
+  .top,.sect,.editor,.noprint{display:none !important;}
+  .book-shell{background:#fff; padding:0; border-radius:0; overflow:visible;}
+  .bk-scale{zoom:1;}
+  #book{gap:0; display:block;}
+  .bk-page{box-shadow:none; margin:0; break-after:page; page-break-after:always;}
+  .bk-page:last-child{break-after:auto; page-break-after:auto;}
+  @page{size:148mm 210mm; margin:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="top noprint">
+  <div class="wrap top-in">
+    <div class="b"><img src="../assets/logo_h.png" alt=""> About 2027 <small>관리자 · 책 조판</small></div>
+    <div class="r" id="topRight" hidden>
+      <span id="modeTag" class="tag test" hidden>TEST</span>
+      <button class="btn btn-g btn-s" type="button" id="backToList">신청자 목록</button>
+      <button class="btn btn-g btn-s" type="button" id="logoutBtn">나가기</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginView">
+  <div class="login">
+    <h1>About 2027 관리자</h1>
+    <p>신청자 관리와 책 조판을 하려면 관리자 키가 필요합니다. 키는 코드에 들어 있지 않고 구글 Apps Script 안에만 보관됩니다.</p>
+    <label class="lbl" for="adminKey">관리자 키</label>
+    <input type="password" id="adminKey" placeholder="ADMIN_KEY" autocomplete="current-password">
+    <div style="margin-top:14px;"><button class="btn btn-p" type="button" id="loginBtn" style="width:100%; justify-content:center;">들어가기</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashView" hidden>
+  <div class="wrap sect">
+    <div class="stat-row">
+      <div class="stat"><div class="k">전체 신청</div><div class="v" id="stAll">0<small> 명</small></div></div>
+      <div class="stat"><div class="k">입금 확인</div><div class="v" id="stPaid">0<small> 명</small></div></div>
+      <div class="stat"><div class="k">이번 달 작성 완료</div><div class="v" id="stThis">0<small> / 0</small></div></div>
+      <div class="stat"><div class="k">책 만드는 중</div><div class="v" id="stBook">0<small> 권</small></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>신청자 · 월별 작성 현황</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="filterInput" placeholder="이름·이메일로 찾기" style="width:200px; padding:7px 11px; font-size:12.5px;">
+          <button class="btn btn-o btn-s" type="button" id="reloadBtn">새로고침</button>
+        </div>
+      </div>
+      <div class="tbl-scroll">
+        <table id="memberTable">
+          <thead>
+            <tr>
+              <th>신청번호</th><th>주인공</th><th>신청자</th><th>입금</th>
+              <th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th>
+              <th class="c">7</th><th class="c">8</th><th class="c">9</th><th class="c">10</th><th class="c">11</th><th class="c">12</th>
+              <th class="c">완성</th><th style="text-align:right;">작업</th>
+            </tr>
+          </thead>
+          <tbody id="memberBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="tableEmpty" hidden>아직 신청자가 없습니다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- EDITOR -->
+<div id="editView" hidden>
+  <div class="wrap editor">
+    <div class="side">
+      <div class="panel">
+        <div class="panel-h" style="padding:13px 16px;"><h2 id="edName">회원</h2></div>
+        <div style="padding:12px 16px; font-size:12.6px; color:#6C6252; line-height:1.9;" id="edMeta"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h" style="padding:13px 16px;"><h2>월별 기록</h2></div>
+        <div class="mlist" id="monthList"></div>
+      </div>
+      <div class="panel" style="padding:14px 16px;">
+        <div class="lbl">책 정보</div>
+        <div class="fld"><label>책 제목</label><input type="text" id="bTitle" maxlength="50" placeholder="About 2027"></div>
+        <div class="fld"><label>지은이</label><input type="text" id="bAuthor" maxlength="20" placeholder="김은영"></div>
+        <div class="fld"><label>표지 (1~10)</label>
+          <select id="bCover" style="width:100%; border:1px solid #E2D6C0; border-radius:11px; padding:10px 12px; font-family:inherit; font-size:14px; background:#FDFBF6;"></select>
+        </div>
+        <button class="btn btn-o btn-s" type="button" id="saveMeta" style="width:100%; justify-content:center;">책 정보 저장</button>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button class="btn btn-o btn-s" type="button" id="resendBtn" style="flex:1; justify-content:center;">이번 달 링크 발송</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-main">
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="toolbar">
+          <button class="btn btn-p btn-s" type="button" id="printBtn">PDF로 저장 / 인쇄</button>
+          <button class="btn btn-o btn-s" type="button" id="fillAllBtn">빈 달 모두 시·글로 채우기</button>
+          <span style="font-size:12.4px; color:#8D8271;" id="pageInfo"></span>
+        </div>
+        <div id="monthEditor"></div>
+      </div>
+      <div class="book-shell">
+        <div class="bk-scale"><div id="book"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="covers.js"></script>
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbxM-7moBrzIO-DgsrtHBz9_jAsYUdQDzaWDR0Qroi_UKIN1L__gplq4-t3eMlibjgun/exec';
+var YEAR = 2027;
+var BRAND = '도서출판 마음토닥';
+var MONTH_NAMES = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+var MONTH_SEASON = ['첫빛','설레는 겨울 끝','봄이 오는 길','꽃이 피는 달','초록이 짙어지는 달','한 해의 한가운데','무더위와 비','끝여름','선선한 시작','단풍','늦가을','한 해를 닫는 달'];
+
+/* 빈 달에 들어갈 창작 시·좋은 글 24편 (마음토닥 엮음) */
+var FILLERS = {
+  1: { poem:{ t:'첫 장', lines:'창에 서리가 앉은 아침\n아직 아무것도 정해지지 않은 하루가\n조용히 나를 기다린다\n올해는 무엇이든 될 수 있다는 말이\n이렇게 가벼운 줄은 몰랐다\n\n첫 장을 넘기고 나면\n두 번째 장은 조금 덜 무서울 것이다' },
+       prose:{ t:'결심보다 먼저 오는 것', lines:'새해는 결심의 계절이라고 한다. 그러나 결심보다 먼저 와야 하는 것이 있다. 지난해를 조금 미안해하는 마음이다.\n잘하지 못한 일, 미뤄 둔 약속, 끝내 전하지 못한 말. 그것들을 떠올리며 잠깐 서 있는 시간이 있어야 다음 걸음이 가벼워진다.\n올해는 거창한 목표 하나보다 작은 습관 하나를 남겨 보자. 아침에 창을 여는 일, 하루에 한 문장을 적는 일. 그런 것들이 쌓여 한 해의 모양이 된다.' } },
+  2: { poem:{ t:'설날의 문', lines:'문을 열면 먼저 발이 닿는\n차가운 마루의 감촉\n웃음소리가 아직 남아 있는 것 같은\n식탁의 빈자리\n\n사람은 떠나고 자리는 남아\n우리는 그 자리에 마음을 놓는다' },
+       prose:{ t:'온기의 방향', lines:'겨울에 사람을 만나면 온기의 방향을 알게 된다. 어떤 사람은 나를 데우고, 어떤 사람은 내가 그 사람을 데우고 있는지도 모른 채 온기를 내어준다.\n한 해의 시작에 그 온기를 세어 보면 좋겠다. 몇 명의 이름이 떠오르는지. 그 이름들이 올해 내가 지켜야 할 사람들이다.' } },
+  3: { poem:{ t:'봄의 예고', lines:'아직 나무는 겨울인데\n바람만 먼저 봄이다\n무언가 시작될 것 같은 예감은\n언제나 이렇게 사소한 데서 온다\n\n한 겹 벗은 코트\n조금 길어진 해' },
+       prose:{ t:'천천히 피는 것', lines:'꽃은 한 번에 피지 않는다. 어떤 봉오리는 이틀 만에 열리고, 어떤 봉오리는 열흘을 더 기다린다. 기다림의 길이가 다를 뿐 어느 것도 늦지 않는다.\n올해 내 계획 중에 아직 벌어지지 않은 것이 있다면, 그것이 늦은 것이 아니라 아직 기다리는 중이라고 생각해 보자.' } },
+  4: { poem:{ t:'네 번째 달', lines:'벚꽃이 지는 속도보다\n내 하루가 조금 느렸으면 했다\n꽃잎은 바람이 데려가지만\n나는 내 걸음으로 가겠다\n\n서두르지 않는 사람에게도\n봄은 끝까지 온다' },
+       prose:{ t:'계절을 닮은 마음', lines:'마음에도 계절이 있다. 어떤 날은 꽃처럼 들떠 있고, 어떤 날은 비를 머금은 채 무겁다. 그 변화를 탓하지 않아도 된다.\n중요한 것은 계절이 지나간다는 사실이다. 좋은 날도 지나가고 힘든 날도 지나간다. 그래서 오늘의 기분을 오늘의 전부로 여기지 않아도 된다.' } },
+  5: { poem:{ t:'초록', lines:'잎이 짙어지는 동안\n나는 무엇을 짙게 했나\n햇빛을 오래 받은 사람은\n말이 적어도 따뜻하다\n\n오늘은 조금 더 오래\n햇빛 속에 서 있자' },
+       prose:{ t:'자라는 일의 대부분', lines:'자라는 일의 대부분은 보이지 않는다. 뿌리가 뻗는 일, 흙 속에서 물을 빨아들이는 일. 우리가 보는 것은 어느 날 갑자기 돋아난 잎뿐이다.\n요즘 아무 성과가 없어 보인다면, 혹시 뿌리의 일을 하고 있는 것은 아닐까.' } },
+  6: { poem:{ t:'한 해의 한가운데', lines:'반환점에는 표지판이 없다\n그저 어느 날 문득\n절반쯤 왔다는 것을 안다\n\n숨을 고르고 뒤를 돌아보면\n내가 걸어온 길이\n생각보다 길고, 생각보다 푸르다' },
+       prose:{ t:'중간 점검', lines:'한 해의 절반에 서면 잘하고 있는지 궁금해진다. 답은 간단하다. 아직 계속하고 있으면 잘하고 있는 것이다.\n올해 처음 세운 계획 중에 지금도 마음에 남아 있는 것이 하나라도 있다면, 그것부터 다시 손에 쥐어 보자. 나머지는 내려놓아도 된다.' } },
+  7: { poem:{ t:'비 오는 날', lines:'비가 오면 세상이 조금 느려진다\n우산을 든 사람들의 걸음도\n창가에 놓인 화분도\n\n나는 오늘 아무것도 미루지 않기로 했다\n미루는 대신\n비를 오래 바라보기로 했다' },
+       prose:{ t:'쉬는 것도 일이다', lines:'쉬는 동안에도 마음은 일을 한다. 정리하고, 씻어 내고, 다시 시작할 자리를 만든다. 그래서 아무것도 하지 않은 하루가 사실은 아무것도 하지 않은 날이 아니다.\n더위가 오면 사람은 자연히 느려진다. 그 느려짐을 게으름이라 부르지 말자.' } },
+  8: { poem:{ t:'끝여름', lines:'매미가 그치면\n여름이 가는 소리가 난다\n아무도 말하지 않았는데\n모두가 안다\n\n가장 뜨거운 시간은\n가장 조용히 물러간다' },
+       prose:{ t:'남은 더위', lines:'계절이 바뀌는 자리에는 늘 며칠의 틈이 있다. 낮에는 여름이고 저녁에는 가을인 날들. 그 틈을 견디는 것이 사람 사는 일과 닮았다.\n지금 어딘가에서 애매하게 머물러 있다면, 그 애매함이 오래가지 않는다는 것만 기억하자.' } },
+  9: { poem:{ t:'선선한 시작', lines:'아침 공기에 손등을 대 보면\n여름이 남긴 온도와\n가을이 보낸 서늘함이\n반씩 섞여 있다\n\n나는 그 사이에 서서\n한 해의 남은 날을 센다' },
+       prose:{ t:'정리의 계절', lines:'가을은 정리의 계절이다. 서랍을 열고, 옷장을 바꾸고, 연락처를 정리한다. 마음도 같은 방식으로 정리된다.\n올해 더 이상 붙들고 있지 않아도 될 것을 하나 정해 보자. 미련이 아니라 정리라고 이름 붙이면 조금 덜 아프다.' } },
+  10: { poem:{ t:'단풍', lines:'붉어지는 것은\n떠날 준비를 하는 중이라는 뜻\n아름다움의 마지막은\n이렇게 정직하다\n\n나는 무엇을 아름답게\n놓아줄 수 있을까' },
+       prose:{ t:'한 해를 세는 법', lines:'한 해를 세는 방법은 여러 가지다. 남은 달력을 보거나, 적립된 커피 쿠폰을 보거나, 아이가 자란 키를 보면 된다.\n그중에 가장 정확한 것은 올해 내가 몇 번 웃었는지 세어 보는 일이다. 기억나는 웃음이 세 번 이상이라면 나쁘지 않은 해다.' } },
+  11: { poem:{ t:'늦가을 편지', lines:'한 해에 한 번은\n아무에게도 보내지 않을 편지를 쓰고 싶다\n고맙다고, 미안하다고\n끝내 말하지 못한 것들을\n종이 위에만 놓아두는 일\n\n그것도 다 마음의 정리다' },
+       prose:{ t:'마무리의 기술', lines:'끝을 잘 맺는 사람은 다음을 잘 시작한다. 마무리는 성과를 포장하는 일이 아니라 감정을 정리하는 일이다.\n올해의 일 중에 아직 마음에 남은 것이 있다면, 그것을 이름 붙여 적어 두자. 이름이 붙으면 마음이 조금 가벼워진다.' } },
+  12: { poem:{ t:'마지막 장', lines:'열두 번째 장을 넘기면\n빈 페이지가 두 장 남는다\n아무것도 쓰지 않은 채\n거기서 책은 끝난다\n\n끝나지 않은 이야기를\n한 권으로 묶는 일이\n우리가 하는 일이다' },
+       prose:{ t:'한 권이 되기까지', lines:'한 해의 기록을 묶어 책 한 권이 되면 이상한 일이 생긴다. 가장 기억나지 않던 날들이 가장 반짝인다. 짧게 적은 문장이 길게 쓴 글보다 오래 남는다.\n이 책을 내년 이맘때 다시 펼쳐 보자. 그때의 나는 올해의 나에게 고맙다고 말할 것이다.' } }
+};
+
+/* ─── 상태 ─── */
+var S = { key:'', members:[], member:null, entries:[], filter:'' };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function api(payload){
+  return fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload), redirect:'follow' }).then(function(r){
+      if(!r.ok) throw new Error('network'); return r.json(); });
+}
+
+/* ─── 로그인 ─── */
+function login(){
+  var k = $('adminKey').value.trim();
+  if(!k){ $('loginMsg').textContent = '관리자 키를 입력해 주세요.'; return; }
+  $('loginBtn').disabled = true;
+  api({action:'adminLogin', key:k}).then(function(r){
+    $('loginBtn').disabled = false;
+    if(!r.ok){ $('loginMsg').textContent = r.error || '들어갈 수 없습니다.'; return; }
+    S.key = k;
+    try{ sessionStorage.setItem('about2027.admin', k); }catch(e){}
+    $('loginView').hidden = true; $('dashView').hidden = false; $('topRight').hidden = false;
+    if(r.testMode) $('modeTag').hidden = false;
+    loadMembers();
+  }).catch(function(){
+    $('loginBtn').disabled = false;
+    $('loginMsg').textContent = '연결이 막혔습니다. 잠시 뒤 다시 시도해 주세요.';
+  });
+}
+$('loginBtn').addEventListener('click', login);
+$('adminKey').addEventListener('keydown', function(e){ if(e.key === 'Enter') login(); });
+$('logoutBtn').addEventListener('click', function(){
+  try{ sessionStorage.removeItem('about2027.admin'); }catch(e){}
+  location.reload();
+});
+
+/* ─── 목록 ─── */
+function loadMembers(){
+  $('memberBody').innerHTML = '<tr><td colspan="18" class="empty">불러오는 중…</td></tr>';
+  api({action:'adminList', key:S.key}).then(function(r){
+    if(!r.ok){ alert(r.error || '목록을 불러오지 못했습니다.'); if(String(r.error||'').indexOf('인증') > -1) logout(); return; }
+    S.members = r.members || [];
+    if(r.testMode) $('modeTag').hidden = false;
+    renderStats(); renderTable();
+  }).catch(function(){
+    $('memberBody').innerHTML = '<tr><td colspan="18" class="empty">연결이 막혔습니다. 새로고침을 눌러 주세요.</td></tr>';
+  });
+}
+$('reloadBtn').addEventListener('click', loadMembers);
+$('filterInput').addEventListener('input', function(){ S.filter = this.value.trim().toLowerCase(); renderTable(); });
+
+function renderStats(){
+  var paid = S.members.filter(function(m){ return m.paid; });
+  var nowM = new Date().getMonth() + 1;
+  var thisDone = paid.filter(function(m){ return m.months[nowM-1] === 2; }).length;
+  var bookish = paid.filter(function(m){ return m.done >= 6; }).length;
+  $('stAll').innerHTML = S.members.length + '<small> 명</small>';
+  $('stPaid').innerHTML = paid.length + '<small> 명</small>';
+  $('stThis').innerHTML = thisDone + '<small> / ' + paid.length + '</small>';
+  $('stBook').innerHTML = bookish + '<small> 권</small>';
+}
+
+function dots(m){
+  var out = '<div class="mgrid">';
+  for(var i=0;i<12;i++){
+    var v = m.months[i];
+    out += '<span class="' + (v===2?'v2':(v===1?'v1':'')) + '" title="' + (i+1) + '월"></span>';
+  }
+  return out + '</div>';
+}
+
+function renderTable(){
+  var box = $('memberBody');
+  var list = S.members.filter(function(m){
+    if(!S.filter) return true;
+    var s = (m.hero + ' ' + m.name + ' ' + m.email + ' ' + m.id).toLowerCase();
+    return s.indexOf(S.filter) > -1;
+  });
+  if(!list.length){ box.innerHTML = ''; $('tableEmpty').hidden = false; return; }
+  $('tableEmpty').hidden = true;
+  box.innerHTML = list.map(function(m, idx){
+    var i = S.members.indexOf(m);
+    return '<tr>' +
+      '<td class="mono" style="font-size:12px;color:#8D8271;">' + esc(m.id) + '</td>' +
+      '<td><b>' + esc(m.hero) + '</b></td>' +
+      '<td>' + esc(m.name) + '<br><span style="font-size:11.6px;color:#8D8271;">' + esc(m.phone) + '<br>' + esc(m.email) + '</span></td>' +
+      '<td>' + (m.paid ? '<span class="tag paid">확인</span>' : '<span class="tag wait">대기</span>') + '</td>' +
+      [0,1,2,3,4,5,6,7,8,9,10,11].map(function(c){ return '<td class="c"><span class="dot-cell" data-m="' + i + '" data-c="' + c + '"></span></td>'; }).join('') +
+      '<td class="c"><b>' + m.done + '</b>/12</td>' +
+      '<td style="text-align:right; white-space:nowrap;">' +
+        (m.paid ? '' : '<button class="btn btn-p btn-s" data-confirm="' + i + '">입금확인</button> ') +
+        '<button class="btn btn-o btn-s" data-edit="' + i + '">책 만들기</button>' +
+      '</td>' +
+      '</tr>';
+  }).join('');
+  /* dots */
+  box.querySelectorAll('.dot-cell').forEach(function(sp){
+    var m = S.members[Number(sp.dataset.m)];
+    var v = m.months[Number(sp.dataset.c)];
+    sp.className = 'mgrid';
+    sp.innerHTML = '<span class="' + (v===2?'v2':(v===1?'v1':'')) + '" style="width:13px;height:13px;border-radius:3px;display:block;"></span>';
+  });
+  box.querySelectorAll('[data-confirm]').forEach(function(b){
+    b.addEventListener('click', function(){ confirmMember(Number(b.dataset.confirm)); });
+  });
+  box.querySelectorAll('[data-edit]').forEach(function(b){
+    b.addEventListener('click', function(){ openMember(Number(b.dataset.edit)); });
+  });
+}
+
+function confirmMember(i){
+  var m = S.members[i];
+  if(!confirm(m.hero + '님의 입금을 확인하고 기록실 링크를 메일로 보낼까요?\n\n받는 사람: ' + m.email)) return;
+  api({action:'adminConfirm', key:S.key, token:m.token}).then(function(r){
+    if(!r.ok){ alert(r.error || '처리하지 못했습니다.'); return; }
+    alert(r.sent ? '입금 확인 완료. ' + m.email + ' 으로 환영 메일과 기록실 링크를 보냈습니다.' : ('입금 확인은 저장했지만 메일 발송에 실패했습니다.\n' + (r.error||'') + '\n링크를 직접 전해 주세요:\n' + r.writeUrl));
+    loadMembers();
+  }).catch(function(){ alert('연결이 막혔습니다. 다시 시도해 주세요.'); });
+}
+
+/* ─── 편집기 ─── */
+function openMember(i){
+  var m = S.members[i];
+  $('dashView').hidden = true; $('editView').hidden = false;
+  $('edName').textContent = m.hero + '님의 책';
+  $('edMeta').innerHTML = esc(m.name) + ' · ' + esc(m.phone) + '<br>' + esc(m.email) +
+    '<br>' + (m.paid ? '<span class="tag paid">입금 확인</span>' : '<span class="tag wait">입금 대기</span>') +
+    '<br>신청 ' + esc(m.appliedAt);
+  $('bTitle').value = m.title || ('About ' + YEAR);
+  $('bAuthor').value = m.author || m.hero;
+  $('bCover').innerHTML = window.AboutCovers.list.map(function(c){
+    return '<option value="' + c.id + '">' + c.id + ' · ' + c.name + '</option>';
+  }).join('');
+  $('bCover').value = String(m.cover || 7);
+  api({action:'adminMember', key:S.key, token:m.token}).then(function(r){
+    if(!r.ok){ alert(r.error || '기록을 불러오지 못했습니다.'); return; }
+    S.member = r.member; S.entries = r.entries || [];
+    renderMonthList(); renderMonthEditor(1); renderBook();
+  }).catch(function(){ alert('연결이 막혔습니다. 다시 시도해 주세요.'); });
+}
+
+$('backToList').addEventListener('click', function(){
+  $('editView').hidden = true; $('dashView').hidden = false; loadMembers();
+});
+
+function entryStatus(e){
+  if(!e) return 0;
+  var keys = ['plan','episode','letter','wish'];
+  var f = 0; keys.forEach(function(k){ if(String((e.subj||{})[k]||'').trim()) f++; });
+  var hasMc = Object.keys(e.mc||{}).some(function(k){ return String(e.mc[k]||'').trim(); });
+  if(f >= 3) return 2;
+  if(f > 0 || hasMc || e.photo1 || e.photo2) return 1;
+  return 0;
+}
+
+function renderMonthList(){
+  var box = $('monthList'); box.innerHTML = '';
+  S.entries.forEach(function(e, i){
+    var st = entryStatus(e);
+    var label = st === 2 ? '작성 완료' : (st === 1 ? '일부 작성' : '비어 있음');
+    var row = document.createElement('div');
+    row.className = 'mrow';
+    row.innerHTML = '<span class="no">' + (i+1) + '월</span><span class="st">' + label + '</span><span class="dot v' + st + '"></span>';
+    row.addEventListener('click', function(){
+      box.querySelectorAll('.mrow').forEach(function(x){ x.classList.remove('on'); });
+      row.classList.add('on');
+      renderMonthEditor(i+1);
+    });
+    box.appendChild(row);
+  });
+}
+
+var curMonth = 1;
+function renderMonthEditor(month){
+  curMonth = month;
+  var e = S.entries[month-1] || { month:month, mc:{}, subj:{}, photo1:'', photo2:'' };
+  var box = $('monthEditor');
+  var isEmpty = entryStatus(e) === 0;
+  var f = FILLERS[month];
+  box.innerHTML =
+    '<h3 style="font-family:SerifKR,serif; font-size:16px; color:#2A231C; margin-bottom:4px;">' + month + '월 기록 편집</h3>' +
+    '<div class="hint" style="margin-bottom:12px;">' + (e.updatedAt ? ('마지막 저장 ' + esc(e.updatedAt)) : '저장 기록 없음') + ' · 사진 ' + ((e.photo1?1:0)+(e.photo2?1:0)) + '장</div>' +
+    (isEmpty ? '<div class="blank-note">비어 있는 달입니다. 책에는 ‘' + esc(f.prose.t) + '’와 시 ‘' + esc(f.poem.t) + '’이 자동으로 들어갑니다. 아래 버튼으로 글을 넣으면 그 문장이 책에 실립니다.</div>' : '') +
+    '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">' +
+      '<button class="btn btn-o btn-s" type="button" id="fillPoem">이 달 시·좋은 글로 채우기</button>' +
+      '<button class="btn btn-p btn-s" type="button" id="saveMonth">이 달 저장</button>' +
+    '</div>' +
+    '<div class="fld"><label>객관식 요약 (책의 요약표에 들어갑니다)</label>' +
+      '<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">' +
+        mcSelect('cond', e.mc.cond, ['1','2','3','4','5']) +
+        mcSelect('keyword', e.mc.keyword, ['봄날','설렘','도전','성장','쉼','감사','그리움','분주','회복','사랑']) +
+        mcSelect('emotion', e.mc.emotion, ['기쁨','평온','설렘','뿌듯함','아쉬움','지침','불안','감사']) +
+        mcSelect('season', e.mc.season, ['봄기운','초록','무더위','선선함','단풍','첫눈']) +
+      '</div>' +
+    '</div>' +
+    ['plan','episode','letter','wish'].map(function(k){
+      var labels = { plan:'이달의 계획', episode:'일상 에피소드', letter:'나에게 쓰는 말', wish:'다음 달의 바람' };
+      return '<div class="fld"><label>' + labels[k] + '</label><textarea data-k="' + k + '">' + esc((e.subj||{})[k]||'') + '</textarea></div>';
+    }).join('') +
+    '<div class="fld" style="margin-bottom:0;"><label>사진</label><div style="display:flex; gap:10px; font-size:12px; color:#8D8271;">' +
+      (e.photo1 ? '<a href="' + esc(e.photo1) + '" target="_blank" rel="noopener">사진 1 열기</a>' : '사진 1 없음') +
+      (e.photo2 ? '<a href="' + esc(e.photo2) + '" target="_blank" rel="noopener">사진 2 열기</a>' : '사진 2 없음') +
+    '</div></div>';
+
+  box.querySelectorAll('.mcsel').forEach(function(sel){
+    sel.addEventListener('change', function(){
+      var e2 = S.entries[curMonth-1];
+      e2.mc = e2.mc || {}; e2.mc[sel.dataset.k] = sel.value; renderBook();
+    });
+  });
+  box.querySelectorAll('textarea[data-k]').forEach(function(ta){
+    ta.addEventListener('input', function(){
+      var e2 = S.entries[curMonth-1];
+      e2.subj = e2.subj || {}; e2.subj[ta.dataset.k] = ta.value; renderBook();
+    });
+  });
+  $('fillPoem').addEventListener('click', function(){
+    var e2 = S.entries[curMonth-1];
+    e2.subj = e2.subj || {};
+    if(!e2.subj.plan) e2.subj.plan = f.prose.lines;
+    if(!e2.subj.letter) e2.subj.letter = f.poem.lines;
+    box.querySelectorAll('textarea[data-k]').forEach(function(ta){ if(!ta.value){ ta.value = e2.subj[ta.dataset.k] || ''; } });
+    renderBook();
+    box.querySelector('#fillPoem').textContent = '시·글을 넣었습니다 (저장을 눌러 주세요)';
+  });
+  $('saveMonth').addEventListener('click', function(){ saveMonth(month); });
+}
+
+function mcSelect(k, val, opts){
+  var labels = { cond:'컨디션', keyword:'키워드', emotion:'감정', season:'계절감' };
+  return '<label style="font-size:11.4px;color:#8D8271;display:block;">' + labels[k] +
+    '<select class="mcsel" data-k="' + k + '" style="width:100%; border:1px solid #E2D6C0; border-radius:9px; padding:8px; font-family:inherit; font-size:12.6px; background:#FDFBF6;">' +
+    '<option value="">—</option>' +
+    opts.map(function(o){ return '<option value="' + o + '"' + (String(val)===o?' selected':'') + '>' + o + '</option>'; }).join('') +
+    '</select></label>';
+}
+
+function saveMonth(month){
+  var e = S.entries[month-1];
+  var btn = document.getElementById('saveMonth');
+  btn.disabled = true; btn.textContent = '저장 중…';
+  api({action:'adminSaveEntry', key:S.key, token:S.member.token, month:month, mc:e.mc||{}, subj:e.subj||{}})
+    .then(function(r){
+      btn.disabled = false; btn.textContent = '이 달 저장';
+      if(!r.ok){ alert(r.error || '저장하지 못했습니다.'); return; }
+      btn.textContent = '저장했습니다';
+      setTimeout(function(){ btn.textContent = '이 달 저장'; }, 2000);
+      renderMonthList();
+    }).catch(function(){ btn.disabled = false; btn.textContent = '이 달 저장'; alert('연결이 막혔습니다.'); });
+}
+
+$('saveMeta').addEventListener('click', function(){
+  var data = { action:'adminBook', key:S.key, token:S.member.token,
+               title:$('bTitle').value.trim(), author:$('bAuthor').value.trim(), cover:$('bCover').value };
+  api(data).then(function(r){
+    if(!r.ok){ alert(r.error || '저장하지 못했습니다.'); return; }
+    S.member.title = data.title; S.member.author = data.author; S.member.cover = data.cover;
+    renderBook();
+    var b = $('saveMeta'); b.textContent = '저장했습니다'; setTimeout(function(){ b.textContent = '책 정보 저장'; }, 2000);
+  }).catch(function(){ alert('연결이 막혔습니다.'); });
+});
+$('bTitle').addEventListener('input', renderBook);
+$('bAuthor').addEventListener('input', renderBook);
+$('bCover').addEventListener('change', renderBook);
+
+$('resendBtn').addEventListener('click', function(){
+  var m = new Date().getMonth() + 1;
+  if(!confirm(S.member.hero + '님께 ' + m + '월 질문지 링크를 다시 보낼까요?\n' + S.member.email)) return;
+  api({action:'adminResend', key:S.key, token:S.member.token, month:m}).then(function(r){
+    alert(r.ok ? '보냈습니다.' : ('보내지 못했습니다. ' + (r.error||'')));
+  }).catch(function(){ alert('연결이 막혔습니다.'); });
+});
+
+$('fillAllBtn').addEventListener('click', function(){
+  if(!confirm('비어 있는 달을 모두 시와 좋은 글로 채울까요?\n책 미리보기에 바로 반영됩니다. (저장은 달마다 따로 눌러 주세요)')) return;
+  var n = 0;
+  S.entries.forEach(function(e, i){
+    if(entryStatus(e) === 0){
+      var f = FILLERS[i+1];
+      e.subj = { plan: f.prose.lines, letter: f.poem.lines };
+      n++;
+    }
+  });
+  renderMonthList(); renderMonthEditor(curMonth); renderBook();
+  alert(n + '개 달을 채웠습니다.');
+});
+
+$('printBtn').addEventListener('click', function(){ window.print(); });
+
+/* ─── 책 조판 ─── */
+function coverOf(n, title, author){
+  return window.AboutCovers.svg(n, { title:title||('About '+YEAR), author:author||'', year:YEAR, w:'148mm', h:'210mm' });
+}
+
+function renderBook(){
+  if(!S.member) return;
+  var title = ($('bTitle').value || ('About ' + YEAR)).trim();
+  var author = ($('bAuthor').value || S.member.hero).trim();
+  var coverN = Number($('bCover').value) || 7;
+  var pages = [];
+
+  /* 1. 앞표지 */
+  pages.push('<div class="bk-page bk-cover">' + coverOf(coverN, title, author) + '</div>');
+
+  /* 2. 속표지 */
+  pages.push('<div class="bk-page"><div class="pad bk-tole">' +
+    '<div class="small">About ' + YEAR + '</div>' +
+    '<div class="t" style="margin-top:12mm;">' + esc(title).replace(/\n/g,'<br>') + '</div>' +
+    '<div class="a">지은이 ' + esc(author) + '</div>' +
+    '<div class="p">' + BRAND + '</div>' +
+    '</div></div>');
+
+  /* 3. 차례 */
+  var toc = S.entries.map(function(e, i){
+    var f = FILLERS[i+1];
+    var key = (e.mc && e.mc.keyword) ? e.mc.keyword : '';
+    return '<li><span>' + MONTH_NAMES[i] + ' · ' + MONTH_SEASON[i] + '</span><span class="k">' + esc(key) + '</span></li>';
+  }).join('');
+  pages.push('<div class="bk-page"><div class="pad">' +
+    '<div class="small">Contents</div>' +
+    '<h2 style="margin-top:4mm;">차례</h2>' +
+    '<ul class="bk-toc">' + toc + '</ul>' +
+    '<div style="position:absolute; bottom:0; left:0; right:0; font-size:8.4pt; color:#8D8271; font-family:Pretendard;">' +
+    '한 사람의 1년이 한 권의 책이 되도록. ' + BRAND + '</div>' +
+    '</div></div>');
+
+  /* 4. 한눈에 보는 2027 */
+  var rows = S.entries.map(function(e, i){
+    var mc = e.mc || {};
+    return '<tr><td>' + (i+1) + '월</td><td>' + esc(mc.cond||'') + '</td><td>' + esc(mc.keyword||'') +
+      '</td><td>' + esc(mc.emotion||'') + '</td><td>' + esc(mc.season||'') + '</td></tr>';
+  }).join('');
+  pages.push('<div class="bk-page bk-sum"><div class="pad">' +
+    '<div class="small">At a glance</div>' +
+    '<h2 style="margin-top:4mm;">한눈에 보는 ' + YEAR + '</h2>' +
+    '<p style="font-size:8.6pt; color:#7A6A50; margin-top:3mm;">한 해의 컨디션과 마음의 단어들.</p>' +
+    '<table style="margin-top:5mm;"><thead><tr><th>달</th><th>컨디션</th><th>키워드</th><th>감정</th><th>계절감</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '</div></div>');
+
+  /* 5. 월별 본문 */
+  S.entries.forEach(function(e, i){
+    var mc = e.mc || {}, subj = e.subj || {};
+    var month = i + 1;
+    var f = FILLERS[month];
+    var hasSubj = ['plan','episode','letter','wish'].some(function(k){ return String(subj[k]||'').trim(); });
+
+    var mcHtml = '<div class="bk-mc">' +
+      (mc.cond ? '<span>컨디션 ' + esc(mc.cond) + ' / 5</span>' : '') +
+      (mc.keyword ? '<span>' + esc(mc.keyword) + '</span>' : '') +
+      (mc.emotion ? '<span>' + esc(mc.emotion) + '</span>' : '') +
+      (mc.season ? '<span>' + esc(mc.season) + '</span>' : '') +
+      '</div>';
+
+    var body;
+    if(hasSubj){
+      body = '';
+      [['plan','이달의 계획'],['episode','일상 에피소드'],['letter','나에게 쓰는 말'],['wish','다음 달의 바람']].forEach(function(pair){
+        var v = String(subj[pair[0]]||'').trim();
+        if(!v) return;
+        body += '<div class="bk-sub"><h4>' + pair[1] + '</h4><div class="body">' + esc(v) + '</div></div>';
+      });
+    } else {
+      body = '<div class="bk-sub"><h4>이달의 기록</h4><div class="body">' + esc(f.prose.lines) + '</div></div>' +
+             '<div class="bk-sub" style="margin-top:8mm;"><h4>시 · ' + esc(f.poem.t) + '</h4><div class="bk-poem">' + esc(f.poem.lines) + '</div></div>';
+    }
+
+    pages.push('<div class="bk-page"><div class="pad">' +
+      '<div style="display:flex; align-items:flex-start; gap:6mm;">' +
+        '<div class="bk-monthnum">' + month + '</div>' +
+        '<div style="padding-top:3mm;"><div class="small">' + YEAR + ' · ' + MONTH_NAMES[i] + '</div>' +
+        '<h2 style="margin-top:1mm; font-size:13pt;">' + MONTH_SEASON[i] + '</h2></div>' +
+      '</div>' + mcHtml + body +
+      '<div style="position:absolute; bottom:0; left:0; right:0; text-align:right; font-family:Cormorant; font-size:8.4pt; color:#C0A16C;">' + month + ' / 12</div>' +
+      '</div></div>');
+
+    /* 사진 + 시 페이지 */
+    var photos = '';
+    if(e.photo1 || e.photo2){
+      var n = (e.photo1 && e.photo2) ? 2 : 1;
+      photos = '<div class="bk-photos" style="grid-template-columns:' + (n===2?'1fr 1fr':'1fr') + '; margin-bottom:6mm;">' +
+        (e.photo1 ? '<img src="' + esc(e.photo1) + '" alt="">' : '') +
+        (e.photo2 ? '<img src="' + esc(e.photo2) + '" alt="">' : '') +
+        '</div>';
+    }
+    var poemBlock = (hasSubj || photos)
+      ? '<div style="margin-top:' + (photos ? '2' : '10') + 'mm;"><div class="bk-poem"><div class="t">시 · ' + esc(f.poem.t) + '</div>' + esc(f.poem.lines) + '</div></div>'
+      : '';
+    pages.push('<div class="bk-page"><div class="pad">' + photos + poemBlock +
+      '<div style="position:absolute; bottom:0; left:0; right:0; text-align:right; font-family:Cormorant; font-size:8.4pt; color:#C0A16C;">' + month + ' / 12</div>' +
+      '</div></div>');
+  });
+
+  /* 6. 판권지 */
+  var today = new Date();
+  var pubDate = (YEAR + 1) + '년 1월 ' + '5' + '일';
+  pages.push('<div class="bk-page"><div class="pad">' +
+    '<div style="margin-top:60mm; text-align:center;">' +
+    '<div style="font-family:SerifKR; font-size:13pt;">' + esc(title) + '</div>' +
+    '<div style="font-size:9pt; color:#4E4437; margin-top:4mm;">지은이 ' + esc(author) + '</div>' +
+    '<div style="font-size:9pt; color:#4E4437;">펴낸곳 ' + BRAND + '</div>' +
+    '</div>' +
+    '<div class="bk-copy">' +
+    '<b>' + esc(title) + '</b><br>' +
+    '지은이 ' + esc(author) + '<br>' +
+    '펴낸곳 ' + BRAND + ' (스토어1900 · 대표 김은영)<br>' +
+    '주소 서울특별시 중랑구 신내로 110, 14동 1508호<br>' +
+    '전화 010-9844-2524 · goodbooksedu2026@gmail.com<br>' +
+    '발행일 ' + pubDate + '<br><br>' +
+    '이 책은 About ' + YEAR + ' · 자기만의 인생기록책 프로젝트로 만들어졌습니다.<br>' +
+    '지은이가 한 해 동안 남긴 기록과 사진, 그리고 빈자리를 채운 마음토닥의 시와 글로 엮었습니다.<br>' +
+    '이 책의 저작권은 지은이에게 있습니다.<br><br>' +
+    '© ' + YEAR + ' ' + esc(author) + '. All rights reserved.' +
+    '</div></div></div>');
+
+  /* 7. 4의 배수 맞춤 — 메모 페이지 */
+  var total = pages.length;                 // 29
+  var target = Math.ceil(total / 4) * 4;    // 32
+  for(var k = total + 1; k <= target; k++){
+    pages.push('<div class="bk-page bk-memo">MEMO</div>');
+  }
+
+  $('book').innerHTML = pages.join('');
+  $('pageInfo').textContent = '내지 ' + target + '쪽 · A5 148×210mm · 4의 배수 맞춤';
+}
+
+/* ─── 시작 ─── */
+(function(){
+  var k = '';
+  try{ k = sessionStorage.getItem('about2027.admin') || ''; }catch(e){}
+  if(k){ $('adminKey').value = k; login(); }
+})();
+</script>
+</body>
+</html>
