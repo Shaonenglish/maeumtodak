@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shaonenglish.github.io/maeumtodak/sitemap.xml
