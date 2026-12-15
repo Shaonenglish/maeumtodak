@@ -217,7 +217,7 @@ $('play').onclick=async()=>{
   await ctx.resume();
   const k=ans.map((a,i)=>Q[i].o.indexOf(a));
   const seq=[[A.t[k[2]],-2],[A.a[k[0]],0],[A.b[k[1]],4],[A.c[k[2]],8],[A.d[0],12],[A.e[0],16]];
-  const piano=cache.p||(cache.p=await ctx.decodeAudioData(await (await fetch('../../pray-assets/piano.mp3')).arrayBuffer()));
+  const piano=cache.p||(cache.p=await ctx.decodeAudioData(await (await fetch('../../pray-assets/soft-piano.mp3')).arrayBuffer()));
     if(!playing)return;
   const t0=ctx.currentTime+.15;
   G.gain.cancelScheduledValues(t0);G.gain.setValueAtTime(1,t0);

@@ -116,9 +116,9 @@ $('play').onclick=async()=>{
  try{
   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();G=ctx.createGain();G.connect(ctx.destination)}
   await ctx.resume();
-  if(!piano)piano=await buf('../pray-assets/piano.mp3');
+  if(!piano)piano=await buf('../pray-assets/soft-piano.mp3');
   const d=D[cur];
-  /* 낭독 녹음: audio/01-f.mp3(여성), audio/01-m.mp3(남성) … 올라오면 자동 재생 */
+  /* 낭독: audio/01-f.mp3(여성), audio/01-m.mp3(남성) + 줄 타이밍 audio/01-f.json */
   let voice=null;if(VOICE){try{voice=await buf(`audio/${String(d.m).padStart(2,'0')}-${VOICE}.mp3`)}catch(e){$('note').textContent='이 달의 '+(VOICE==='f'?'여성':'남성')+' 낭독은 준비 중이에요. 반주에 맞춰 함께 읽어 보세요.'}}
   if(!playing)return;
   t0=ctx.currentTime+.15;
@@ -129,7 +129,8 @@ $('play').onclick=async()=>{
   if(voice){
    pg.gain.setTargetAtTime(.35,t-.8,.5);
    const vs=ctx.createBufferSource();vs.buffer=voice;vs.connect(G);vs.start(t);srcs.push(vs);
-   const per=voice.duration/d.body.length;d.body.forEach((_,i)=>marks.push([t+i*per,i]));
+   let mk=null;try{const r=await fetch(`audio/${String(d.m).padStart(2,'0')}-${VOICE}.json`);if(r.ok)mk=(await r.json()).marks}catch(_){}
+   if(mk&&mk.length===d.body.length)mk.forEach((x,i)=>marks.push([t+x,i]));else{const per=voice.duration/d.body.length;d.body.forEach((_,i)=>marks.push([t+i*per,i]))}
    end=t+voice.duration;pg.gain.setTargetAtTime(.9,end,.8);
   }else{
    d.body.forEach((l,i)=>{marks.push([t,i]);t+=Math.max(2.6,l.length*.24)+(i===0||i===d.body.length-2?1.2:.5)});
