@@ -142,7 +142,7 @@ footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line
 
 <div class="playbar">
   <div class="pbrow">
-    <button class="play" id="play" aria-label="재생">▶</button>
+    <button class="play" id="play" aria-label="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button>
     <div class="who">
       <div class="t1" id="nowTitle">Listen · Unit 1</div>
       <div class="t2" id="nowSub">The Cat and the Red Hat</div>
@@ -283,9 +283,11 @@ $("play").onclick = () => {
   if (!audio.src) { setMode(mode, false); }
   if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
 };
-audio.onplay = () => { $("play").textContent = "❚❚"; };
-audio.onpause = () => { $("play").textContent = "▶"; };
-audio.onended = () => { $("play").textContent = "▶"; highlight(-1); };
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/></svg>';
+audio.onplay = () => { $("play").innerHTML = ICON_PAUSE; $("play").setAttribute("aria-label","일시정지"); };
+audio.onpause = () => { $("play").innerHTML = ICON_PLAY; $("play").setAttribute("aria-label","재생"); };
+audio.onended = () => { $("play").innerHTML = ICON_PLAY; highlight(-1); };
 
 $("seek").oninput = e => {
   if (!audio.duration) return;
