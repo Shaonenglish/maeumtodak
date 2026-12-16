@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음리딩 1-3 · 원어민 음성</title>
+<meta name="description" content="『처음리딩 1-3』 유닛별 원어민 음성 — Listen · Repeat · Chant">
+<meta name="theme-color" content="#ff6b6b">
+<style>
+:root{
+  --coral:#ff6b6b; --sun:#ffd93d; --mint:#35c5b0; --sky:#4d96ff; --grape:#a66cff;
+  --ink:#22304a; --ink2:#5b6b86; --paper:#fffaf2; --line:#e9e2d6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.5;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+.top{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.top .mark{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.top .mark small{display:block;font-weight:600;font-size:11px;color:var(--ink2);letter-spacing:0}
+.top .badge{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--coral);
+  padding:5px 10px;border-radius:999px;white-space:nowrap}
+.units{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.units button{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:2px solid #fff;background:#fff;
+  font:700 15px/1 inherit;color:var(--ink2);box-shadow:0 2px 6px rgba(34,48,74,.08);cursor:pointer;
+}
+.units button.on{background:var(--coral);color:#fff;border-color:#ffd5d5;box-shadow:0 4px 12px rgba(255,107,107,.35)}
+main{padding:6px 16px 0;max-width:680px;margin:0 auto}
+.hero{margin:8px 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.chip.g{background:#eaf6ff;border-color:#cfe8ff;color:#1f6fd0}
+.chip.g.nf{background:#eafaf5;border-color:#cbf0e6;color:#0e8a76}
+h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.5px}
+.meta{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 12px}
+.tabs button{
+  border:none;border-radius:14px;background:#fff;padding:10px 4px;font:700 12px/1.25 inherit;color:var(--ink2);
+  box-shadow:0 2px 6px rgba(34,48,74,.07);cursor:pointer;
+}
+.tabs button b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.tabs button.on{background:linear-gradient(180deg,#fff2f2,#ffe3e3);outline:2px solid var(--coral);color:#a03c3c}
+.tabs button.on b{color:#c94141}
+.panel{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(34,48,74,.07);margin-bottom:14px}
+.panel h2{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--ink2);font-weight:800}
+.line{display:flex;gap:10px;padding:9px 10px;border-radius:12px;font-size:16.5px;line-height:1.45;cursor:pointer;transition:background .15s}
+.line .no{flex:0 0 22px;height:22px;border-radius:8px;background:#f2eee6;color:#8b7d66;
+  font:700 11px/22px inherit;text-align:center;margin-top:2px}
+.line.hi{background:#fff4d6}
+.line.hi .no{background:var(--sun);color:#6b4e00}
+.line.chant{font-size:16px;font-weight:600}
+.line.chant em{font-style:normal;color:#c94141}
+.line .txt{padding-top:1px}
+.hintbar{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);background:#f7f4ee;border-radius:12px;padding:10px 12px}
+.hintbar b{color:var(--ink)}
+.playbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 18px rgba(34,48,74,.08);
+}
+.pbrow{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto}
+.play{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#ff8080,#ff5a5a);color:#fff;font-size:22px;line-height:1;
+  box-shadow:0 6px 16px rgba(255,90,90,.4);display:grid;place-items:center;
+}
+.play:active{transform:scale(.96)}
+.who{min-width:0;flex:1}
+.who .t1{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .t2{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.seekwrap{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink2);width:34px;text-align:center}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--coral);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);margin-top:-6px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--coral)}
+.speed{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font:700 11px inherit;color:var(--ink2);cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:700 12.5px inherit;color:var(--ink2);cursor:pointer}
+.nav button:disabled{opacity:.4}
+footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line-height:1.7}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14181f;--ink:#eaeef6;--ink2:#9fadc4;--line:#2a3140}
+  body{background:var(--paper)} .top{background:#181d26} .panel,.tabs button,.units button,.nav button,.speed{background:#1d2330}
+  .line .no{background:#2b3240;color:#9fadc4} .hintbar{background:#1d2330} .playbar{background:rgba(20,24,31,.97)}
+  input[type=range]::-webkit-slider-runnable-track{background:#2b3240}
+  .line.hi{background:#3a3320} .tabs button.on{background:linear-gradient(180deg,#3a2426,#2e1d1f)}
+  .chip{background:#1d2330}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">도서출판 마음토닥<small>처음리딩 Cheoeum Reading</small></div>
+  <div class="badge" id="bookBadge">1-3</div>
+</div>
+
+<div class="units" id="units" aria-label="유닛 선택"></div>
+
+<main>
+  <section class="hero">
+    <div class="chips" id="chips"></div>
+    <h1 id="utitle">—</h1>
+    <p class="meta" id="umeta"></p>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button data-m="listen"><b>Listen</b>듣기</button>
+    <button data-m="repeat"><b>Repeat</b>따라 읽기</button>
+    <button data-m="chant"><b>Chant</b>챈트</button>
+    <button data-m="all"><b>All</b>전체</button>
+  </div>
+
+  <section class="panel" id="textPanel">
+    <h2 id="panelTitle">지문</h2>
+    <div id="lines"></div>
+  </section>
+
+  <section class="panel">
+    <div class="hintbar"><span>💡</span><div id="hint"><b>3번 읽기</b> — ① QR로 듣고 ② 문장마다 따라 읽고 ③ 챈트로 마무리. 문장을 누르면 그 문장부터 들려요.</div></div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">← 이전 유닛</button>
+    <button id="next">다음 유닛 →</button>
+  </div>
+</main>
+
+<div class="playbar">
+  <div class="pbrow">
+    <button class="play" id="play" aria-label="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button>
+    <div class="who">
+      <div class="t1" id="nowTitle">Listen · Unit 1</div>
+      <div class="t2" id="nowSub">The Cat and the Red Hat</div>
+    </div>
+    <button class="speed" id="speed">1.0×</button>
+  </div>
+  <div class="seekwrap">
+    <span class="time" id="tCur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+    <span class="time" id="tDur">0:00</span>
+  </div>
+</div>
+
+<footer>
+  『처음리딩 1-3 — 이유와 순서를 말한다』 · 김은영 (Clara Kim) · 도서출판 마음토닥<br>
+  원어민 음성 수록 · 유닛 12 · 핵심 어휘 72
+</footer>
+
+<script>
+const DATA = {"units":[{"n":1,"title":"The Missing Lunch Box","genre":"Story","genreKo":"이야기","topic":"학교","phonics":"-ch 끝소리 · -ox · -ind 가족","words":53,"ar":"1.4","sentences":[{"no":1,"text":"It is lunch time."},{"no":2,"text":"Where is Min's lunch box?"},{"no":3,"text":"She looks on her desk."},{"no":4,"text":"She looks under the desk."},{"no":5,"text":"Is this her bag? It is empty!"},{"no":6,"text":"Does she remember the art room?"},{"no":7,"text":"Yes! She went there at noon."},{"no":8,"text":"She looks again. It is by the door!"},{"no":9,"text":"Min finds her box and says, \"Yes!\""}],"chant":["It is **lunch** time! *(clap clap)*","Where is Min's **lunch box**?","On the **desk**? Under the **desk**?","Is this her **bag**? Oh no, it is **empty**!","Does she **remember** the art room? **Yes**, she does!","She **finds** her **box** by the door! *(clap clap)*"],"listenStarts":[5.66,7.71,10.16,12.13,14.18,17.54,19.73,22.63,26.24],"listenLens":[1.25,1.65,1.17,1.25,2.56,1.39,2.1,2.81,2.45],"repeatTimes":[[2.44,1.25],[5.69,1.65],[9.34,1.17],[12.51,1.25],[15.76,2.56],[20.32,1.39],[23.71,2.1],[27.81,2.81],[32.62,2.45]],"L":29.49,"R":37.07,"C":19.25,"A":87.81,"files":{"listen":"audio/u01_listen.mp3","repeat":"audio/u01_repeat.mp3","chant":"audio/u01_chant.mp3","all":"audio/u01.mp3"},"durs":{"listen":"0:29","repeat":"0:37","chant":"0:19","all":"1:28"}},{"n":2,"title":"How Plants Drink","genre":"Nonfiction","genreKo":"논픽션","topic":"식물·물","phonics":"-oo 긴 소리 · pl- · dr- 합치기","words":50,"ar":"1.4","sentences":[{"no":1,"text":"How do plants drink water?"},{"no":2,"text":"A plant gets water from its roots."},{"no":3,"text":"The roots are under the soil."},{"no":4,"text":"They drink water and send it up."},{"no":5,"text":"The water goes up the stem."},{"no":6,"text":"Then it goes to every leaf."},{"no":7,"text":"Sunlight helps the plant make food, too."},{"no":8,"text":"Water and sunlight help plants grow!"}],"chant":["**How** do **plants** drink **water**? *(clap clap)*","A **plant** gets **water** from its **roots**!","The **roots** are under the **soil**!","The **water** goes up the **stem**!","Then it goes to every **leaf**!","**Sunlight** helps the **plant** make food, **too**!"],"listenStarts":[5.36,7.85,10.6,13.12,16.01,18.37,20.69,23.67],"listenLens":[1.69,1.95,1.72,2.09,1.56,1.52,2.18,2.41],"repeatTimes":[[2.23,1.69],[5.92,1.95],[9.87,1.72],[13.59,2.09],[17.68,1.56],[21.24,1.52],[24.76,2.18],[28.94,2.41]],"L":26.88,"R":33.35,"C":17.23,"A":79.46,"files":{"listen":"audio/u02_listen.mp3","repeat":"audio/u02_repeat.mp3","chant":"audio/u02_chant.mp3","all":"audio/u02.mp3"},"durs":{"listen":"0:27","repeat":"0:33","chant":"0:17","all":"1:19"}},{"n":3,"title":"A Friend for Jack","genre":"Story","genreKo":"이야기","topic":"친구·용기","phonics":"sh- · sm- 합치기 · -oi/-oy","words":52,"ar":"1.4","sentences":[{"no":1,"text":"Jack is a new boy at school."},{"no":2,"text":"He is shy and sits alone."},{"no":3,"text":"Mia walks to him with a smile."},{"no":4,"text":"\"Do you want to play with us?\""},{"no":5,"text":"Jack smiles and says, \"Yes!\""},{"no":6,"text":"He joins Mia and her friends."},{"no":7,"text":"They play soccer together."},{"no":8,"text":"Jack is not shy now."},{"no":9,"text":"He has a new friend!"}],"chant":["Jack is **new**! Jack is **shy**! *(clap clap)*","He sits **alone** at school.","Mia walks to **him** with a **smile**!","**Do you want to play with us?**","Jack **joins** Mia and **her** friends!","They **play** soccer **together**! *(clap clap)*"],"listenStarts":[5.09,7.7,10.75,13.22,15.19,18.33,20.88,22.89,25.48],"listenLens":[1.81,2.25,1.67,1.17,2.34,1.75,1.21,1.79,1.73],"repeatTimes":[[2.31,1.81],[6.12,2.25],[10.37,1.67],[14.04,1.17],[17.21,2.34],[21.55,1.75],[25.3,1.21],[28.51,1.79],[32.3,1.73]],"L":28.01,"R":36.03,"C":16.14,"A":82.18,"files":{"listen":"audio/u03_listen.mp3","repeat":"audio/u03_repeat.mp3","chant":"audio/u03_chant.mp3","all":"audio/u03.mp3"},"durs":{"listen":"0:28","repeat":"0:36","chant":"0:16","all":"1:22"}},{"n":4,"title":"The Moon at Night","genre":"Nonfiction","genreKo":"논픽션","topic":"달·우주","phonics":"-ight · -ound · -ar 가족","words":53,"ar":"1.4","sentences":[{"no":1,"text":"Look at the sky at night."},{"no":2,"text":"The moon is white and round."},{"no":3,"text":"It is bright, but it is not a star."},{"no":4,"text":"It has no light of its own."},{"no":5,"text":"The sun shines on the moon."},{"no":6,"text":"Then the moon looks bright."},{"no":7,"text":"Do you see any stars at night?"},{"no":8,"text":"They are far away in the sky."}],"chant":["Look at the **sky** at **night**! *(clap clap)*","The **moon** is **white** and **round**!","It is **bright**, but it is not a **star**!","The **sun** shines on the **moon**!","**Do** you see any **stars** at **night**?","They are far away in the **sky**! *(clap clap)*"],"listenStarts":[5.5,7.97,10.73,14.26,16.58,19.23,21.49,26.52],"listenLens":[1.67,1.96,2.73,1.52,1.85,1.46,4.23,2.32],"repeatTimes":[[2.62,1.67],[6.29,1.96],[10.25,2.73],[14.98,1.52],[18.5,1.85],[22.35,1.46],[25.81,4.23],[32.04,2.32]],"L":29.64,"R":36.36,"C":19.45,"A":87.45,"files":{"listen":"audio/u04_listen.mp3","repeat":"audio/u04_repeat.mp3","chant":"audio/u04_chant.mp3","all":"audio/u04.mp3"},"durs":{"listen":"0:30","repeat":"0:36","chant":"0:19","all":"1:27"}},{"n":5,"title":"The Big Race","genre":"Story","genreKo":"이야기","topic":"운동·최선","phonics":"-ace · -ow(/oʊ/) · -y(/aɪ/)","words":54,"ar":"1.5","sentences":[{"no":1,"text":"It was the big race today."},{"no":2,"text":"I want to win the race."},{"no":3,"text":"I run fast, but I get tired."},{"no":4,"text":"My legs are slow now."},{"no":5,"text":"I can't run fast. Can I win?"},{"no":6,"text":"But I can try and try."},{"no":7,"text":"I don't stop. I run as fast as I can."},{"no":8,"text":"I don't win, but I am happy."}],"chant":["It **was** the **big race** today! *(clap clap)*","I **want to win** the **race**!","I run **fast**, but I get **tired**!","My legs are **slow** now!","I **can't** run fast, **but** I **can try**!","I don't **win**, but I am **happy**! *(clap clap)*"],"listenStarts":[4.86,6.98,9.36,12.94,15.92,18.85,22.11,26.19],"listenLens":[1.32,1.58,2.78,2.18,2.13,2.46,3.28,2.44],"repeatTimes":[[2.46,1.32],[5.78,1.58],[9.36,2.78],[14.14,2.18],[18.32,2.13],[22.45,2.46],[26.91,3.28],[32.19,2.44]],"L":29.43,"R":36.63,"C":18.01,"A":86.07,"files":{"listen":"audio/u05_listen.mp3","repeat":"audio/u05_repeat.mp3","chant":"audio/u05_chant.mp3","all":"audio/u05.mp3"},"durs":{"listen":"0:29","repeat":"0:37","chant":"0:18","all":"1:26"}},{"n":6,"title":"Firefighters","genre":"Nonfiction","genreKo":"논픽션","topic":"사회·안전","phonics":"-ire · -uck · -afe 가족","words":50,"ar":"1.5","sentences":[{"no":1,"text":"Firefighters are brave people."},{"no":2,"text":"Do firefighters fight fires? Yes, they do!"},{"no":3,"text":"A firefighter wears a big helmet."},{"no":4,"text":"A fire can be very hot."},{"no":5,"text":"Firefighters hurry to the fire truck."},{"no":6,"text":"The truck is red and has a long ladder."},{"no":7,"text":"Firefighters put out the fire with water."},{"no":8,"text":"They keep our town safe."}],"chant":["**Firefighters**, **firefighters**! *(clap clap)*","**Do** firefighters fight **fires**? **Yes**, they do!","A firefighter wears a big **helmet**!","**Hurry** to the **fire truck**!","The truck is red and has a long ladder!","They **put out** the **fire** with **water**!","They keep our town **safe**!"],"listenStarts":[5.08,8.08,11.92,15.19,17.88,20.82,24.23,27.67],"listenLens":[2.2,3.04,2.47,1.89,2.14,2.61,2.64,1.29],"repeatTimes":[[2.08,2.2],[6.28,3.04],[11.32,2.47],[15.79,1.89],[19.68,2.14],[23.82,2.61],[28.43,2.64],[33.07,1.29]],"L":29.76,"R":36.36,"C":20.41,"A":88.53,"files":{"listen":"audio/u06_listen.mp3","repeat":"audio/u06_repeat.mp3","chant":"audio/u06_chant.mp3","all":"audio/u06.mp3"},"durs":{"listen":"0:30","repeat":"0:36","chant":"0:20","all":"1:29"}},{"n":7,"title":"The Magic Paintbrush","genre":"Story","genreKo":"이야기","topic":"전래 동화","phonics":"-aint · -ish · -eal 가족","words":53,"ar":"1.5","sentences":[{"no":1,"text":"Long ago, a poor boy had a magic brush."},{"no":2,"text":"He paints a fish, and it becomes real!"},{"no":3,"text":"He paints bread, and it becomes real."},{"no":4,"text":"He paints a warm home for his mother."},{"no":5,"text":"He paints well with the magic brush."},{"no":6,"text":"He wishes for rain for his poor town."},{"no":7,"text":"He paints clouds, and rain falls!"}],"chant":["Long ago, a **poor** boy had a **magic brush**! *(clap clap)*","He **paints** a **fish**, and it **becomes real**!","He **paints** bread, and it **becomes real**!","He **paints** well with the **magic brush**!","He **wishes** for rain for his **poor** town!","He **paints** clouds, and rain falls! *(clap clap)*"],"listenStarts":[5.87,9.82,13.25,16.31,19.35,22.18,25.56],"listenLens":[3.15,2.63,2.26,2.24,2.03,2.58,2.78],"repeatTimes":[[2.32,3.15],[7.47,2.63],[12.1,2.26],[16.36,2.24],[20.6,2.03],[24.63,2.58],[29.21,2.78]],"L":29.14,"R":33.99,"C":18.19,"A":83.32,"files":{"listen":"audio/u07_listen.mp3","repeat":"audio/u07_repeat.mp3","chant":"audio/u07_chant.mp3","all":"audio/u07.mp3"},"durs":{"listen":"0:29","repeat":"0:34","chant":"0:18","all":"1:23"}},{"n":8,"title":"Where Food Comes From","genre":"Nonfiction","genreKo":"논픽션","topic":"사회·식탁","phonics":"ar · -ice · -ow(/oʊ/) 가족","words":55,"ar":"1.5","sentences":[{"no":1,"text":"Where does our food come from?"},{"no":2,"text":"Rice and vegetables grow on a farm."},{"no":3,"text":"Farmers work hard every day."},{"no":4,"text":"Cows give us milk."},{"no":5,"text":"Do you know where milk comes from?"},{"no":6,"text":"It comes from cows on the farm."},{"no":7,"text":"Trucks take food to the market."},{"no":8,"text":"The food at the market is fresh."},{"no":9,"text":"Fresh food is good for us."}],"chant":["**Where** does our food come **from**? *(clap clap)*","**Rice** and vegetables **grow** on a **farm**!","**Farmers** work hard **every** day!","**Cows** give us **milk**!","**Trucks** take food to the **market**!","The food at the **market** is **fresh**! *(clap clap)*"],"listenStarts":[4.94,7.05,9.94,12.83,14.93,17.64,20.28,22.85,25.5],"listenLens":[1.31,2.09,2.09,1.3,1.91,1.84,1.77,1.85,1.61],"repeatTimes":[[2.02,1.31],[5.33,2.09],[9.42,2.09],[13.51,1.3],[16.81,1.91],[20.72,1.84],[24.56,1.77],[28.33,1.85],[32.18,1.61]],"L":27.91,"R":35.79,"C":19.49,"A":85.19,"files":{"listen":"audio/u08_listen.mp3","repeat":"audio/u08_repeat.mp3","chant":"audio/u08_chant.mp3","all":"audio/u08.mp3"},"durs":{"listen":"0:28","repeat":"0:36","chant":"0:19","all":"1:25"}},{"n":9,"title":"A Rainy Field Trip","genre":"Story","genreKo":"이야기","topic":"학교·날씨","phonics":"tr- 합치기 · -ain · -ange 가족","words":54,"ar":"1.5","sentences":[{"no":1,"text":"Today is our school trip."},{"no":2,"text":"But it is raining."},{"no":3,"text":"We can't go to the zoo in the rain."},{"no":4,"text":"So we change our plan."},{"no":5,"text":"We are going to the museum."},{"no":6,"text":"The museum is big and warm."},{"no":7,"text":"Our teacher says, \"Do you want to see the dinosaurs?\""},{"no":8,"text":"We are wet and cold, but we are happy."}],"chant":["Today is our **school trip**! *(clap clap)*","But it is **raining**!","We **can't** go to the zoo in the **rain**!","**So** we **change** our **plan**!","We are **going** to the **museum**!","We are **wet**, **but** we are **happy**! *(clap clap)*"],"listenStarts":[5.35,7.46,10.35,13.59,15.9,18.3,21.32,25.12],"listenLens":[1.31,2.09,2.44,1.51,1.6,2.22,3.0,3.03],"repeatTimes":[[2.31,1.31],[5.62,2.09],[9.71,2.44],[14.15,1.51],[17.66,1.6],[21.26,2.22],[25.48,3.0],[30.48,3.03]],"L":28.95,"R":35.51,"C":15.43,"A":81.89,"files":{"listen":"audio/u09_listen.mp3","repeat":"audio/u09_repeat.mp3","chant":"audio/u09_chant.mp3","all":"audio/u09.mp3"},"durs":{"listen":"0:29","repeat":"0:36","chant":"0:15","all":"1:22"}},{"n":10,"title":"Four Seasons in Korea","genre":"Nonfiction","genreKo":"논픽션","topic":"사회·계절","phonics":"-ing · -er · -all 가족","words":55,"ar":"1.5","sentences":[{"no":1,"text":"Korea has four seasons in a year."},{"no":2,"text":"In spring, the weather is warm."},{"no":3,"text":"We play outside and flowers bloom."},{"no":4,"text":"In summer, it is hot and sunny."},{"no":5,"text":"We swim and eat ice cream."},{"no":6,"text":"In fall, the weather is cool and just right."},{"no":7,"text":"Leaves turn red, and birds fly south."},{"no":8,"text":"In winter, it is cold and snowy."}],"chant":["**Korea** has four **seasons** in a year! *(clap clap)*","In **spring**, the **weather** is **warm**!","In **summer**, it is **hot** and **sunny**!","In **fall**, it is **cool** and **just right**!","In **winter**, it is **cold** and **snowy**!","We play, swim, and build a snowman! *(clap clap)*"],"listenStarts":[5.64,8.83,11.76,15.17,17.98,20.47,24.14,27.66],"listenLens":[2.39,2.13,2.61,2.01,1.69,2.87,2.72,2.44],"repeatTimes":[[2.43,2.39],[6.82,2.13],[10.95,2.61],[15.56,2.01],[19.57,1.69],[23.26,2.87],[28.13,2.72],[32.85,2.44]],"L":30.9,"R":37.29,"C":20.38,"A":90.57,"files":{"listen":"audio/u10_listen.mp3","repeat":"audio/u10_repeat.mp3","chant":"audio/u10_chant.mp3","all":"audio/u10.mp3"},"durs":{"listen":"0:31","repeat":"0:37","chant":"0:20","all":"1:31"}},{"n":11,"title":"The Three Little Pigs","genre":"Story","genreKo":"이야기","topic":"전래 동화(각색)","phonics":"bl- 합치기 · -ouse · -ig 가족","words":55,"ar":"1.6","sentences":[{"no":1,"text":"Three pigs build houses."},{"no":2,"text":"The first pig builds a straw house."},{"no":3,"text":"The second pig builds a wood house."},{"no":4,"text":"The third pig builds a brick house."},{"no":5,"text":"A big bad wolf comes to the straw house."},{"no":6,"text":"He blew and blew. It fell down!"},{"no":7,"text":"The pigs run to the brick house."},{"no":8,"text":"The wolf could not blow it down!"}],"chant":["**Three pigs** build **houses**! *(clap clap)*","The first pig builds a **straw house**!","The second pig builds a **wood house**!","The third pig builds a brick **house**!","The **wolf** blew and blew! It fell down!","But he could not **blow** the brick house down! *(clap clap)*"],"listenStarts":[5.08,7.57,10.59,13.35,16.82,20.16,23.96,26.67],"listenLens":[1.69,2.22,1.96,2.67,2.54,3.0,1.91,2.02],"repeatTimes":[[2.06,1.69],[5.75,2.22],[9.97,1.96],[13.93,2.67],[18.6,2.54],[23.14,3.0],[28.14,1.91],[32.05,2.02]],"L":29.49,"R":36.07,"C":19.12,"A":86.68,"files":{"listen":"audio/u11_listen.mp3","repeat":"audio/u11_repeat.mp3","chant":"audio/u11_chant.mp3","all":"audio/u11.mp3"},"durs":{"listen":"0:29","repeat":"0:36","chant":"0:19","all":"1:27"}},{"n":12,"title":"How to Stay Healthy","genre":"Nonfiction","genreKo":"논픽션","topic":"건강 습관","phonics":"th 소리 · -eep · -ash 가족","words":55,"ar":"1.6","sentences":[{"no":1,"text":"Do you want to be healthy?"},{"no":2,"text":"Good habits help you stay well."},{"no":3,"text":"You should sleep nine hours every night."},{"no":4,"text":"You should exercise every day."},{"no":5,"text":"Do you eat a good breakfast?"},{"no":6,"text":"Wash your hands before and after you eat."},{"no":7,"text":"These are good habits."},{"no":8,"text":"Do this every day, and you will stay healthy!"},{"no":9,"text":"Water is good, too."}],"chant":["**Do** you want to be **healthy**? *(clap clap)*","Good **habits** help you stay **well**!","You **should sleep** nine hours **every** night!","You **should exercise** every day!","Do you eat a good **breakfast**?","**Wash** your hands before and **after** you eat! *(clap clap)*"],"listenStarts":[5.79,8.03,10.52,13.65,16.12,18.35,21.47,23.73,27.09],"listenLens":[1.44,1.69,2.33,1.67,1.43,2.32,1.46,2.56,0.8],"repeatTimes":[[2.13,1.44],[5.57,1.69],[9.26,2.33],[13.59,1.67],[17.26,1.43],[20.69,2.32],[25.01,1.46],[28.47,2.56],[33.03,0.8]],"L":28.69,"R":35.83,"C":16.42,"A":82.94,"files":{"listen":"audio/u12_listen.mp3","repeat":"audio/u12_repeat.mp3","chant":"audio/u12_chant.mp3","all":"audio/u12.mp3"},"durs":{"listen":"0:29","repeat":"0:36","chant":"0:16","all":"1:23"}}]};
+const UNITS = DATA.units;
+const audio = new Audio();
+audio.preload = "metadata";
+const LABEL = {listen:"Listen · 듣기", repeat:"Repeat · 따라 읽기", chant:"Chant · 챈트", all:"All · 전체 듣기"};
+let cur = 1, mode = "listen", lines = [];
+
+const $ = id => document.getElementById(id);
+const unit = n => UNITS.find(u => u.n === n) || UNITS[0];
+const fmt = s => { s = Math.max(0, Math.round(s||0)); const m = Math.floor(s/60); return m + ":" + String(s%60).padStart(2,"0"); };
+
+function unitFromHash(){
+  const q = new URLSearchParams(location.search).get("u") || (location.hash||"").replace("#u=","");
+  const n = parseInt(q, 10);
+  if (n >= 1 && n <= 12) return n;
+  const saved = parseInt(localStorage.getItem("cr13_u") || "0", 10);
+  return (saved >= 1 && saved <= 12) ? saved : 1;
+}
+
+function drawUnits(){
+  $("units").innerHTML = UNITS.map(u =>
+    `<button data-n="${u.n}" class="${u.n===cur?"on":""}" aria-label="Unit ${u.n}">U${u.n}</button>`).join("");
+  $("units").querySelectorAll("button").forEach(b =>
+    b.onclick = () => { select(parseInt(b.dataset.n,10), true); });
+}
+
+function select(n, keepPlaying){
+  if (keepPlaying === undefined) keepPlaying = true;
+  cur = n;
+  localStorage.setItem("cr13_u", String(n));
+  const u = unit(n);
+  history.replaceState(null, "", "?u=" + n);
+  drawUnits();
+  $("units").querySelector(`button[data-n="${n}"]`)?.scrollIntoView({inline:"center", block:"nearest"});
+  $("chips").innerHTML =
+    `<span class="chip g ${u.genre==="Nonfiction"?"nf":""}">${u.genre} ${u.genreKo}</span>` +
+    `<span class="chip">${u.phonics}</span>` +
+    `<span class="chip">${u.words} words · AR ${u.ar}</span>`;
+  $("utitle").textContent = u.title;
+  $("umeta").textContent = `Unit ${u.n} · Track 3-${u.n} · ${u.topic}`;
+  $("prev").disabled = n <= 1; $("next").disabled = n >= 12;
+  buildText();
+  setMode(mode, keepPlaying);
+}
+
+function buildText(){
+  const u = unit(cur);
+  const linesHost = $("lines");
+  linesHost.innerHTML = "";
+  lines = [];
+  if (mode === "chant"){
+    $("panelTitle").textContent = "Chant — 리듬으로 외우기";
+    u.chant.forEach(c => {
+      const d = document.createElement("div");
+      d.className = "line chant";
+      d.innerHTML = `<div class="txt">${c.replace(/\*\*(.+?)\*\*/g,"<em>$1</em>").replace(/\*\((.+?)\)\*/g,"· $1 ·").replace(/\*/g,"")}</div>`;
+      linesHost.appendChild(d);
+    });
+  } else {
+    $("panelTitle").textContent = mode === "repeat" ? "Repeat — 문장마다 따라 읽기(2초 정지)" : "지문 — 문장을 누르면 그 문장부터";
+    u.sentences.forEach((s, i) => {
+      const d = document.createElement("div");
+      d.className = "line";
+      d.innerHTML = `<div class="no">${s.no}</div><div class="txt">${s.text}</div>`;
+      d.onclick = () => seekToLine(i);
+      linesHost.appendChild(d);
+      lines.push(d);
+    });
+  }
+}
+
+function setMode(m, keepPlaying){
+  mode = m;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const u = unit(cur);
+  const src = u.files[m];
+  const wasPlaying = keepPlaying !== false && !audio.paused;
+  const t = 0;
+  audio.src = src;
+  audio.playbackRate = speed;
+  $("nowTitle").textContent = "Track 3-" + u.n + " · " + LABEL[m];
+  $("nowSub").textContent = u.title + " · " + u.durs[m];
+  $("tDur").textContent = u.durs[m];
+  if (wasPlaying) audio.play().catch(()=>{});
+  buildText();
+  highlight(-1);
+}
+
+function highlight(i){
+  lines.forEach((d, k) => d.classList.toggle("hi", k === i));
+  if (i >= 0 && lines[i]) {
+    const r = lines[i].getBoundingClientRect();
+    if (r.top < 150 || r.bottom > innerHeight - 130) lines[i].scrollIntoView({block:"center", behavior:"smooth"});
+  }
+}
+
+function seekToLine(i){
+  const u = unit(cur);
+  let sec = null;
+  if (mode === "listen") sec = u.listenStarts[i];
+  else if (mode === "repeat") sec = u.repeatTimes[i] ? u.repeatTimes[i][0] : null;
+  else if (mode === "all"){
+    if (i < u.sentences.length) sec = u.listenStarts[i];
+  }
+  if (sec == null) return;
+  audio.currentTime = sec;
+  audio.play().catch(()=>{});
+}
+
+let speed = 1.0;
+const speeds = [1.0, 0.8, 1.2, 0.6];
+$("speed").onclick = () => {
+  speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+  audio.playbackRate = speed;
+  $("speed").textContent = speed.toFixed(1) + "×";
+};
+
+$("play").onclick = () => {
+  if (!audio.src) { setMode(mode, false); }
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/></svg>';
+audio.onplay = () => { $("play").innerHTML = ICON_PAUSE; $("play").setAttribute("aria-label","일시정지"); };
+audio.onpause = () => { $("play").innerHTML = ICON_PLAY; $("play").setAttribute("aria-label","재생"); };
+audio.onended = () => { $("play").innerHTML = ICON_PLAY; highlight(-1); };
+
+$("seek").oninput = e => {
+  if (!audio.duration) return;
+  audio.currentTime = (e.target.value / 1000) * audio.duration;
+};
+
+let raf = 0;
+audio.ontimeupdate = () => {
+  const t = audio.currentTime, d = audio.duration || unit(cur).durSec || 0;
+  if (d) $("seek").value = Math.min(1000, (t / d) * 1000);
+  $("tCur").textContent = fmt(t);
+  const u = unit(cur);
+  let idx = -1;
+  if (mode === "listen" || mode === "all"){
+    const base = mode === "all" ? 0 : 0;
+    const starts = u.listenStarts, lens = u.listenLens;
+    for (let i = 0; i < starts.length; i++){
+      const s = starts[i] + base, e = s + lens[i] + 0.7;
+      if (t >= s - 0.15 && t < e) { idx = i; break; }
+      if (t < s) break;
+    }
+  } else if (mode === "repeat"){
+    for (let i = 0; i < u.repeatTimes.length; i++){
+      const [s, len] = u.repeatTimes[i];
+      if (t >= s - 0.15 && t < s + len + 0.6) { idx = i; break; }
+      if (t < s) break;
+    }
+  }
+  if (idx !== lastIdx){ highlight(idx); lastIdx = idx; }
+};
+let lastIdx = -2;
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+$("prev").onclick = () => { if (cur > 1) select(cur - 1, true); };
+$("next").onclick = () => { if (cur < 12) select(cur + 1, true); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < 12) select(cur + 1);
+  if (e.key === "ArrowLeft" && cur > 1) select(cur - 1);
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+
+cur = unitFromHash();
+$("bookBadge").textContent = "1-3";
+select(cur, false);
+setMode("listen", false);
+</script>
+</body>
+</html>
