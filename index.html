@@ -1115,6 +1115,7 @@ article.series[hidden]{display:none;}
 .shelf-legend i.lg-new{background:var(--coral); color:#fff;}
 .shelf-legend i.lg-soon{background:#F2E8D6; color:#8A6B39;}
 .shelf-legend i.lg-sale{background:var(--sage-l); color:var(--sage-d);}
+.shelf-legend i.lg-lead{background:var(--coral-d); color:#fff;}
 
 .shelfgrid{
   display:grid; grid-template-columns:repeat(4,1fr);
@@ -1137,6 +1138,11 @@ article.series[hidden]{display:none;}
 .sc-badge.soon{background:#F3E9D7; color:#8A6B39;}
 .sc-badge.sale{background:var(--sage-l); color:var(--sage-d);}
 .sc-badge.kdp{background:var(--indigo-l); color:var(--indigo-d);}
+.sc-badge.lead{background:var(--coral-d); color:#fff; box-shadow:0 3px 8px rgba(194,74,51,.30);}
+/* 진열대 맨 앞 대표 교재 — 파닉스 */
+.shelfcard.is-lead{border-color:#E7BFAF; background:linear-gradient(180deg,#FFF9F3 0%,#FFFFFF 58%); box-shadow:0 8px 26px rgba(194,74,51,.13);}
+.shelfcard.is-lead:hover{border-color:var(--coral); box-shadow:0 22px 46px rgba(194,74,51,.22);}
+.shelfcard.is-lead .sc-cat{color:var(--coral-d);}
 .sc-cover{position:relative; display:flex; align-items:flex-end; justify-content:center;
   height:clamp(198px,21.4vw,264px); margin:10px 0 18px;}
 .sc-cover .book{height:100%; width:auto; max-width:100%;
@@ -1354,10 +1360,20 @@ article.series[hidden]{display:none;}
         <span><i class="lg-new">NEW</i>신간</span>
         <span><i class="lg-soon">Coming Soon</i>출간 예정</span>
         <span><i class="lg-sale">판매중</i>바로 주문</span>
+        <span><i class="lg-lead">대표 교재</i>맨 앞 추천</span>
       </div>
     </div>
 
     <div class="shelfgrid reveal">
+      <a class="shelfcard is-lead" href="#s2" aria-label="와우파닉스 Level 1 — 자세히 보기">
+        <div class="sc-badges"><span class="sc-badge lead">대표 교재</span><span class="sc-badge sale">판매중</span></div>
+        <div class="sc-cover"><div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="와우파닉스 Level 1 표지"></div></div>
+        <div class="sc-cat">교재 · 영어 · 파닉스</div>
+        <b class="sc-title">와우파닉스 Level 1</b>
+        <span class="sc-point">소리에서 이야기까지, 다섯 걸음 — Level 1~4 &amp; 속성파닉스</span>
+        <div class="sc-line"><span class="sc-price">16,000원<em>종이책 · PDF</em></span><span class="sc-go">바로 보기 →</span></div>
+      </a>
+
       <a class="shelfcard" href="#s5" aria-label="나를 위한 기도문 · 나는 40대입니다 — 자세히 보기">
         <div class="sc-badges"><span class="sc-badge new">NEW</span><span class="sc-badge soon">Coming Soon</span></div>
         <div class="sc-cover"><div class="book ar-pray"><img src="assets/covers/pray_40.jpg" alt="나를 위한 기도문 · 나는 40대입니다 표지" loading="lazy"></div></div>
@@ -1401,15 +1417,6 @@ article.series[hidden]{display:none;}
         <b class="sc-title">우아하게 박살내기</b>
         <span class="sc-point">10대를 위한 100가지 대답 사전</span>
         <div class="sc-line"><span class="sc-price">17,000원<em>종이책 · 전자책</em></span><span class="sc-go">바로 보기 →</span></div>
-      </a>
-
-      <a class="shelfcard" href="#s2" aria-label="와우파닉스 Level 1 — 자세히 보기">
-        <div class="sc-badges"><span class="sc-badge sale">판매중</span></div>
-        <div class="sc-cover"><div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="와우파닉스 Level 1 표지" loading="lazy"></div></div>
-        <div class="sc-cat">교재 · 영어</div>
-        <b class="sc-title">와우파닉스 Level 1</b>
-        <span class="sc-point">소리에서 이야기까지, 다섯 걸음</span>
-        <div class="sc-line"><span class="sc-price">16,000원<em>종이책 · PDF</em></span><span class="sc-go">바로 보기 →</span></div>
       </a>
 
       <a class="shelfcard" href="#s3" aria-label="안녕, 한글! 초급 1 — 자세히 보기">
