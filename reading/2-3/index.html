@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>처음리딩 2-3 · 원어민 음성</title>
+<meta name="description" content="『처음리딩 2-3』 유닛별 원어민 음성 — Listen · Listen &amp; Repeat">
+<meta name="theme-color" content="#ff6b6b">
+<style>
+:root{
+  --coral:#ff6b6b; --sun:#ffd93d; --mint:#35c5b0; --sky:#4d96ff; --grape:#a66cff;
+  --ink:#22304a; --ink2:#5b6b86; --paper:#fffaf2; --line:#e9e2d6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.5;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+.top{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.top .mark{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.top .mark small{display:block;font-weight:600;font-size:11px;color:var(--ink2);letter-spacing:0}
+.top .badge{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--coral);
+  padding:5px 10px;border-radius:999px;white-space:nowrap}
+.units{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.units button{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:2px solid #fff;background:#fff;
+  font:700 15px/1 inherit;color:var(--ink2);box-shadow:0 2px 6px rgba(34,48,74,.08);cursor:pointer;
+}
+.units button.on{background:var(--coral);color:#fff;border-color:#ffd5d5;box-shadow:0 4px 12px rgba(255,107,107,.35)}
+main{padding:6px 16px 0;max-width:680px;margin:0 auto}
+.hero{margin:8px 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.chip.g{background:#eaf6ff;border-color:#cfe8ff;color:#1f6fd0}
+.chip.g.nf{background:#eafaf5;border-color:#cbf0e6;color:#0e8a76}
+h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.5px}
+.meta{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.tabs button{
+  border:none;border-radius:14px;background:#fff;padding:10px 4px;font:700 12px/1.25 inherit;color:var(--ink2);
+  box-shadow:0 2px 6px rgba(34,48,74,.07);cursor:pointer;
+}
+.tabs button b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.tabs button.on{background:linear-gradient(180deg,#fff2f2,#ffe3e3);outline:2px solid var(--coral);color:#a03c3c}
+.tabs button.on b{color:#c94141}
+.panel{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(34,48,74,.07);margin-bottom:14px}
+.panel h2{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--ink2);font-weight:800}
+.line{display:flex;gap:10px;padding:9px 10px;border-radius:12px;font-size:16.5px;line-height:1.45;cursor:pointer;transition:background .15s}
+.line .no{flex:0 0 22px;height:22px;border-radius:8px;background:#f2eee6;color:#8b7d66;
+  font:700 11px/22px inherit;text-align:center;margin-top:2px}
+.line.hi{background:#fff4d6}
+.line.hi .no{background:var(--sun);color:#6b4e00}
+.line.chant{font-size:16px;font-weight:600}
+.line.chant em{font-style:normal;color:#c94141}
+.line .txt{padding-top:1px}
+.hintbar{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);background:#f7f4ee;border-radius:12px;padding:10px 12px}
+.hintbar b{color:var(--ink)}
+.playbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 18px rgba(34,48,74,.08);
+}
+.pbrow{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto}
+.play{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#ff8080,#ff5a5a);color:#fff;font-size:22px;line-height:1;
+  box-shadow:0 6px 16px rgba(255,90,90,.4);display:grid;place-items:center;
+}
+.play:active{transform:scale(.96)}
+.who{min-width:0;flex:1}
+.who .t1{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .t2{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.seekwrap{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink2);width:34px;text-align:center}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--coral);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);margin-top:-6px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--coral)}
+.speed{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font:700 11px inherit;color:var(--ink2);cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:700 12.5px inherit;color:var(--ink2);cursor:pointer}
+.nav button:disabled{opacity:.4}
+footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line-height:1.7}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14181f;--ink:#eaeef6;--ink2:#9fadc4;--line:#2a3140}
+  body{background:var(--paper)} .top{background:#181d26} .panel,.tabs button,.units button,.nav button,.speed{background:#1d2330}
+  .line .no{background:#2b3240;color:#9fadc4} .hintbar{background:#1d2330} .playbar{background:rgba(20,24,31,.97)}
+  input[type=range]::-webkit-slider-runnable-track{background:#2b3240}
+  .line.hi{background:#3a3320} .tabs button.on{background:linear-gradient(180deg,#3a2426,#2e1d1f)}
+  .chip{background:#1d2330}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">도서출판 마음토닥<small>처음리딩 Cheoeum Reading</small></div>
+  <div class="badge" id="bookBadge">2-3</div>
+</div>
+
+<div class="units" id="units" aria-label="유닛 선택"></div>
+
+<main>
+  <section class="hero">
+    <div class="chips" id="chips"></div>
+    <h1 id="utitle">—</h1>
+    <p class="meta" id="umeta"></p>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button data-m="listen"><b>Listen</b>듣기</button>
+    <button data-m="repeat"><b>Repeat</b>따라 읽기</button>
+    <button data-m="all"><b>All</b>전체</button>
+  </div>
+
+  <section class="panel" id="textPanel">
+    <h2 id="panelTitle">지문</h2>
+    <div id="lines"></div>
+  </section>
+
+  <section class="panel">
+    <div class="hintbar"><span>💡</span><div id="hint"><b>3번 읽기</b> — ① QR로 듣고 ② 문장마다 따라 읽고 ③ 마지막엔 혼자 소리 내어 읽어요. 문장을 누르면 그 문장부터 들려요.</div></div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">← 이전 유닛</button>
+    <button id="next">다음 유닛 →</button>
+  </div>
+</main>
+
+<div class="playbar">
+  <div class="pbrow">
+    <button class="play" id="play" aria-label="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button>
+    <div class="who">
+      <div class="t1" id="nowTitle">Listen · Unit 1</div>
+      <div class="t2" id="nowSub">The Weekend Camp</div>
+    </div>
+    <button class="speed" id="speed">1.0×</button>
+  </div>
+  <div class="seekwrap">
+    <span class="time" id="tCur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+    <span class="time" id="tDur">0:00</span>
+  </div>
+</div>
+
+<footer>
+  『처음리딩 2-3 — 짧은 문단을 스스로 정리한다』 · 김은영 (Clara Kim) · 도서출판 마음토닥<br>
+  원어민 음성 수록 · 유닛 12 · 핵심 어휘 96 · Track 6-1 ~ 6-12
+</footer>
+
+<script>
+const DATA = {"units":[{"n":1,"title":"The First Day of Spring","genre":"Story","genreKo":"이야기","topic":"계절·새출발","phonics":"-arm · -est · -ing 가족","words":100,"ar":"2.2","sentences":[{"no":1,"text":"The hot sun melts the snow, and days get warm."},{"no":2,"text":"Spring starts in our little town."},{"no":3,"text":"Last winter was the coldest."},{"no":4,"text":"Now blossoms open on the trees."},{"no":5,"text":"Birds sing the sweetest songs."},{"no":6,"text":"Mom says, 'This will be the best spring.'"},{"no":7,"text":"In our garden, my sister finds small seeds."},{"no":8,"text":"'What will we plant?' she asks."},{"no":9,"text":"Dad gives us warm soil."},{"no":10,"text":"We put one seed in the earth."},{"no":11,"text":"'Will it grow?' asks my sister."},{"no":12,"text":"'It will,' I say. 'Spring is a good start.'"},{"no":13,"text":"We hope it will be the tallest plant."},{"no":14,"text":"In fall, its leaves will fall."}],"listenStarts":[4.46,8.26,10.91,13.37,16.29,19.11,21.91,25.53,28.11,30.24,32.97,36.01,39.41,42.29],"listenLens":[3.3,2.15,1.96,2.42,2.32,2.3,3.12,2.08,1.63,2.23,2.54,2.9,2.38,2.16],"repeatTimes":[[2.05,3.3],[8.35,2.15],[13.5,1.96],[18.46,2.42],[23.88,2.32],[29.2,2.3],[34.5,3.12],[40.62,2.08],[45.7,1.63],[50.33,2.23],[55.56,2.54],[61.1,2.9],[67.0,2.38],[72.38,2.16]],"L":44.95,"R":77.54,"A":123.49,"files":{"listen":"audio/u01_listen.mp3","repeat":"audio/u01_repeat.mp3","all":"audio/u01.mp3"},"durs":{"listen":"0:45","repeat":"1:18","all":"2:03"}},{"n":2,"title":"The Olympic Games","genre":"Nonfiction","genreKo":"논픽션","topic":"스포츠·역사","phonics":"-ain · -old · -ong 가족","words":99,"ar":"2.3","sentences":[{"no":1,"text":"The Olympic Games are the biggest sports event in the world."},{"no":2,"text":"The best athletes come from many countries."},{"no":3,"text":"They train for years and always try."},{"no":4,"text":"Some run the fastest race on Earth."},{"no":5,"text":"Others swim the longest distance."},{"no":6,"text":"The winner of each race gets a gold medal."},{"no":7,"text":"The next two athletes get silver and bronze medals."},{"no":8,"text":"Sometimes an athlete breaks a world record."},{"no":9,"text":"That is the most exciting moment."},{"no":10,"text":"The Olympic flag has five colored rings."},{"no":11,"text":"Each ring stands for a part of the world."},{"no":12,"text":"People watch and cheer for their team."},{"no":13,"text":"The games are the greatest show on Earth."}],"listenStarts":[4.98,8.75,11.76,14.7,18.07,20.48,23.45,26.94,30.1,32.16,35.2,37.71,40.23],"listenLens":[3.27,2.51,2.44,2.87,1.91,2.47,2.99,2.66,1.56,2.54,2.01,2.02,2.14],"repeatTimes":[[1.89,3.27],[8.16,2.51],[13.67,2.44],[19.11,2.87],[24.98,1.91],[29.89,2.47],[35.36,2.99],[41.35,2.66],[47.01,1.56],[51.57,2.54],[57.11,2.01],[62.12,2.02],[67.14,2.14]],"L":42.87,"R":72.28,"A":116.15,"files":{"listen":"audio/u02_listen.mp3","repeat":"audio/u02_repeat.mp3","all":"audio/u02.mp3"},"durs":{"listen":"0:43","repeat":"1:12","all":"1:56"}},{"n":3,"title":"The Letter from Grandpa","genre":"Story","genreKo":"이야기","topic":"가족·편지","phonics":"-etter · -oto · -arm 가족","words":97,"ar":"2.3","sentences":[{"no":1,"text":"On Monday, a letter came."},{"no":2,"text":"Mom found a white envelope with my name on it."},{"no":3,"text":"It was from Grandpa, who lives on a farm."},{"no":4,"text":"He wrote about his old dog, Bori."},{"no":5,"text":"He sent a photo of the red barn."},{"no":6,"text":"'I miss you,' he wrote. 'Will you visit me?'"},{"no":7,"text":"I read it twice."},{"no":8,"text":"Grandpa is the person who taught me to ride a bike."},{"no":9,"text":"I took out paper and began my reply."},{"no":10,"text":"'I will visit in July,' I wrote."},{"no":11,"text":"I put it in an envelope with a small heart."},{"no":12,"text":"Then I ran to the mailbox."}],"listenStarts":[4.79,7.21,10.37,12.91,15.36,17.64,21.16,22.88,25.63,28.33,30.54,33.53],"listenLens":[1.92,2.66,2.04,1.95,1.78,3.02,1.22,2.25,2.2,1.71,2.49,1.83],"repeatTimes":[[2.01,1.92],[6.93,2.66],[12.59,2.04],[17.63,1.95],[22.58,1.78],[27.36,3.02],[33.38,1.22],[37.6,2.25],[42.85,2.2],[48.05,1.71],[52.76,2.49],[58.25,1.83]],"L":35.86,"R":63.08,"A":99.94,"files":{"listen":"audio/u03_listen.mp3","repeat":"audio/u03_repeat.mp3","all":"audio/u03.mp3"},"durs":{"listen":"0:36","repeat":"1:03","all":"1:40"}},{"n":4,"title":"Nature's Cleanup Crew","genre":"Nonfiction","genreKo":"논픽션","topic":"환경·분해","phonics":"-eet · -orm · -oil 가족","words":97,"ar":"2.4","sentences":[{"no":1,"text":"Look under the leaves on a forest floor."},{"no":2,"text":"You will find the smallest workers in nature."},{"no":3,"text":"Beetles and worms are tiny, but they are busy."},{"no":4,"text":"They eat old leaves and dead plants."},{"no":5,"text":"This is how they decompose the leaves into soil."},{"no":6,"text":"The soil becomes dark and rich for new plants."},{"no":7,"text":"Nature recycles everything, and we can use it again."},{"no":8,"text":"Beetles and worms are nature's best cleanup crew."},{"no":9,"text":"Without them, the forest would be dirty."},{"no":10,"text":"So they keep the forest clean."},{"no":11,"text":"A tiny worm can do a big job."},{"no":12,"text":"Now you know why the soil smells so sweet."}],"listenStarts":[4.7,7.48,10.89,14.78,17.55,20.72,24.23,28.2,31.46,34.22,37.09,40.56],"listenLens":[2.28,2.91,3.39,2.27,2.67,3.01,3.47,2.76,2.26,2.37,2.97,2.76],"repeatTimes":[[1.9,2.28],[7.18,2.91],[13.09,3.39],[19.48,2.27],[24.75,2.67],[30.42,3.01],[36.43,3.47],[42.9,2.76],[48.66,2.26],[53.92,2.37],[59.29,2.97],[65.26,2.76]],"L":43.82,"R":71.02,"A":115.84,"files":{"listen":"audio/u04_listen.mp3","repeat":"audio/u04_repeat.mp3","all":"audio/u04.mp3"},"durs":{"listen":"0:44","repeat":"1:11","all":"1:56"}},{"n":5,"title":"The Lighthouse Keeper","genre":"Story","genreKo":"이야기","topic":"바다·직업","phonics":"-ouse · -ave · -ight 가족","words":97,"ar":"2.4","sentences":[{"no":1,"text":"On a rocky island stood an old lighthouse."},{"no":2,"text":"The man who lived there was the lighthouse keeper."},{"no":3,"text":"His job was to keep the light bright."},{"no":4,"text":"Sometimes the island felt lonely, because he lived alone."},{"no":5,"text":"One night, a big storm came."},{"no":6,"text":"The wind was the strongest ever."},{"no":7,"text":"A small boat was in the sea."},{"no":8,"text":"The keeper turned on the light and never turned it off."},{"no":9,"text":"The light that he made showed the way to the shore."},{"no":10,"text":"The boat came to the rocks."},{"no":11,"text":"The keeper was brave, and he wanted to save the sailors."},{"no":12,"text":"He was lonely no more."}],"listenStarts":[4.6,8.0,10.91,13.36,17.82,20.44,23.06,25.12,28.45,31.35,33.46,37.18],"listenLens":[2.9,2.41,1.95,3.96,2.12,2.12,1.56,2.83,2.4,1.61,3.22,1.61],"repeatTimes":[[2.13,2.9],[8.03,2.41],[13.44,1.95],[18.39,3.96],[25.35,2.12],[30.47,2.12],[35.59,1.56],[40.15,2.83],[45.98,2.4],[51.38,1.61],[55.99,3.22],[62.21,1.61]],"L":39.29,"R":66.82,"A":107.11,"files":{"listen":"audio/u05_listen.mp3","repeat":"audio/u05_repeat.mp3","all":"audio/u05.mp3"},"durs":{"listen":"0:39","repeat":"1:07","all":"1:47"}},{"n":6,"title":"Stories in the Stars","genre":"Nonfiction","genreKo":"논픽션","topic":"별자리·신화","phonics":"-ight · -ar · -ail 가족","words":100,"ar":"2.4","sentences":[{"no":1,"text":"Long ago, people looked up at the round moon and the night sky."},{"no":2,"text":"They saw bright dots and joined them with lines."},{"no":3,"text":"A group of stars that makes a picture is a constellation."},{"no":4,"text":"Each constellation has a story."},{"no":5,"text":"The Great Bear is one of the biggest."},{"no":6,"text":"Sailors used these stars to find their way."},{"no":7,"text":"The stars were their guides on the dark sea."},{"no":8,"text":"A bright star in the north showed them the way home."},{"no":9,"text":"People in many countries gave them different names."},{"no":10,"text":"Today we still tell the same stories in the sky."},{"no":11,"text":"Next clear night, look up and find one."}],"listenStarts":[5.33,9.23,12.53,16.1,18.88,22.05,24.96,28.09,31.37,34.54,38.33],"listenLens":[3.4,2.8,3.07,2.28,2.67,2.41,2.63,2.78,2.67,3.29,2.08],"repeatTimes":[[2.1,3.4],[8.5,2.8],[14.3,3.07],[20.37,2.28],[25.65,2.67],[31.32,2.41],[36.73,2.63],[42.36,2.78],[48.14,2.67],[53.81,3.29],[60.1,2.08]],"L":40.91,"R":65.18,"A":107.09,"files":{"listen":"audio/u06_listen.mp3","repeat":"audio/u06_repeat.mp3","all":"audio/u06.mp3"},"durs":{"listen":"0:41","repeat":"1:05","all":"1:47"}},{"n":7,"title":"The Kid Who Loved Maps","genre":"Story","genreKo":"이야기","topic":"지도·모험","phonics":"-ap · -aw · -ore 가족","words":100,"ar":"2.5","sentences":[{"no":1,"text":"Jinu loved maps more than anything."},{"no":2,"text":"He had a big map of the world on his wall."},{"no":3,"text":"Every country and continent had its own color."},{"no":4,"text":"He knew them all, because he read daily."},{"no":5,"text":"'I will travel and explore one day,' he said."},{"no":6,"text":"So he started to draw his own map."},{"no":7,"text":"He drew a blue ocean and a green island."},{"no":8,"text":"In the middle, he drew a small ship."},{"no":9,"text":"'Where will you go?' asked his sister."},{"no":10,"text":"'Everywhere,' he said. 'The world is big, so my adventure will be long.'"},{"no":11,"text":"A map is a door that helps us explore."}],"listenStarts":[5.11,7.92,10.34,13.53,16.46,19.82,22.69,25.6,28.28,31.31,37.25],"listenLens":[2.31,1.92,2.69,2.43,2.86,2.37,2.41,2.18,2.53,5.44,2.95],"repeatTimes":[[2.04,2.31],[7.35,1.92],[12.27,2.69],[17.96,2.43],[23.39,2.86],[29.25,2.37],[34.62,2.41],[40.03,2.18],[45.21,2.53],[50.74,5.44],[59.18,2.95]],"L":40.7,"R":65.13,"A":106.83,"files":{"listen":"audio/u07_listen.mp3","repeat":"audio/u07_repeat.mp3","all":"audio/u07.mp3"},"durs":{"listen":"0:41","repeat":"1:05","all":"1:47"}},{"n":8,"title":"Plastic in the Ocean","genre":"Nonfiction","genreKo":"논픽션","topic":"환경 문제","phonics":"-ash · -each · -uck 가족","words":99,"ar":"2.5","sentences":[{"no":1,"text":"Every year, a lot of plastic gets into the ocean."},{"no":2,"text":"Some of it floats, and some goes deep down."},{"no":3,"text":"This trash is a big problem for the sea."},{"no":4,"text":"A turtle may think a plastic bag is food."},{"no":5,"text":"If an animal eats plastic, it can get hurt."},{"no":6,"text":"So people must reduce, reuse, and recycle."},{"no":7,"text":"Reduce means using less plastic."},{"no":8,"text":"Reuse means using a bottle again and again."},{"no":9,"text":"On Saturday, our class will pick up trash at a beach."},{"no":10,"text":"The beach will be clean again."},{"no":11,"text":"Small hands can make a big change."},{"no":12,"text":"Then the ocean will be safe for every animal."}],"listenStarts":[5.02,8.38,12.35,15.74,18.99,22.54,26.55,29.45,33.31,36.8,39.17,41.86],"listenLens":[2.86,3.47,2.89,2.75,3.05,3.51,2.4,3.36,2.99,1.87,2.19,2.62],"repeatTimes":[[1.68,2.86],[7.54,3.47],[14.01,2.89],[19.9,2.75],[25.65,3.05],[31.7,3.51],[38.21,2.4],[43.61,3.36],[49.97,2.99],[55.96,1.87],[60.83,2.19],[66.02,2.62]],"L":44.98,"R":71.64,"A":117.62,"files":{"listen":"audio/u08_listen.mp3","repeat":"audio/u08_repeat.mp3","all":"audio/u08.mp3"},"durs":{"listen":"0:45","repeat":"1:12","all":"1:58"}},{"n":9,"title":"The Art Contest","genre":"Story","genreKo":"이야기","topic":"미술·경쟁","phonics":"-est · -aint · -oose 가족","words":99,"ar":"2.5","sentences":[{"no":1,"text":"On Friday, our school had an art contest."},{"no":2,"text":"We could paint or cut anything we liked."},{"no":3,"text":"Some kids painted a fast car."},{"no":4,"text":"Some painted the tallest mountain."},{"no":5,"text":"I painted my grandmother's hands."},{"no":6,"text":"They were the oldest hands I know."},{"no":7,"text":"When the judge was done, she looked at every picture."},{"no":8,"text":"'I will choose the picture with the biggest heart,' she said."},{"no":9,"text":"My heart beat fast."},{"no":10,"text":"'This prize goes to the grandmother picture!'"},{"no":11,"text":"I could not believe I would win."},{"no":12,"text":"I got the prize, and I felt better than ever."},{"no":13,"text":"My grandma smiled, and that was the best prize."}],"listenStarts":[4.98,8.26,11.57,14.1,16.85,19.14,21.87,25.85,29.63,32.02,34.82,37.33,40.13],"listenLens":[2.78,2.81,2.03,2.25,1.79,2.23,3.48,3.28,1.89,2.3,2.01,2.3,3.23],"repeatTimes":[[1.65,2.78],[7.43,2.81],[13.24,2.03],[18.27,2.25],[23.52,1.79],[28.31,2.23],[33.54,3.48],[40.02,3.28],[46.3,1.89],[51.19,2.3],[56.49,2.01],[61.5,2.3],[66.8,3.23]],"L":43.86,"R":73.03,"A":117.89,"files":{"listen":"audio/u09_listen.mp3","repeat":"audio/u09_repeat.mp3","all":"audio/u09.mp3"},"durs":{"listen":"0:44","repeat":"1:13","all":"1:58"}},{"n":10,"title":"How Mail Travels","genre":"Nonfiction","genreKo":"논픽션","topic":"우편·시스템","phonics":"-ail · -amp · -ane 가족","words":96,"ar":"2.5","sentences":[{"no":1,"text":"What happens after you mail a letter?"},{"no":2,"text":"First, a truck takes the mail to a post office."},{"no":3,"text":"There, a machine reads the address on your letter."},{"no":4,"text":"The address must be correct."},{"no":5,"text":"A stamp with a picture travels with the letter."},{"no":6,"text":"Then a plane may fly it to another city."},{"no":7,"text":"A mail carrier will deliver it to the right door."},{"no":8,"text":"How long will it take to arrive?"},{"no":9,"text":"In the same city, it may arrive in three days."},{"no":10,"text":"Far away, it may take a week."},{"no":11,"text":"Every day, millions of letters travel like this."},{"no":12,"text":"Think of the long trip."}],"listenStarts":[4.51,7.44,10.95,14.41,16.76,19.8,23.02,26.05,28.24,31.2,33.75,36.73],"listenLens":[2.43,3.01,2.96,1.85,2.54,2.72,2.53,1.69,2.46,2.05,2.48,1.49],"repeatTimes":[[1.89,2.43],[7.32,3.01],[13.33,2.96],[19.29,1.85],[24.14,2.54],[29.68,2.72],[35.4,2.53],[40.93,1.69],[45.62,2.46],[51.08,2.05],[56.13,2.48],[61.61,1.49]],"L":38.72,"R":66.1,"A":105.82,"files":{"listen":"audio/u10_listen.mp3","repeat":"audio/u10_repeat.mp3","all":"audio/u10.mp3"},"durs":{"listen":"0:39","repeat":"1:06","all":"1:46"}},{"n":11,"title":"Goodbye, Old School","genre":"Story","genreKo":"이야기","topic":"이별·성장","phonics":"-ast · -end · -ange 가족","words":100,"ar":"2.5","sentences":[{"no":1,"text":"Today is our last day here."},{"no":2,"text":"Next year, we will go to a new school."},{"no":3,"text":"Our classroom will change."},{"no":4,"text":"Some of us will feel sad to leave our friends."},{"no":5,"text":"We wrote our names in a memory book."},{"no":6,"text":"'Remember the first day?' asked Minji."},{"no":7,"text":"'Yes,' I said. 'We were small and shy.'"},{"no":8,"text":"'Look at us now,' she said. 'We will grow even more.'"},{"no":9,"text":"We had a farewell party and sang together."},{"no":10,"text":"'Promise me you will write,' I said."},{"no":11,"text":"'I promise,' she said, with a smile."},{"no":12,"text":"New things will start, but our memories will stay."}],"listenStarts":[4.78,6.84,9.84,12.06,15.13,17.82,20.96,24.56,28.82,31.95,34.51,37.62],"listenLens":[1.56,2.5,1.72,2.57,2.19,2.64,3.1,3.76,2.63,2.06,2.61,2.87],"repeatTimes":[[2.09,1.56],[6.65,2.5],[12.15,1.72],[16.87,2.57],[22.44,2.19],[27.63,2.64],[33.27,3.1],[39.37,3.76],[46.13,2.63],[51.76,2.06],[56.82,2.61],[62.43,2.87]],"L":40.99,"R":68.3,"A":110.29,"files":{"listen":"audio/u11_listen.mp3","repeat":"audio/u11_repeat.mp3","all":"audio/u11.mp3"},"durs":{"listen":"0:41","repeat":"1:08","all":"1:50"}},{"n":12,"title":"Dream Jobs of the Future","genre":"Nonfiction","genreKo":"논픽션","topic":"진로·미래","phonics":"-ure · -ob · -eam 가족","words":98,"ar":"2.5","sentences":[{"no":1,"text":"What will your job be in the future?"},{"no":2,"text":"Some jobs of today will change."},{"no":3,"text":"Maybe you will design new robots."},{"no":4,"text":"A robot can do hard work, but it cannot dream."},{"no":5,"text":"People will still create new ideas."},{"no":6,"text":"Many new jobs will need both people and machines."},{"no":7,"text":"So the best skill will be thinking."},{"no":8,"text":"You will learn new skills at school."},{"no":9,"text":"Every day, you will learn one more thing."},{"no":10,"text":"Some people will work from home."},{"no":11,"text":"Others will work in space."},{"no":12,"text":"Your dream job may not exist yet."},{"no":13,"text":"You will create it."},{"no":14,"text":"The future will be what you make of it."}],"listenStarts":[5.32,7.67,10.4,13.39,17.2,20.56,24.04,26.55,29.08,32.73,34.71,37.13,39.46,41.2],"listenLens":[1.85,2.23,2.49,3.31,2.86,2.98,2.01,2.03,3.15,1.48,1.92,1.83,1.24,2.41],"repeatTimes":[[2.02,1.85],[6.87,2.23],[12.1,2.49],[17.59,3.31],[23.9,2.86],[29.76,2.98],[35.74,2.01],[40.75,2.03],[45.78,3.15],[51.93,1.48],[56.41,1.92],[61.33,1.83],[66.16,1.24],[70.4,2.41]],"L":44.11,"R":75.81,"A":120.92,"files":{"listen":"audio/u12_listen.mp3","repeat":"audio/u12_repeat.mp3","all":"audio/u12.mp3"},"durs":{"listen":"0:44","repeat":"1:16","all":"2:01"}}]};
+const UNITS = DATA.units;
+const audio = new Audio();
+audio.preload = "metadata";
+const LABEL = {listen:"Listen · 듣기", repeat:"Repeat · 따라 읽기", all:"All · 전체 듣기"};
+let cur = 1, mode = "listen", lines = [];
+
+const $ = id => document.getElementById(id);
+const unit = n => UNITS.find(u => u.n === n) || UNITS[0];
+const fmt = s => { s = Math.max(0, Math.round(s||0)); const m = Math.floor(s/60); return m + ":" + String(s%60).padStart(2,"0"); };
+
+function unitFromHash(){
+  const q = new URLSearchParams(location.search).get("u") || (location.hash||"").replace("#u=","");
+  const n = parseInt(q, 10);
+  if (n >= 1 && n <= 12) return n;
+  const saved = parseInt(localStorage.getItem("cr23_u") || "0", 10);
+  return (saved >= 1 && saved <= 12) ? saved : 1;
+}
+
+function drawUnits(){
+  $("units").innerHTML = UNITS.map(u =>
+    `<button data-n="${u.n}" class="${u.n===cur?"on":""}" aria-label="Unit ${u.n}">U${u.n}</button>`).join("");
+  $("units").querySelectorAll("button").forEach(b =>
+    b.onclick = () => { select(parseInt(b.dataset.n,10), true); });
+}
+
+function select(n, keepPlaying){
+  if (keepPlaying === undefined) keepPlaying = true;
+  cur = n;
+  localStorage.setItem("cr23_u", String(n));
+  const u = unit(n);
+  history.replaceState(null, "", "?u=" + n);
+  drawUnits();
+  $("units").querySelector(`button[data-n="${n}"]`)?.scrollIntoView({inline:"center", block:"nearest"});
+  $("chips").innerHTML =
+    `<span class="chip g ${u.genre==="Nonfiction"?"nf":""}">${u.genre} ${u.genreKo}</span>` +
+    `<span class="chip">${u.phonics}</span>` +
+    `<span class="chip">${u.words} words · AR ${u.ar}</span>`;
+  $("utitle").textContent = u.title;
+  $("umeta").textContent = `Unit ${u.n} · Track 6-${u.n} · ${u.topic}`;
+  $("prev").disabled = n <= 1; $("next").disabled = n >= 12;
+  buildText();
+  setMode(mode, keepPlaying);
+}
+
+function buildText(){
+  const u = unit(cur);
+  const linesHost = $("lines");
+  linesHost.innerHTML = "";
+  lines = [];
+  $("panelTitle").textContent = mode === "repeat" ? "Repeat — 문장마다 따라 읽기(3초 정지)" : "지문 — 문장을 누르면 그 문장부터";
+  u.sentences.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "line";
+    d.innerHTML = `<div class="no">${s.no}</div><div class="txt">${s.text}</div>`;
+    d.onclick = () => seekToLine(i);
+    linesHost.appendChild(d);
+    lines.push(d);
+  });
+}
+
+function setMode(m, keepPlaying){
+  mode = m;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const u = unit(cur);
+  const src = u.files[m];
+  const wasPlaying = keepPlaying !== false && !audio.paused;
+  const t = 0;
+  audio.src = src;
+  audio.playbackRate = speed;
+  $("nowTitle").textContent = "Track 6-" + u.n + " · " + LABEL[m];
+  $("nowSub").textContent = u.title + " · " + u.durs[m];
+  $("tDur").textContent = u.durs[m];
+  if (wasPlaying) audio.play().catch(()=>{});
+  buildText();
+  highlight(-1);
+}
+
+function highlight(i){
+  lines.forEach((d, k) => d.classList.toggle("hi", k === i));
+  if (i >= 0 && lines[i]) {
+    const r = lines[i].getBoundingClientRect();
+    if (r.top < 150 || r.bottom > innerHeight - 130) lines[i].scrollIntoView({block:"center", behavior:"smooth"});
+  }
+}
+
+function seekToLine(i){
+  const u = unit(cur);
+  let sec = null;
+  if (mode === "listen") sec = u.listenStarts[i];
+  else if (mode === "repeat") sec = u.repeatTimes[i] ? u.repeatTimes[i][0] : null;
+  else if (mode === "all"){
+    if (i < u.sentences.length) sec = u.listenStarts[i];
+  }
+  if (sec == null) return;
+  audio.currentTime = sec;
+  audio.play().catch(()=>{});
+}
+
+let speed = 1.0;
+const speeds = [1.0, 0.8, 1.2, 0.6];
+$("speed").onclick = () => {
+  speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+  audio.playbackRate = speed;
+  $("speed").textContent = speed.toFixed(1) + "×";
+};
+
+$("play").onclick = () => {
+  if (!audio.src) { setMode(mode, false); }
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/></svg>';
+audio.onplay = () => { $("play").innerHTML = ICON_PAUSE; $("play").setAttribute("aria-label","일시정지"); };
+audio.onpause = () => { $("play").innerHTML = ICON_PLAY; $("play").setAttribute("aria-label","재생"); };
+audio.onended = () => { $("play").innerHTML = ICON_PLAY; highlight(-1); };
+
+$("seek").oninput = e => {
+  if (!audio.duration) return;
+  audio.currentTime = (e.target.value / 1000) * audio.duration;
+};
+
+let raf = 0;
+audio.ontimeupdate = () => {
+  const t = audio.currentTime, d = audio.duration || unit(cur).durSec || 0;
+  if (d) $("seek").value = Math.min(1000, (t / d) * 1000);
+  $("tCur").textContent = fmt(t);
+  const u = unit(cur);
+  let idx = -1;
+  if (mode === "listen" || mode === "all"){
+    const base = mode === "all" ? 0 : 0;
+    const starts = u.listenStarts, lens = u.listenLens;
+    for (let i = 0; i < starts.length; i++){
+      const s = starts[i] + base, e = s + lens[i] + 0.7;
+      if (t >= s - 0.15 && t < e) { idx = i; break; }
+      if (t < s) break;
+    }
+  } else if (mode === "repeat"){
+    for (let i = 0; i < u.repeatTimes.length; i++){
+      const [s, len] = u.repeatTimes[i];
+      if (t >= s - 0.15 && t < s + len + 0.6) { idx = i; break; }
+      if (t < s) break;
+    }
+  }
+  if (idx !== lastIdx){ highlight(idx); lastIdx = idx; }
+};
+let lastIdx = -2;
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+$("prev").onclick = () => { if (cur > 1) select(cur - 1, true); };
+$("next").onclick = () => { if (cur < 12) select(cur + 1, true); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < 12) select(cur + 1);
+  if (e.key === "ArrowLeft" && cur > 1) select(cur - 1);
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+
+cur = unitFromHash();
+$("bookBadge").textContent = "2-3";
+select(cur, false);
+setMode("listen", false);
+</script>
+</body>
+</html>
