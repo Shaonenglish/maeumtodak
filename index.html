@@ -919,6 +919,8 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
 .ftr-links button{font:inherit; font-size:11.5px; color:#A2967F; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
 .ftr-links button:hover{color:var(--ink);}
 @media (max-width:1180px){ .cart-btn .cb-sum{display:none;} }
+/* 데스크톱은 상단 장바구니 버튼이 늘 붙어 있어, 떠 있는 장바구니 버튼이 표지·가격을 가리지 않도록 숨깁니다 */
+@media (min-width:901px){ .cart-fab{display:none;} }
 @media (min-width:1181px){ .cart-btn .cb-dot{display:none !important;} }
 @media (max-width:900px){
   .hdr-acts .cart-btn{padding:8px 12px;}
