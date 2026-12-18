@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5f62">
+<title>단어 뿌시기 듣기 · 도서출판 마음토닥</title>
+<meta name="description" content="50일 동안 1000단어 뿌시기 — 책의 QR을 찍으면 그날의 단어와 예문을 영어 원어민 음성으로 들을 수 있습니다.">
+<link rel="icon" href="../assets/logo_mark.png">
+<link rel="apple-touch-icon" href="../assets/logo_mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#fffdf8;--ink:#1c1c1c;--mute:#5b6664;
+  --band:#2f5f62;--band-ink:#f3ead8;
+  --accent:#2f5f62;--gold:#c9a45c;--gold-ink:#1c1c1c;
+  --soft:#e7efee;--soft2:#f5f9f8;--line:#cfdcda;--card:#ffffff;
+  --notice-bg:#fdf3df;--notice-ink:#6b4a12;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10181a;--ink:#eef2f1;--mute:#a4b3b1;
+    --band:#21484b;--band-ink:#eef2f1;
+    --accent:#7fb3b5;--gold:#d3ad62;--gold-ink:#1a1408;
+    --soft:#1a2a2c;--soft2:#142123;--line:#2c4245;--card:#132022;
+    --notice-bg:#3a2f17;--notice-ink:#f4dcab;
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1{font-family:"Gowun Batang",serif;line-height:1.25;margin:0}
+button,select,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ── 상단 띠 ── */
+.top{background:var(--band);color:var(--band-ink);padding:16px 16px 18px}
+.in{max-width:640px;margin:auto}
+.brand{font-size:13px;opacity:.86;letter-spacing:.01em}
+.brand span{opacity:.6;margin:0 2px}
+.dayline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.st{font-size:15px;font-weight:700;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:999px}
+.dy{font-family:"Gowun Batang",serif;font-size:clamp(28px,8vw,36px);font-weight:700;line-height:1.1}
+.mode{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--gold);color:var(--gold-ink)}
+.mode.e{background:#f3ead8;color:#2f5f62}
+.top h1{font-size:clamp(21px,5.6vw,27px);margin-top:6px}
+.lvl{font-size:13px;opacity:.82;margin-top:2px}
+
+/* ── 조작 바 ── */
+.ctl{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.ctl .in{padding:10px 14px 0}
+.r1{display:flex;gap:8px;align-items:stretch}
+.play{flex:1 1 auto;min-height:50px;border:0;border-radius:14px;background:var(--gold);color:var(--gold-ink);font-size:18px;font-weight:700;padding:0 14px;letter-spacing:.01em}
+.play.stop{background:#c0504d;color:#fff}
+.seg{display:flex;flex:0 0 auto;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft2)}
+.seg button{min-height:46px;border:0;background:transparent;color:var(--ink);padding:0 11px;font-size:15px;font-weight:700;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#0c1618}}
+.r2{display:flex;align-items:center;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--soft2);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0c1618}}
+.chip.link{color:var(--accent);margin-left:auto}
+.prog{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:2px}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar div{height:100%;width:0;background:var(--gold);transition:width .25s}
+
+.notice{max-width:640px;margin:10px auto 0;padding:10px 14px;border-radius:12px;background:var(--notice-bg);color:var(--notice-ink);font-size:14px;line-height:1.5}
+.notice.in4{margin:14px 0 0}
+
+/* ── 카드 목록 ── */
+main{max-width:640px;margin:auto;padding:8px 14px 48px}
+.list{list-style:none;margin:0;padding:0}
+.list li{margin:0}
+.card{display:flex;align-items:flex-start;gap:12px;width:100%;margin:10px 0 0;padding:12px 12px 12px 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;transition:border-color .2s,background .2s,box-shadow .2s}
+.card:active{transform:scale(.995)}
+.card.on{border-color:var(--gold);background:var(--soft);box-shadow:0 0 0 3px rgba(201,164,92,.22)}
+.no{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--accent);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;margin-top:1px}
+.card.on .no{background:var(--gold);color:var(--gold-ink)}
+.card.done .no{box-shadow:inset 0 0 0 2px var(--gold)}
+.body{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.wline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.w{font-size:clamp(21px,6.2vw,25px);font-weight:700;letter-spacing:.005em;line-height:1.25;word-break:break-word;font-family:"Gowun Dodum",system-ui,sans-serif}
+.w.mid{font-size:clamp(19px,5.4vw,22px)}
+.w.long{font-size:clamp(16px,4.7vw,19px)}
+.w.sm,.w.sm.mid,.w.sm.long{font-size:clamp(16px,4.4vw,18px)}
+.pos{font-size:12px;color:var(--accent);background:var(--soft);border-radius:6px;padding:1px 6px;line-height:1.5;font-weight:700;transform:translateY(-2px)}
+.card.on .pos{background:var(--card)}
+.star{color:var(--gold);font-size:14px;line-height:1}
+.ex{font-size:clamp(17px,4.6vw,20px);font-weight:700;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.mean{font-size:16px;color:var(--mute);margin-top:1px;line-height:1.45}
+.mean .veil{display:none;font-size:13px;color:var(--accent);border:1.5px dashed var(--line);border-radius:8px;padding:0 8px;line-height:1.7}
+body.cover .card:not(.revealed) .mt{visibility:hidden}
+body.cover .card:not(.revealed) .veil{display:inline-block}
+.spk{flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--accent);opacity:.6;margin-top:2px}
+.card.on .spk{opacity:1;animation:spk 1s ease-in-out infinite}
+@keyframes spk{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+/* ── 음성 설정 / 안내 ── */
+.voicebox{margin-top:26px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--soft2)}
+.voicebox summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-size:14px;font-weight:700;color:var(--mute)}
+.voicebox p{font-size:13px;color:var(--mute);margin:0 0 8px;line-height:1.55}
+.voicebox label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.voicebox select{width:100%;min-height:44px;margin-bottom:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font-size:15px}
+.foot{max-width:640px;margin:22px auto 0;padding:0 4px;font-size:12.5px;color:var(--mute);line-height:1.6}
+.foot a{color:var(--accent)}
+
+/* ── 목차(단계·Day 고르기) ── */
+.idxlead{font-size:15px;color:var(--mute);margin:14px 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.tabs button{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--soft2);color:var(--ink);font-size:15px;font-weight:700;padding:0}
+.tabs button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:var(--band-ink)}
+.lday{font-size:13px;color:var(--mute);margin:10px 2px 12px}
+.dayrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.dayrow .dnum{flex:0 0 54px;font-weight:700;font-size:15px;color:var(--accent)}
+.dayrow .dtheme{flex:1 1 auto;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dayrow .dlinks{flex:0 0 auto;display:flex;gap:6px}
+.dayrow .dlinks a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.dayrow .dlinks a.e{background:var(--card)}
+.loading{padding:26px 4px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="in">
+    <div class="brand">도서출판 마음토닥 <span>·</span> 50일 동안 1000단어 뿌시기</div>
+    <div class="dayline" id="dayline" hidden>
+      <span class="st" id="stLab">1단계</span>
+      <span class="dy" id="dyLab">Day 1</span>
+      <span class="mode" id="modeLab">단어</span>
+    </div>
+    <h1 id="theme">단어 뿌시기 듣기</h1>
+    <div class="lvl" id="lvl"></div>
+  </div>
+</header>
+
+<div class="ctl" id="ctl" hidden>
+  <div class="in">
+    <div class="r1">
+      <button type="button" class="play" id="playAll">▶ 전체 듣기</button>
+      <div class="seg" role="group" aria-label="재생 속도">
+        <button type="button" data-rate="0.75" id="rateSlow" aria-pressed="false">느리게 0.75×</button>
+        <button type="button" data-rate="1" id="rateNorm" aria-pressed="false">보통 1.0×</button>
+      </div>
+    </div>
+    <div class="r2">
+      <button type="button" class="chip" id="coverBtn" aria-pressed="false">뜻 가리기</button>
+      <span class="prog" id="prog">0 / 20</span>
+      <a class="chip link" href="./" id="backLink">다른 날 보기 ›</a>
+    </div>
+    <div class="bar" aria-hidden="true"><div id="pg"></div></div>
+  </div>
+</div>
+
+<div class="notice" id="notice" role="status" hidden></div>
+
+<main id="main">
+  <div class="loading">불러오는 중…</div>
+</main>
+
+<div class="foot" id="foot">
+  QR을 찍으면 그날의 단어와 예문이 열려요 · <a href="../">도서출판 마음토닥</a>
+</div>
+
+<noscript><div class="notice in4">이 페이지는 소리를 내는 플레이어예요. 브라우저에서 JavaScript를 켜 주세요.</div></noscript>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var speechOK=('speechSynthesis' in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
+
+var S={
+  stage:0,day:0,mode:'w',data:null,items:[],cur:-1,seqIdx:-1,playing:false,gen:0,
+  rate:0.75,cover:false,voice:null,voiceURI:'',spoke:false,utt:null,daysShown:0
+};
+var VOICE_KEY='danbbusi.voice',RATE_KEY='danbbusi.rate',COVER_KEY='danbbusi.cover';
+try{
+  var sr=parseFloat(localStorage.getItem(RATE_KEY));
+  if(sr===1||sr===0.75) S.rate=sr;
+  S.cover=localStorage.getItem(COVER_KEY)==='1';
+  S.voiceURI=localStorage.getItem(VOICE_KEY)||'';
+}catch(e){}
+
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+/* ── 주소 해석: ?1-1w  /  ?s=1&d=1&t=w  /  #1-1w ── */
+function parseTarget(){
+  var s=null,d=null,t=null;
+  var p;
+  try{p=new URLSearchParams(location.search);}catch(e){p=null;}
+  if(p&&(p.get('s')||p.get('d')||p.get('t'))){s=p.get('s');d=p.get('d');t=p.get('t');}
+  else{
+    var raw=location.search.replace(/^\?/,'')+(location.hash?'&'+location.hash.replace(/^#/,''):'');
+    var m=raw.match(/(?:^|&)([1-7])[-_]?(\d{1,2})[-_]?([we])(?:&|$)/i);
+    if(m){s=m[1];d=m[2];t=m[3];}
+  }
+  s=parseInt(s,10);d=parseInt(d,10);t=String(t||'w').toLowerCase();
+  if(!(s>=1&&s<=7&&d>=1&&d<=50&&(t==='w'||t==='e')))return null;
+  return {stage:s,day:d,mode:t};
+}
+
+/* ── 데이터 ── */
+var cache={};
+function loadStage(st){
+  if(cache[st])return Promise.resolve(cache[st]);
+  return fetch('data/'+st+'.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(j){cache[st]=j;return j;});
+}
+
+function notice(msg){
+  var n=$('notice');
+  if(!msg){n.hidden=true;n.textContent='';return;}
+  n.textContent=msg;n.hidden=false;
+}
+
+/* ── 음성 ── */
+var voices=[];
+function enVoices(){
+  if(!speechOK)return [];
+  try{return speechSynthesis.getVoices().filter(function(v){return /^en([-_]|$)/i.test(v.lang||'');});}
+  catch(e){return [];}
+}
+function voiceScore(v){
+  var s=0,l=String(v.lang||'').toLowerCase().replace('_','-'),n=String(v.name||'');
+  if(l==='en-us')s+=100;else if(l==='en-gb')s+=40;else s+=10;
+  if(v.localService)s+=30;
+  if(/google us english/i.test(n))s+=25;
+  if(/samantha|alex|ava|allison|daniel|karen|moira|tessa|zira|aria|jenny|guy|david|mark|eric|serena|martha/i.test(n))s+=8;
+  if(/albert|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|bad news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i.test(n))s-=50;
+  return s;
+}
+function pickVoice(){
+  var list=enVoices();
+  if(!list.length)return null;
+  if(S.voiceURI){
+    for(var i=0;i<list.length;i++){if(list[i].voiceURI===S.voiceURI)return list[i];}
+  }
+  return list.slice().sort(function(a,b){return voiceScore(b)-voiceScore(a);})[0];
+}
+function refreshVoices(){
+  voices=enVoices();
+  S.voice=pickVoice();
+  var sel=$('voiceSel');
+  if(!sel)return;
+  var h='<option value="">자동 (기기에 맞는 영어 음성)</option>';
+  voices.slice().sort(function(a,b){
+    var l=(a.lang||'')+(a.name||''),m=(b.lang||'')+(b.name||'');
+    return l<m?-1:l>m?1:0;
+  }).forEach(function(v){
+    var label=v.name+(v.lang?' ('+v.lang+')':'')+(v.localService?' · 기기 내장':'');
+    h+='<option value="'+esc(v.voiceURI)+'">'+esc(label)+'</option>';
+  });
+  sel.innerHTML=h;
+  sel.value=S.voice&&S.voice.voiceURI===S.voiceURI?S.voiceURI:'';
+}
+function speak(text,rate,my){
+  return new Promise(function(resolve){
+    if(!speechOK){resolve(false);return;}
+    var u;
+    try{u=new SpeechSynthesisUtterance(text);}catch(e){resolve(false);return;}
+    S.utt=u;
+    u.lang='en-US';
+    if(S.voice){try{u.voice=S.voice;}catch(e){}}
+    u.rate=rate;u.pitch=1;u.volume=1;
+    var done=false,started=false,wd1,wd2;
+    function fin(ok){if(done)return;done=true;clearTimeout(wd1);clearTimeout(wd2);resolve(ok);}
+    u.onstart=function(){started=true;S.spoke=true;};
+    u.onend=function(){fin(true);};
+    u.onerror=function(){fin(false);};
+    wd1=setTimeout(function(){if(!started){try{speechSynthesis.cancel();}catch(e){}fin(false);}},4500);
+    var est=Math.max(6000,text.length*260/rate+5000);
+    wd2=setTimeout(function(){if(!done){try{speechSynthesis.cancel();}catch(e){}fin(true);}},est);
+    try{speechSynthesis.speak(u);}catch(e){fin(false);}
+  });
+}
+function halt(){
+  S.gen++;
+  if(!speechOK)return;
+  try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch(e){}
+}
+/* Chrome 등에서 긴 문장 뒤 멈춤 현상 방지 */
+if(speechOK){
+  setInterval(function(){try{if(speechSynthesis.speaking&&speechSynthesis.paused)speechSynthesis.resume();}catch(e){}},4000);
+  if(typeof speechSynthesis.addEventListener==='function'){
+    speechSynthesis.addEventListener('voiceschanged',refreshVoices);
+  }
+  speechSynthesis.onvoiceschanged=refreshVoices;
+  refreshVoices();
+  setTimeout(refreshVoices,400);
+  setTimeout(refreshVoices,1500);
+}
+
+/* ── 플레이어 ── */
+function textOf(i){
+  var w=S.items[i];
+  return S.mode==='w'?w.w:w.e;
+}
+function cardEl(i){return document.querySelector('.card[data-i="'+i+'"]');}
+
+function updatePlayBtn(){
+  var b=$('playAll');
+  if(!b)return;
+  if(S.playing){
+    b.textContent='■ 멈춤';b.classList.add('stop');b.setAttribute('aria-label','전체 듣기 멈춤');
+  }else{
+    var resume=S.seqIdx>=0;
+    b.textContent=resume?'▶ 이어 듣기':'▶ 전체 듣기';
+    b.classList.remove('stop');
+    b.setAttribute('aria-label',resume?'이어서 전체 듣기':'처음부터 전체 듣기');
+  }
+}
+function updateProg(n,done){
+  var len=S.items.length||20;
+  var p=$('prog'),bar=$('pg');
+  if(p)p.textContent=n+' / '+len;
+  if(bar)bar.style.width=Math.max(0,Math.min(100,n/len*100))+'%';
+}
+function markDone(i){var c=cardEl(i);if(c)c.classList.add('done');}
+function setCur(i){
+  S.cur=i;
+  var cards=document.querySelectorAll('.card');
+  for(var k=0;k<cards.length;k++){
+    var on=(+cards[k].dataset.i===i);
+    cards[k].classList.toggle('on',on);
+    if(on&&S.cover)cards[k].classList.add('revealed');
+  }
+  var c=cardEl(i);
+  if(c){
+    var r=c.getBoundingClientRect();
+    var ctl=$('ctl');
+    var top=(ctl&&!ctl.hidden)?ctl.getBoundingClientRect().bottom:0;
+    if(r.top<top+6||r.bottom>window.innerHeight-10){
+      var y=window.pageYOffset+r.top-(top+(window.innerHeight-top)/2-r.height/2);
+      window.scrollTo({top:Math.max(0,y),behavior:reduceMotion?'auto':'smooth'});
+    }
+  }
+}
+function stopSeq(){
+  S.playing=false;
+  halt();
+  updatePlayBtn();
+}
+async function playOne(i){
+  halt();
+  S.playing=false;S.seqIdx=-1;
+  updatePlayBtn();
+  var my=S.gen;
+  setCur(i);
+  updateProg(i+1);
+  if(!speechOK){notice('이 브라우저에서는 소리를 낼 수 없어요. 크롬·사파리·삼성 인터넷에서 열어 주세요.');return;}
+  await sleep(70);
+  if(S.gen!==my)return;
+  var ok=await speak(textOf(i),S.rate,my);
+  if(ok&&S.gen===my)markDone(i);
+}
+async function startSeq(){
+  if(!speechOK){notice('이 브라우저에서는 소리를 낼 수 없어요. 크롬·사파리·삼성 인터넷에서 열어 주세요.');return;}
+  halt();
+  notice('');
+  S.playing=true;
+  var my=S.gen;
+  updatePlayBtn();
+  var i=(S.seqIdx>=0&&S.seqIdx<S.items.length)?S.seqIdx:0;
+  var fails=0;
+  for(;i<S.items.length;i++){
+    if(S.gen!==my)return;
+    S.seqIdx=i;
+    setCur(i);
+    updateProg(i+1);
+    if(i===0){await sleep(70);if(S.gen!==my)return;}
+    var ok=await speak(textOf(i),S.rate,my);
+    if(S.gen!==my)return;
+    if(ok){fails=0;markDone(i);}
+    else{
+      fails++;
+      if(fails>=3&&!S.spoke){
+        notice('소리가 나지 않아요. 기기의 음량과 무음 모드를 확인하거나, 크롬·사파리·삼성 인터넷에서 다시 열어 주세요.');
+        break;
+      }
+    }
+    await sleep(S.mode==='e'?520:360);
+    if(S.gen!==my)return;
+  }
+  if(S.gen===my){
+    S.playing=false;S.seqIdx=-1;
+    updatePlayBtn();
+    updateProg(S.items.length);
+  }
+}
+
+function applyRate(){
+  var bs=document.querySelectorAll('.seg button');
+  for(var i=0;i<bs.length;i++){
+    bs[i].setAttribute('aria-pressed',parseFloat(bs[i].dataset.rate)===S.rate?'true':'false');
+  }
+}
+function setRate(r){
+  S.rate=r;
+  try{localStorage.setItem(RATE_KEY,String(r));}catch(e){}
+  applyRate();
+}
+function applyCover(){
+  document.body.classList.toggle('cover',S.cover);
+  var b=$('coverBtn');
+  if(b){
+    b.setAttribute('aria-pressed',S.cover?'true':'false');
+    b.textContent=S.cover?'뜻 가리기 켬':'뜻 가리기';
+  }
+  var cards=document.querySelectorAll('.card.revealed');
+  for(var k=0;k<cards.length;k++){
+    var idx=+cards[k].dataset.i;
+    if(!S.cover||idx!==S.cur)cards[k].classList.remove('revealed');
+  }
+}
+
+var SPK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+function cardHtml(w,i){
+  var star=w.s?'<span class="star" aria-label="중요 단어">★</span>':'';
+  var pos=w.p?'<span class="pos">'+esc(w.p)+'</span>':'';
+  var mean='<span class="mean"><span class="mt">'+esc(w.m)+'</span><span class="veil">뜻 보기</span></span>';
+  var label;
+  var wl=String(w.w||'').length;
+  var wc=wl>14?' long':(wl>10?' mid':'');
+  if(S.mode==='w'){
+    label=esc(w.w)+'. '+esc(w.m)+'. 눌러서 듣기';
+    return '<li><button type="button" class="card" data-i="'+i+'" aria-label="'+label+'">'+
+      '<span class="no">'+esc(w.n)+'</span>'+
+      '<span class="body"><span class="wline"><span class="w'+wc+'">'+esc(w.w)+'</span>'+pos+star+'</span>'+mean+'</span>'+
+      '<span class="spk" aria-hidden="true">'+SPK+'</span></button></li>';
+  }
+  label=esc(w.e)+'. 눌러서 듣기';
+  return '<li><button type="button" class="card" data-i="'+i+'" aria-label="'+label+'">'+
+    '<span class="no">'+esc(w.n)+'</span>'+
+    '<span class="body"><span class="wline"><span class="w sm">'+esc(w.w)+'</span>'+pos+star+'</span>'+
+    '<span class="ex">'+esc(w.e)+'</span>'+mean+'</span>'+
+    '<span class="spk" aria-hidden="true">'+SPK+'</span></button></li>';
+}
+
+function renderPlayer(){
+  var day=S.data.days[S.day-1];
+  S.items=day.words||[];
+  document.title=S.data.label+' Day '+S.day+' '+(S.mode==='w'?'단어':'예문')+' 듣기 · 단어 뿌시기';
+  $('dayline').hidden=false;
+  $('ctl').hidden=false;
+  $('stLab').textContent=S.data.label;
+  $('dyLab').textContent='Day '+S.day;
+  var ml=$('modeLab');
+  ml.textContent=S.mode==='w'?'단어':'예문';
+  ml.className='mode '+(S.mode==='w'?'w':'e');
+  $('theme').textContent=day.theme||'';
+  $('lvl').textContent=S.data.level?S.data.level+' · 하루 20단어':'하루 20단어';
+
+  var h='<ol class="list" id="list">';
+  for(var i=0;i<S.items.length;i++)h+=cardHtml(S.items[i],i);
+  h+='</ol>';
+  if(speechOK){
+    h+='<details class="voicebox" id="voiceBox"><summary>목소리 설정 · 지금 목소리: <span id="vNow">기본 영어 음성</span></summary>'+
+       '<p>영어 원어민 음성으로 읽어요. 목소리를 바꾸면 이 기기에 기억돼요.</p>'+
+       '<label for="voiceSel">읽어 주는 목소리</label><select id="voiceSel"></select></details>';
+  }else{
+    h+='<div class="notice in4">이 브라우저는 영어 음성 읽기를 지원하지 않아요. 크롬·사파리·삼성 인터넷에서 열어 주세요.</div>';
+  }
+  $('main').innerHTML=h;
+
+  $('list').addEventListener('click',function(e){
+    var c=e.target.closest?e.target.closest('.card'):null;
+    if(!c)return;
+    playOne(+c.dataset.i);
+  });
+  $('playAll').addEventListener('click',function(){
+    if(S.playing)stopSeq();else startSeq();
+  });
+  var bs=document.querySelectorAll('.seg button');
+  for(var b=0;b<bs.length;b++){
+    bs[b].addEventListener('click',function(){setRate(parseFloat(this.dataset.rate));});
+  }
+  $('coverBtn').addEventListener('click',function(){
+    S.cover=!S.cover;
+    try{localStorage.setItem(COVER_KEY,S.cover?'1':'0');}catch(e){}
+    applyCover();
+  });
+  var vs=$('voiceSel');
+  if(vs){
+    refreshVoices();
+    vs.addEventListener('change',function(){
+      S.voiceURI=vs.value;
+      try{localStorage.setItem(VOICE_KEY,S.voiceURI);}catch(e){}
+      refreshVoices();
+      updateVoiceLabel();
+    });
+  }
+  applyRate();
+  applyCover();
+  updatePlayBtn();
+  updateProg(0);
+  updateVoiceLabel();
+  notice('');
+}
+function updateVoiceLabel(){
+  var el=$('vNow');
+  if(!el)return;
+  var v=S.voice;
+  el.textContent=v?(v.name||'영어 음성')+(v.lang?' · '+v.lang:''):'기본 영어 음성';
+}
+
+/* ── 목차 ── */
+function renderIndex(){
+  document.title='단어 뿌시기 듣기 · 도서출판 마음토닥';
+  $('dayline').hidden=true;
+  $('ctl').hidden=true;
+  $('theme').textContent='어떤 날을 들을까요?';
+  $('lvl').textContent='1~7단계 · Day 1~50 · 하루 20단어';
+  var h='<p class="idxlead">단계를 고르고, 들을 날의 <b>단어</b>나 <b>예문</b>을 누르세요.</p>'+
+    '<div class="tabs" role="group" aria-label="단계">';
+  for(var s=1;s<=7;s++)h+='<button type="button" data-st="'+s+'" aria-pressed="false">'+s+'단계</button>';
+  h+='</div><div id="days"><div class="loading">단계를 고르면 Day 목록이 나와요.</div></div>';
+  $('main').innerHTML=h;
+  var tabs=document.querySelectorAll('.tabs button');
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){
+      var st=+this.dataset.st;
+      for(var k=0;k<tabs.length;k++)tabs[k].setAttribute('aria-pressed',k+1===st?'true':'false');
+      showDays(st);
+    });
+  }
+  // 주소에 단계만 있으면(예: ?s=1) 그 단계를 바로 펼침
+  var p=null;try{p=new URLSearchParams(location.search);}catch(e){}
+  var onlyStage=p&&p.get('s')?parseInt(p.get('s'),10):0;
+  if(onlyStage>=1&&onlyStage<=7){
+    tabs[onlyStage-1].click();
+  }
+}
+function showDays(st){
+  var box=$('days');
+  box.innerHTML='<div class="loading">'+st+'단계를 불러오는 중…</div>';
+  loadStage(st).then(function(data){
+    S.daysShown=st;
+    var h='<div class="lday">'+esc(data.label)+' · '+esc(data.level||'')+' — Day 1~50</div><ol class="list" style="list-style:none;margin:0;padding:0">';
+    data.days.forEach(function(day){
+      var base='./?'+st+'-'+day.d+'{m}';
+      h+='<li class="dayrow"><span class="dnum">Day '+day.d+'</span><span class="dtheme">'+esc(day.theme)+'</span>'+
+         '<span class="dlinks"><a href="./?'+st+'-'+day.d+'w">단어</a><a class="e" href="./?'+st+'-'+day.d+'e">예문</a></span></li>';
+    });
+    h+='</ol>';
+    box.innerHTML=h;
+  }).catch(function(){
+    box.innerHTML='<div class="notice in4">'+(st+'단계')+' 데이터를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.</div>';
+  });
+}
+
+/* ── 시작 ── */
+function boot(){
+  var t=parseTarget();
+  if(!t){renderIndex();return;}
+  S.stage=t.stage;S.day=t.day;S.mode=t.mode;
+  $('main').innerHTML='<div class="loading">'+t.stage+'단계 Day '+t.day+' 불러오는 중…</div>';
+  loadStage(t.stage).then(function(data){
+    S.data=data;
+    if(!data.days||!data.days[t.day-1]){
+      notice('이 날의 데이터를 찾지 못했어요. 주소를 확인해 주세요.');
+      renderIndex();
+      return;
+    }
+    renderPlayer();
+  }).catch(function(){
+    $('main').innerHTML='<div class="notice in4">데이터를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 이 페이지를 새로고침해 주세요.</div>';
+  });
+}
+window.addEventListener('pagehide',function(){try{if(speechOK)speechSynthesis.cancel();}catch(e){}});
+boot();
+})();
+</script>
+</body>
+</html>
