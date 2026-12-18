@@ -88,7 +88,7 @@
             "@type": "Book", "name": "와우파닉스 Level 1 — 알파벳 음가",
             "author": { "@type": "Person", "name": "김은영" },
             "publisher": { "@id": "https://shaonenglish.github.io/maeumtodak/#organization" },
-            "inLanguage": "ko", "bookFormat": "https://schema.org/Paperback", "numberOfPages": 80,
+            "inLanguage": "ko", "bookFormat": "https://schema.org/Paperback", "numberOfPages": 82,
             "offers": { "@type": "Offer", "price": "16000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://shaonenglish.github.io/maeumtodak/#s2" }
           }
         },
@@ -1677,8 +1677,8 @@ article.series[hidden]{display:none;}
           <dl class="spec">
             <div class="row"><dt>대상</dt><dd>파닉스를 처음 시작하는 학습자</dd></div>
             <div class="row"><dt>구성</dt><dd>Level 1~4 + 속성파닉스 · 쓰기노트</dd></div>
-            <div class="row"><dt>Level 1~4</dt><dd>각 <b class="price">16,000원</b> · 8 Units · 80쪽</dd></div>
-            <div class="row"><dt>속성파닉스</dt><dd><b class="price">18,000원</b> · 16 Units · 144단어 · 104쪽</dd></div>
+            <div class="row"><dt>Level 1~4</dt><dd>각 <b class="price">16,000원</b> · 8 Units · Level 1~3 82쪽 · Level 4 86쪽</dd></div>
+            <div class="row"><dt>속성파닉스</dt><dd><b class="price">18,000원</b> · 16 Units · 144단어 · 106쪽</dd></div>
             <div class="row"><dt>쓰기노트</dt><dd>종이책 <b class="price">5,000원</b> · 전자책 PDF <b class="price">3,000원</b></dd></div>
             <div class="row"><dt>부록</dt><dd>단어 카드 · 정답 · My Progress 학습 기록표</dd></div>
           </dl>
@@ -3577,26 +3577,26 @@ article.series[hidden]{display:none;}
     ]);
   }
   [
-    ['wp-l1','Level 1','알파벳 음가 A~Z · 8 Units · 80쪽','알파벳 A부터 Z까지의 소리를 그림과 함께 익히고, 배운 소리로만 만든 8문장 이야기를 읽습니다. 영어를 처음 시작하는 학습자의 첫 권입니다.','979-11-223782-1-4','wp1_cover.jpg',16000,'wp-l1','알파벳 음가 · Alphabet Sounds'],
-    ['wp-l2','Level 2','단모음 · CVC · 8 Units · 80쪽','짧은 모음(a·e·i·o·u)으로 만든 CVC 단어를 읽고 씁니다. 배운 단어만으로 만든 이야기 네 편이 들어 있습니다.','979-11-223782-2-1','wp2_cover.jpg',16000,'wp-l2','단모음 · Short Vowels'],
-    ['wp-l3','Level 3','장모음 · 이중모음 · 8 Units · 80쪽','매직 e와 모음 팀(ai·ee·oa)으로 소리가 길어지는 규칙을 익힙니다. 단어가 문장으로 이어집니다.','979-11-223782-3-8','wp3_cover.jpg',16000,'wp-l3','장모음 · 이중모음 · Long Vowels & Vowel Teams'],
-    ['wp-l4','Level 4','이중자음 · 8 Units · 80쪽','sh·ch·th·ck처럼 두 글자가 한 소리를 내는 규칙을 익히고, 긴 문장과 이야기를 읽어 냅니다.','979-11-223782-4-5','wp4_cover.jpg',16000,'wp-l4','이중자음 · Blends & Digraphs']
+    ['wp-l1','Level 1','알파벳 음가 A~Z · 8 Units · 82쪽','알파벳 A부터 Z까지의 소리를 그림과 함께 익히고, 배운 소리로만 만든 8문장 이야기를 읽습니다. 영어를 처음 시작하는 학습자의 첫 권입니다.','979-11-223782-1-4','wp1_cover.jpg',16000,'wp-l1','알파벳 음가 · Alphabet Sounds',82],
+    ['wp-l2','Level 2','단모음 · CVC · 8 Units · 82쪽','짧은 모음(a·e·i·o·u)으로 만든 CVC 단어를 읽고 씁니다. 배운 단어만으로 만든 이야기 네 편이 들어 있습니다.','979-11-223782-2-1','wp2_cover.jpg',16000,'wp-l2','단모음 · Short Vowels',82],
+    ['wp-l3','Level 3','장모음 · 이중모음 · 8 Units · 82쪽','매직 e와 모음 팀(ai·ee·oa)으로 소리가 길어지는 규칙을 익힙니다. 단어가 문장으로 이어집니다.','979-11-223782-3-8','wp3_cover.jpg',16000,'wp-l3','장모음 · 이중모음 · Long Vowels & Vowel Teams',82],
+    ['wp-l4','Level 4','이중자음 · 8 Units · 86쪽','sh·ch·th·ck처럼 두 글자가 한 소리를 내는 규칙을 익히고, 긴 문장과 이야기를 읽어 냅니다.','979-11-223782-4-5','wp4_cover.jpg',16000,'wp-l4','이중자음 · Blends & Digraphs',86]
   ].forEach(function(r){
     def(r[0],{
       k:'WOW PHONICS · '+r[1].toUpperCase(), t:'와우파닉스 '+r[1], sub:r[2], lead:r[3],
       cover:'assets/covers/'+r[5], ar:'ar-wp',
-      opts:[{t:'종이책 + PDF', i:'컬러 인쇄 · 80쪽 · 8 Units', p:'16,000원', add:r[7], order:r[7]}],
-      spec:[['대상','파닉스를 처음 시작하는 학습자'],['구성',r[1]+' · 8 Units · 80쪽'],['형태','종이책 + PDF 함께 제공'],['가격','종이책 + PDF <b>16,000원</b>'],['ISBN',r[4]],['부록','단어 카드 · 정답 · My Progress 학습 기록표']],
+      opts:[{t:'종이책 + PDF', i:'컬러 인쇄 · '+r[9]+'쪽 · 8 Units', p:'16,000원', add:r[7], order:r[7]}],
+      spec:[['대상','파닉스를 처음 시작하는 학습자'],['구성',r[1]+' · 8 Units · '+r[9]+'쪽'],['형태','종이책 + PDF 함께 제공'],['가격','종이책 + PDF <b>16,000원</b>'],['ISBN',r[4]],['부록','단어 카드 · 정답 · My Progress 학습 기록표']],
       feats:[['01','다섯 걸음','소리 → 글자 → 단어 → 문장 → 이야기. 같은 순서로 반복합니다.'],['02','QR 따라 읽기','유닛마다 QR을 찍어 원어민 음원을 듣고 따라 읽습니다.'],['03','스토리 4편','배운 단어로만 만든 8문장 이야기. 읽고 장면을 그립니다.'],['04','단어 카드 · 기록표','오려 쓰는 단어 카드와 스스로 색칠하는 진도표.']],
       note:'종이책 50,000원 이상 무료배송(미만 3,000원) · 학원·기관 10부 이상은 별도 견적',
       preview:wpPrev(r[0],r[1],r[8]), series:'wp'
     });
   });
   def('wp-sp',{
-    k:'WOW PHONICS · FAST TRACK', t:'와우파닉스 속성파닉스', sub:'16 Units · 144단어 · 104쪽', lead:'알파벳부터 이중자음까지 전체를 16유닛으로 한 번에 정리합니다. 이미 파닉스를 조금 아는 학습자가 짧은 시간에 빈 곳을 메우는 속성 과정입니다.',
+    k:'WOW PHONICS · FAST TRACK', t:'와우파닉스 속성파닉스', sub:'16 Units · 144단어 · 106쪽', lead:'알파벳부터 이중자음까지 전체를 16유닛으로 한 번에 정리합니다. 이미 파닉스를 조금 아는 학습자가 짧은 시간에 빈 곳을 메우는 속성 과정입니다.',
     cover:'assets/covers/wpsp_cover.jpg', ar:'ar-wp',
-    opts:[{t:'종이책 + PDF', i:'컬러 인쇄 · 104쪽 · 16 Units', p:'18,000원', add:'wp-sp', order:'wp-sp'}],
-    spec:[['대상','파닉스를 한 번에 정리하려는 학습자'],['구성','16 Units · 144단어 · 104쪽'],['형태','종이책 + PDF 함께 제공'],['가격','종이책 + PDF <b>18,000원</b>'],['ISBN','979-11-223782-5-2'],['부록','단어 카드 · 정답 · My Progress 학습 기록표']],
+    opts:[{t:'종이책 + PDF', i:'컬러 인쇄 · 106쪽 · 16 Units', p:'18,000원', add:'wp-sp', order:'wp-sp'}],
+    spec:[['대상','파닉스를 한 번에 정리하려는 학습자'],['구성','16 Units · 144단어 · 106쪽'],['형태','종이책 + PDF 함께 제공'],['가격','종이책 + PDF <b>18,000원</b>'],['ISBN','979-11-223782-5-2'],['부록','단어 카드 · 정답 · My Progress 학습 기록표']],
     feats:[['01','전체를 한 번에','알파벳 음가부터 이중자음까지 16유닛으로 압축합니다.'],['02','144단어','실제로 쓰는 단어만 골라 소리와 철자를 함께 익힙니다.'],['03','QR 따라 읽기','유닛마다 원어민 음원을 듣고 따라 읽습니다.'],['04','단어 카드 · 기록표','오려 쓰는 단어 카드와 스스로 색칠하는 진도표.']],
     note:'종이책 50,000원 이상 무료배송(미만 3,000원) · 학원·기관 10부 이상은 별도 견적',
     preview:wpSpPrev(), series:'wp'
