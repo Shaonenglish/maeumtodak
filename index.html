@@ -765,6 +765,12 @@ article.series[id],.pcard[id]{scroll-margin-top:96px;}
   .ftr-bot{flex-direction:column; gap:8px;}
   .mailto{font-size:16.5px; word-break:break-all;}
 }
+/* About 2027 소개 — 좌우 2칸 + 표지 3장이 좁은 화면에서 옆으로 넘치던 것을 위아래로 쌓습니다
+   (이 넘침이 있으면 휴대폰에서 페이지 전체가 넓은 폭으로 잡혀 QR로 들어왔을 때 글씨가 작아집니다) */
+@media (max-width:760px){
+  #about2027 .wrap > div{grid-template-columns:1fr !important; gap:26px !important;}
+  #about2027 .wrap > div > div[aria-hidden="true"]{max-width:100%; overflow:hidden; padding:6px 2px 10px;}
+}
 @media (max-width:660px){
   .lineup,.lineup.five,.lineup.six{grid-template-columns:repeat(2,1fr); gap:10px;}
   .pcard{padding:9px 9px 11px; border-radius:13px;}
