@@ -157,7 +157,7 @@ footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line
 
 <footer>
   『샤온 리딩 4-3 — 필자의 의도와 관점을 읽는다』 · 김은영 (Clara Kim) · 도서출판 마음토닥<br>
-  원어민 음성 수록 · 유닛 12 · 핵심 어휘 72 · Track 7-1 ~ 7-12
+  원어민 음성 수록 · 유닛 12 · 핵심 어휘 72 · Track 12-1 ~ 12-12
 </footer>
 
 <script>
@@ -200,7 +200,7 @@ function select(n, keepPlaying){
     `<span class="chip">${u.phonics}</span>` +
     `<span class="chip">${u.words} words · AR ${u.ar}</span>`;
   $("utitle").textContent = u.title;
-  $("umeta").textContent = `Unit ${u.n} · Track 7-${u.n} · ${u.topic}`;
+  $("umeta").textContent = `Unit ${u.n} · Track 12-${u.n} · ${u.topic}`;
   $("prev").disabled = n <= 1; $("next").disabled = n >= 12;
   buildText();
   setMode(mode, keepPlaying);
@@ -231,7 +231,7 @@ function setMode(m, keepPlaying){
   const t = 0;
   audio.src = src;
   audio.playbackRate = speed;
-  $("nowTitle").textContent = "Track 7-" + u.n + " · " + LABEL[m];
+  $("nowTitle").textContent = "Track 12-" + u.n + " · " + LABEL[m];
   $("nowSub").textContent = u.title + " · " + u.durs[m];
   $("tDur").textContent = u.durs[m];
   if (wasPlaying) audio.play().catch(()=>{});
