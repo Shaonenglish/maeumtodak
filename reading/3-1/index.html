@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샤온 리딩 (Shaon Reading) 3-1 · 원어민 음성</title>
+<meta name="description" content="『샤온 리딩 (Shaon Reading) 3-1』 유닛별 원어민 음성 — Listen · Listen &amp; Repeat">
+<meta name="theme-color" content="#1F5A6E">
+<style>
+:root{
+  --coral:#1F5A6E; --sun:#ffd93d; --mint:#35c5b0; --sky:#4d96ff; --grape:#a66cff;
+  --ink:#22304a; --ink2:#5b6b86; --paper:#fffaf2; --line:#e9e2d6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.5;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+.top{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.top .mark{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.top .mark small{display:block;font-weight:600;font-size:11px;color:var(--ink2);letter-spacing:0}
+.top .badge{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--coral);
+  padding:5px 10px;border-radius:999px;white-space:nowrap}
+.units{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.units button{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:2px solid #fff;background:#fff;
+  font:700 15px/1 inherit;color:var(--ink2);box-shadow:0 2px 6px rgba(34,48,74,.08);cursor:pointer;
+}
+.units button.on{background:var(--coral);color:#fff;border-color:#ffd5d5;box-shadow:0 4px 12px rgba(255,107,107,.35)}
+main{padding:6px 16px 0;max-width:680px;margin:0 auto}
+.hero{margin:8px 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.chip.g{background:#eaf6ff;border-color:#cfe8ff;color:#1f6fd0}
+.chip.g.nf{background:#eafaf5;border-color:#cbf0e6;color:#0e8a76}
+h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.5px}
+.meta{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.tabs button{
+  border:none;border-radius:14px;background:#fff;padding:10px 4px;font:700 12px/1.25 inherit;color:var(--ink2);
+  box-shadow:0 2px 6px rgba(34,48,74,.07);cursor:pointer;
+}
+.tabs button b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.tabs button.on{background:linear-gradient(180deg,#fff2f2,#ffe3e3);outline:2px solid var(--coral);color:#a03c3c}
+.tabs button.on b{color:#c94141}
+.panel{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(34,48,74,.07);margin-bottom:14px}
+.panel h2{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--ink2);font-weight:800}
+.line{display:flex;gap:10px;padding:9px 10px;border-radius:12px;font-size:16.5px;line-height:1.45;cursor:pointer;transition:background .15s}
+.line .no{flex:0 0 22px;height:22px;border-radius:8px;background:#f2eee6;color:#8b7d66;
+  font:700 11px/22px inherit;text-align:center;margin-top:2px}
+.line.hi{background:#fff4d6}
+.line.hi .no{background:var(--sun);color:#6b4e00}
+.line.chant{font-size:16px;font-weight:600}
+.line.chant em{font-style:normal;color:#c94141}
+.line .txt{padding-top:1px}
+.hintbar{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);background:#f7f4ee;border-radius:12px;padding:10px 12px}
+.hintbar b{color:var(--ink)}
+.playbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 18px rgba(34,48,74,.08);
+}
+.pbrow{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto}
+.play{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#ff8080,#ff5a5a);color:#fff;font-size:22px;line-height:1;
+  box-shadow:0 6px 16px rgba(255,90,90,.4);display:grid;place-items:center;
+}
+.play:active{transform:scale(.96)}
+.who{min-width:0;flex:1}
+.who .t1{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .t2{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.seekwrap{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink2);width:34px;text-align:center}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--coral);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);margin-top:-6px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--coral)}
+.speed{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font:700 11px inherit;color:var(--ink2);cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:700 12.5px inherit;color:var(--ink2);cursor:pointer}
+.nav button:disabled{opacity:.4}
+footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line-height:1.7}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14181f;--ink:#eaeef6;--ink2:#9fadc4;--line:#2a3140}
+  body{background:var(--paper)} .top{background:#181d26} .panel,.tabs button,.units button,.nav button,.speed{background:#1d2330}
+  .line .no{background:#2b3240;color:#9fadc4} .hintbar{background:#1d2330} .playbar{background:rgba(20,24,31,.97)}
+  input[type=range]::-webkit-slider-runnable-track{background:#2b3240}
+  .line.hi{background:#3a3320} .tabs button.on{background:linear-gradient(180deg,#3a2426,#2e1d1f)}
+  .chip{background:#1d2330}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">도서출판 마음토닥<small>샤온 리딩 Shaon Reading</small></div>
+  <div class="badge" id="bookBadge">3-1</div>
+</div>
+
+<div class="units" id="units" aria-label="유닛 선택"></div>
+
+<main>
+  <section class="hero">
+    <div class="chips" id="chips"></div>
+    <h1 id="utitle">—</h1>
+    <p class="meta" id="umeta"></p>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button data-m="listen"><b>Listen</b>듣기</button>
+    <button data-m="repeat"><b>Repeat</b>따라 읽기</button>
+    <button data-m="all"><b>All</b>전체</button>
+  </div>
+
+  <section class="panel" id="textPanel">
+    <h2 id="panelTitle">지문</h2>
+    <div id="lines"></div>
+  </section>
+
+  <section class="panel">
+    <div class="hintbar"><span>💡</span><div id="hint"><b>3번 읽기</b> — ① QR로 듣고 ② 문장마다 따라 읽고 ③ 마지막엔 혼자 소리 내어 읽어요. 문장을 누르면 그 문장부터 들려요.</div></div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">← 이전 유닛</button>
+    <button id="next">다음 유닛 →</button>
+  </div>
+</main>
+
+<div class="playbar">
+  <div class="pbrow">
+    <button class="play" id="play" aria-label="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button>
+    <div class="who">
+      <div class="t1" id="nowTitle">Listen · Unit 1</div>
+      <div class="t2" id="nowSub">The Weekend Camp</div>
+    </div>
+    <button class="speed" id="speed">1.0×</button>
+  </div>
+  <div class="seekwrap">
+    <span class="time" id="tCur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+    <span class="time" id="tDur">0:00</span>
+  </div>
+</div>
+
+<footer>
+  『샤온 리딩 3-1 — 중심 생각을 찾아 읽는다』 · 김은영 (Clara Kim) · 도서출판 마음토닥<br>
+  원어민 음성 수록 · 유닛 12 · 핵심 어휘 72 · Track 7-1 ~ 7-12
+</footer>
+
+<script>
+const DATA = {"units":[{"n":1,"title":"The Kite and the Wind","genre":"Story","genreKo":"이야기","topic":"인내·문제 해결","phonics":"-ly · re- · -ful 가족","words":125,"ar":"3.0","sentences":[{"no":1,"text":"Mina ran to the hill with a new red kite."},{"no":2,"text":"She threw it up, but the wind dropped, and it fell down."},{"no":3,"text":"'The wind is bad today,' she said."},{"no":4,"text":"Grandpa smiled. 'The wind is fine. The kite has no tail.'"},{"no":5,"text":"He showed her a string and a ribbon."},{"no":6,"text":"They tied the ribbon to the tail carefully."},{"no":7,"text":"'A kite needs a tail to stay steady,' he said. 'Be patient.'"},{"no":8,"text":"Mina tried again, and the kite rose slowly into the sky."},{"no":9,"text":"It was still windy, but the kite flew straight and high."},{"no":10,"text":"'I fixed the kite!' she shouted. 'No,' said Grandpa. 'We fixed the tail.'"},{"no":11,"text":"Mina felt proud. Now she knows how to fix a problem: find the small part."}],"listenStarts":[4.32,7.6,10.93,14.23,19.15,22.01,24.97,29.78,34.13,38.01,43.68],"listenLens":[2.78,2.83,2.8,4.42,2.36,2.46,4.31,3.85,3.38,5.17,5.81],"repeatTimes":[[1.89,2.78],[7.67,2.83],[13.5,2.8],[19.3,4.42],[26.72,2.36],[32.08,2.46],[37.54,4.31],[44.85,3.85],[51.7,3.38],[58.08,5.17],[66.25,5.81]],"L":49.99,"R":75.06,"A":126.05,"files":{"listen":"audio/u01_listen.mp3","repeat":"audio/u01_repeat.mp3","all":"audio/u01.mp3"},"durs":{"listen":"0:50","repeat":"1:15","all":"2:06"}},{"n":2,"title":"Why Do Leaves Change Color?","genre":"Nonfiction","genreKo":"논픽션","topic":"과학·가을·식물","phonics":"un- · -less · -ment 가족","words":124,"ar":"3.0","sentences":[{"no":1,"text":"In summer, most leaves are green."},{"no":2,"text":"A green material called chlorophyll helps leaves catch sunlight."},{"no":3,"text":"They use sunlight and water to make sugar."},{"no":4,"text":"This is how the tree stores energy for the cold winter."},{"no":5,"text":"In fall, the days get shorter and the nights get cooler."},{"no":6,"text":"The tree stops making chlorophyll, and the green color slowly fades."},{"no":7,"text":"Then other colors, like yellow and orange, begin to show."},{"no":8,"text":"Those colors were there all along, but the green color could hide them."},{"no":9,"text":"Warm days and cool nights help red colors appear, too."},{"no":10,"text":"When winter comes, the tree drops its leaves to save water and energy."},{"no":11,"text":"The fallen leaves break down and feed the soil."},{"no":12,"text":"Every season, the tree gives a beautiful show and gets ready for spring."}],"listenStarts":[5.1,7.8,12.28,15.72,19.41,23.23,27.67,31.55,35.93,39.5,43.68,47.25],"listenLens":[2.2,3.98,2.94,3.19,3.32,3.94,3.38,3.88,3.07,3.68,3.07,3.78],"repeatTimes":[[2.27,2.2],[7.47,3.98],[14.45,2.94],[20.39,3.19],[26.58,3.32],[32.9,3.94],[39.84,3.38],[46.22,3.88],[53.1,3.07],[59.17,3.68],[65.85,3.07],[71.92,3.78]],"L":51.53,"R":78.7,"A":131.23,"files":{"listen":"audio/u02_listen.mp3","repeat":"audio/u02_repeat.mp3","all":"audio/u02.mp3"},"durs":{"listen":"0:52","repeat":"1:19","all":"2:11"}},{"n":3,"title":"The Lost Library Book","genre":"Story","genreKo":"이야기","topic":"정직·도서관","phonics":"re- · -able · dis- 가족","words":125,"ar":"3.0","sentences":[{"no":1,"text":"On a rainy day, Leo found an old book at the library."},{"no":2,"text":"It was about stars, twenty years old."},{"no":3,"text":"Inside, a note said, 'Please return this book to Ms. Han. - R.'"},{"no":4,"text":"The last name on the library card was Rosa."},{"no":5,"text":"Leo wanted to borrow the book, but the note made him stop."},{"no":6,"text":"'I should return it to Ms. Han,' he thought."},{"no":7,"text":"He took the book to the front desk and showed the old librarian."},{"no":8,"text":"Ms. Han opened the book and smiled. 'Rosa was my best friend,' she said."},{"no":9,"text":"'She borrowed this book fifty years ago, and she never returned it!'"},{"no":10,"text":"That afternoon, Rosa came to visit her friend and reread the book."},{"no":11,"text":"Leo was honest, and he gained two new friends."}],"listenStarts":[5.07,8.88,11.83,17.07,20.54,24.8,27.81,31.54,37.26,41.94,46.01],"listenLens":[3.31,2.45,4.74,2.97,3.76,2.51,3.23,5.22,4.18,3.57,3.13],"repeatTimes":[[1.94,3.31],[8.25,2.45],[13.7,4.74],[21.44,2.97],[27.41,3.76],[34.17,2.51],[39.68,3.23],[45.91,5.22],[54.13,4.18],[61.31,3.57],[67.88,3.13]],"L":49.64,"R":74.01,"A":124.65,"files":{"listen":"audio/u03_listen.mp3","repeat":"audio/u03_repeat.mp3","all":"audio/u03.mp3"},"durs":{"listen":"0:50","repeat":"1:14","all":"2:05"}},{"n":4,"title":"The Story of Hangul","genre":"Nonfiction","genreKo":"논픽션","topic":"역사·한글·세종대왕","phonics":"-tion · -or · -er 가족","words":124,"ar":"3.0","sentences":[{"no":1,"text":"In 1443, King Sejong of Korea had a big idea."},{"no":2,"text":"At that time, most people could not read or write."},{"no":3,"text":"Chinese letters were hard for common people to learn."},{"no":4,"text":"The king wanted a simple writing system for everyone."},{"no":5,"text":"So he started to create a new alphabet with his scholars."},{"no":6,"text":"He called it Hunminjeongeum, which means 'correct sounds for the people.'"},{"no":7,"text":"Today we call this invention Hangul."},{"no":8,"text":"Hangul has 14 basic consonant letters and 10 vowel letters."},{"no":9,"text":"Each letter shows the shape of the mouth or the throat when we make its sound."},{"no":10,"text":"Hangul is easy to learn — many people can learn it in one day."},{"no":11,"text":"Korean children learn these letters before they start school."},{"no":12,"text":"Hangul is a gift from a king who cared about his people."}],"listenStarts":[4.86,9.81,13.61,17.13,20.44,24.14,28.41,31.4,36.41,40.84,45.13,48.85],"listenLens":[4.45,3.3,3.02,2.81,3.2,3.77,2.49,4.51,3.93,3.79,3.22,3.38],"repeatTimes":[[2.06,4.45],[9.51,3.3],[15.81,3.02],[21.83,2.81],[27.64,3.2],[33.84,3.77],[40.61,2.49],[46.1,4.51],[53.61,3.93],[60.54,3.79],[67.33,3.22],[73.55,3.38]],"L":52.73,"R":79.93,"A":133.66,"files":{"listen":"audio/u04_listen.mp3","repeat":"audio/u04_repeat.mp3","all":"audio/u04.mp3"},"durs":{"listen":"0:53","repeat":"1:20","all":"2:14"}},{"n":5,"title":"A Smudge on the Poster","genre":"Story","genreKo":"이야기","topic":"실수·협동","phonics":"-er · -ist · -ian 사람 이름","words":124,"ar":"3.0","sentences":[{"no":1,"text":"Mia's class was making a big poster for the science fair."},{"no":2,"text":"Her elbow hit the paint cup, and green paint ran across the paper."},{"no":3,"text":"'Oh no! I made a mistake,' Mia said."},{"no":4,"text":"Jun looked at the smudge, then smiled."},{"no":5,"text":"'Don't cry. We can turn that smudge into something.'"},{"no":6,"text":"Jun used a brush and blue paint to turn it into a river."},{"no":7,"text":"Classmates helped, and the class artist added fish, boats, and a bridge."},{"no":8,"text":"By lunchtime, the poster showed a whole pond, not a mistake."},{"no":9,"text":"They did not win first place, but the judge gave them a prize for teamwork."},{"no":10,"text":"'Our poster is better because of your mistake,' said Jun."},{"no":11,"text":"Mia laughed. A mistake can become a bridge, if you share it."}],"listenStarts":[4.66,8.13,12.8,16.57,19.39,22.8,26.91,32.04,36.27,40.89,44.55],"listenLens":[2.97,4.17,3.27,2.32,2.91,3.61,4.63,3.73,4.12,3.16,4.14],"repeatTimes":[[2.05,2.97],[8.02,4.17],[15.19,3.27],[21.46,2.32],[26.78,2.91],[32.69,3.61],[39.3,4.63],[46.93,3.73],[53.66,4.12],[60.78,3.16],[66.94,4.14]],"L":49.19,"R":74.08,"A":124.27,"files":{"listen":"audio/u05_listen.mp3","repeat":"audio/u05_repeat.mp3","all":"audio/u05.mp3"},"durs":{"listen":"0:49","repeat":"1:14","all":"2:04"}},{"n":6,"title":"The Chocolate Chip Cookie Mistake","genre":"Nonfiction","genreKo":"논픽션","topic":"역사·발명·실수","phonics":"over- · under- · -ness 가족","words":122,"ar":"3.0","sentences":[{"no":1,"text":"Have you ever tasted a chocolate chip cookie? Its story begins with a mistake."},{"no":2,"text":"In the 1930s, Ruth ran a small inn."},{"no":3,"text":"She often baked sweet treats for her guests."},{"no":4,"text":"One day, she followed a recipe for butter cookies."},{"no":5,"text":"She wanted to use cocoa powder, but she had none."},{"no":6,"text":"She broke a chocolate bar into pieces and added them to the dough."},{"no":7,"text":"She expected the chocolate to melt."},{"no":8,"text":"Instead, the pieces kept their shape, and the cookies came out with soft chocolate chips."},{"no":9,"text":"Her guests loved the cookie, and Ruth named it the Toll House Cookie."},{"no":10,"text":"Soon the recipe spread across the country."},{"no":11,"text":"Today, it is loved around the world."},{"no":12,"text":"Ruth's mistake teaches us that a surprise can become a great idea."}],"listenStarts":[5.56,10.74,14.0,17.23,20.64,24.08,27.96,30.36,36.02,40.85,43.95,47.25],"listenLens":[4.68,2.76,2.73,2.91,2.94,3.38,1.9,5.16,4.33,2.6,2.8,4.5],"repeatTimes":[[2.02,4.68],[9.7,2.76],[15.46,2.73],[21.19,2.91],[27.1,2.94],[33.04,3.38],[39.42,1.9],[44.32,5.16],[52.48,4.33],[59.81,2.6],[65.41,2.8],[71.21,4.5]],"L":52.25,"R":78.71,"A":131.96,"files":{"listen":"audio/u06_listen.mp3","repeat":"audio/u06_repeat.mp3","all":"audio/u06.mp3"},"durs":{"listen":"0:52","repeat":"1:19","all":"2:12"}},{"n":7,"title":"The Seed in the Crack","genre":"Story","genreKo":"이야기","topic":"생명·끈기","phonics":"rain- · sun- · wind- 합성어","words":125,"ar":"3.0","sentences":[{"no":1,"text":"One morning, Yuna noticed a tiny green seed in a playground crack."},{"no":2,"text":"The crack was in hard concrete, with no soil or water."},{"no":3,"text":"'How can you grow here?' she asked softly."},{"no":4,"text":"Nobody answered. The seed just stood there, small and quiet."},{"no":5,"text":"Every day, Yuna brought water from home."},{"no":6,"text":"She poured a little into the crack and hid it from the wind with a stone."},{"no":7,"text":"Her friends laughed. 'It's just a weed,' they said."},{"no":8,"text":"But Yuna kept visiting, and the seed slowly pushed up two leaves."},{"no":9,"text":"Two weeks later, a small yellow flower opened in the crack."},{"no":10,"text":"Children stopped to look. Some even began to water it, too."},{"no":11,"text":"'A flower can grow in a crack,' said Yuna, 'and so can a person.'"}],"listenStarts":[4.78,9.43,13.36,16.77,22.12,25.09,29.12,33.08,37.65,42.18,46.38],"listenLens":[4.15,3.43,2.91,4.85,2.47,3.53,3.46,4.07,4.03,3.7,4.49],"repeatTimes":[[2.52,4.15],[9.67,3.43],[16.1,2.91],[22.01,4.85],[29.86,2.47],[35.33,3.53],[41.86,3.46],[48.32,4.07],[55.39,4.03],[62.42,3.7],[69.12,4.49]],"L":51.37,"R":76.61,"A":128.98,"files":{"listen":"audio/u07_listen.mp3","repeat":"audio/u07_repeat.mp3","all":"audio/u07.mp3"},"durs":{"listen":"0:51","repeat":"1:17","all":"2:09"}},{"n":8,"title":"How Bees Find Their Way Home","genre":"Nonfiction","genreKo":"논픽션","topic":"과학·곤충·의사소통","phonics":"-tion · -ive · -ous 가족","words":124,"ar":"3.0","sentences":[{"no":1,"text":"A honeybee can fly far from home without getting lost."},{"no":2,"text":"How does a bee find its way back to the hive?"},{"no":3,"text":"When a worker bee finds flowers, it fills up on sweet nectar."},{"no":4,"text":"Then it flies home and shares the news with a dance."},{"no":5,"text":"If the flowers are close, the bee moves in a small circle."},{"no":6,"text":"If they are far, it wags its body in a figure eight."},{"no":7,"text":"Its angle tells the other bees the direction of the sun."},{"no":8,"text":"Its length tells them the distance to the food."},{"no":9,"text":"Other bees follow the dancer outside to find the flowers."},{"no":10,"text":"Bees also use the sun as a compass and sense Earth's magnetic field."},{"no":12,"text":"In this way, a single bee can lead a whole colony to food."}],"listenStarts":[5.17,8.7,11.84,15.88,19.6,23.8,27.86,31.35,34.41,38.3,43.1],"listenLens":[3.03,2.64,3.54,3.22,3.7,3.56,2.99,2.56,3.39,4.3,3.83],"repeatTimes":[[2.13,3.03],[8.16,2.64],[13.8,3.54],[20.34,3.22],[26.56,3.7],[33.26,3.56],[39.82,2.99],[45.81,2.56],[51.37,3.39],[57.76,4.3],[65.06,3.83]],"L":47.43,"R":71.89,"A":120.32,"files":{"listen":"audio/u08_listen.mp3","repeat":"audio/u08_repeat.mp3","all":"audio/u08.mp3"},"durs":{"listen":"0:47","repeat":"1:12","all":"2:00"}},{"n":9,"title":"The New Girl's Lunch","genre":"Story","genreKo":"이야기","topic":"친절·새 친구","phonics":"-y · -al · -ic 가족","words":124,"ar":"3.0","sentences":[{"no":1,"text":"On Monday, a new girl named Hana came."},{"no":2,"text":"At lunch, she sat alone on the bench near the window."},{"no":3,"text":"She had a rice ball and quietly looked out at the rain."},{"no":4,"text":"Minho remembered his own lonely first day here."},{"no":5,"text":"He picked up his tray and sat next to Hana."},{"no":6,"text":"'Do you like meatballs? My mom makes them every Monday,' he said."},{"no":7,"text":"Hana smiled. 'They look good. I brought a rice ball.'"},{"no":8,"text":"They shared the food and talked about their favorite games."},{"no":9,"text":"The next day, Hana did not sit alone. She sat with Minho and his friends."},{"no":10,"text":"'Thanks for sitting with me,' she said. 'It was only one lunch,' said Minho."},{"no":11,"text":"'No,' said Hana. 'It was a warm beginning.'"}],"listenStarts":[4.7,7.58,11.19,14.65,18.07,20.6,25.4,29.32,32.46,37.66,43.26],"listenLens":[2.38,3.11,2.96,2.92,2.03,4.3,3.42,2.64,4.7,5.1,2.62],"repeatTimes":[[1.87,2.38],[7.25,3.11],[13.36,2.96],[19.32,2.92],[25.24,2.03],[30.27,4.3],[37.57,3.42],[43.99,2.64],[49.63,4.7],[57.33,5.1],[65.43,2.62]],"L":46.38,"R":71.05,"A":118.43,"files":{"listen":"audio/u09_listen.mp3","repeat":"audio/u09_repeat.mp3","all":"audio/u09.mp3"},"durs":{"listen":"0:46","repeat":"1:11","all":"1:58"}},{"n":10,"title":"The Secret Life of Paper","genre":"Nonfiction","genreKo":"논픽션","topic":"과학·환경·재활용","phonics":"con- · com- · co- 가족","words":125,"ar":"3.0","sentences":[{"no":1,"text":"Every book, notebook, and tissue box starts as a tree."},{"no":2,"text":"Paper makers cut trees into chips and cook them with water and chemicals."},{"no":3,"text":"This turns the wood into soft fibers, which are dried into sheets."},{"no":4,"text":"A sheet of paper is made of tiny fibers that connect with each other."},{"no":5,"text":"In the past, people used old rags for paper."},{"no":6,"text":"Today, much paper comes from trees grown on tree farms."},{"no":7,"text":"Recycling paper saves trees, water, and energy."},{"no":8,"text":"Used paper is collected, soaked, and ground into a pulp again."},{"no":9,"text":"Then it is cleaned and pressed into new paper."},{"no":10,"text":"A recycled sheet may be gray, but it is just as useful."},{"no":11,"text":"Some papers can be recycled up to seven times."},{"no":12,"text":"Think twice before you throw a clean sheet away."}],"listenStarts":[4.93,9.17,13.76,18.19,22.31,25.7,29.89,33.74,38.27,41.54,45.82,49.23],"listenLens":[3.74,4.09,3.93,3.62,2.89,3.69,3.35,4.03,2.77,3.78,2.91,2.96],"repeatTimes":[[1.86,3.74],[8.6,4.09],[15.69,3.93],[22.62,3.62],[29.24,2.89],[35.13,3.69],[41.82,3.35],[48.17,4.03],[55.2,2.77],[60.97,3.78],[67.75,2.91],[73.66,2.96]],"L":52.69,"R":79.62,"A":133.31,"files":{"listen":"audio/u10_listen.mp3","repeat":"audio/u10_repeat.mp3","all":"audio/u10.mp3"},"durs":{"listen":"0:53","repeat":"1:20","all":"2:13"}},{"n":11,"title":"The Clock in the Attic","genre":"Story","genreKo":"이야기","topic":"가족·기억·시간","phonics":"day- · night- · time- 합성어","words":125,"ar":"3.0","sentences":[{"no":1,"text":"On a rainy afternoon, Jinu climbed into the attic."},{"no":2,"text":"Under a blanket, he found an old wooden clock."},{"no":3,"text":"Its glass was cracked; its hands stood at six."},{"no":4,"text":"Its back read: 'For my son, Minho.'"},{"no":5,"text":"It was his grandfather's name. He had died before Jinu was born."},{"no":6,"text":"'Can we fix it?' Jinu asked his mother."},{"no":7,"text":"'Maybe we can,' she said. 'Old things still have stories to tell.'"},{"no":8,"text":"They carried the clock to a shop on the corner."},{"no":9,"text":"An old man looked at the gears. 'It needs oil and care.'"},{"no":10,"text":"Two days later, the clock began to tick: tick, tock."},{"no":11,"text":"The sound was like a slow heartbeat."},{"no":12,"text":"Jinu put the clock on his desk. Now he hears his grandfather's time each day."}],"listenStarts":[5.52,9.35,12.93,17.52,20.78,24.85,27.83,32.6,35.44,39.99,43.83,46.91],"listenLens":[3.33,3.08,4.09,2.76,3.57,2.48,4.27,2.34,4.05,3.34,2.58,4.81],"repeatTimes":[[1.82,3.33],[8.15,3.08],[14.23,4.09],[21.32,2.76],[27.08,3.57],[33.65,2.48],[39.13,4.27],[46.4,2.34],[51.74,4.05],[58.79,3.34],[65.13,2.58],[70.71,4.81]],"L":52.22,"R":78.52,"A":131.74,"files":{"listen":"audio/u11_listen.mp3","repeat":"audio/u11_repeat.mp3","all":"audio/u11.mp3"},"durs":{"listen":"0:52","repeat":"1:19","all":"2:12"}},{"n":12,"title":"Why Do We Dream?","genre":"Nonfiction","genreKo":"논픽션","topic":"과학·뇌·꿈","phonics":"-ful · -ous · -al 가족","words":125,"ar":"3.0","sentences":[{"no":1,"text":"Every night, you spend about two hours dreaming."},{"no":2,"text":"Some dreams are strange, scary, or wonderful."},{"no":3,"text":"But why do our brains create stories while we sleep?"},{"no":4,"text":"Scientists have several ideas, but no one knows for sure."},{"no":5,"text":"One idea is that dreams help us sort our memories."},{"no":6,"text":"During sleep, the brain reviews what happened during the day and stores important things."},{"no":7,"text":"Another idea is that dreams are practice for real life."},{"no":8,"text":"You can face a scary test without danger."},{"no":9,"text":"Dreams may help us solve a problem. The sewing machine's inventor got his idea in a dream!"},{"no":10,"text":"Most dreaming happens in REM sleep."},{"no":11,"text":"In REM sleep, your eyes move quickly, but your body is still."},{"no":12,"text":"You may not remember your dreams, but your brain was busy all night."}],"listenStarts":[4.85,8.08,12.08,15.1,19.24,22.75,28.06,31.89,35.22,41.0,43.75,48.12],"listenLens":[2.73,3.5,2.52,3.64,3.01,4.81,3.33,2.83,5.28,2.25,3.87,4.02],"repeatTimes":[[2.52,2.73],[8.25,3.5],[14.75,2.52],[20.27,3.64],[26.91,3.01],[32.92,4.81],[40.73,3.33],[47.06,2.83],[52.89,5.28],[61.17,2.25],[66.42,3.87],[73.29,4.02]],"L":52.64,"R":80.31,"A":133.95,"files":{"listen":"audio/u12_listen.mp3","repeat":"audio/u12_repeat.mp3","all":"audio/u12.mp3"},"durs":{"listen":"0:53","repeat":"1:20","all":"2:14"}}]};
+const UNITS = DATA.units;
+const audio = new Audio();
+audio.preload = "metadata";
+const LABEL = {listen:"Listen · 듣기", repeat:"Repeat · 따라 읽기", all:"All · 전체 듣기"};
+let cur = 1, mode = "listen", lines = [];
+
+const $ = id => document.getElementById(id);
+const unit = n => UNITS.find(u => u.n === n) || UNITS[0];
+const fmt = s => { s = Math.max(0, Math.round(s||0)); const m = Math.floor(s/60); return m + ":" + String(s%60).padStart(2,"0"); };
+
+function unitFromHash(){
+  const q = new URLSearchParams(location.search).get("u") || (location.hash||"").replace("#u=","");
+  const n = parseInt(q, 10);
+  if (n >= 1 && n <= 12) return n;
+  const saved = parseInt(localStorage.getItem("cr31_u") || "0", 10);
+  return (saved >= 1 && saved <= 12) ? saved : 1;
+}
+
+function drawUnits(){
+  $("units").innerHTML = UNITS.map(u =>
+    `<button data-n="${u.n}" class="${u.n===cur?"on":""}" aria-label="Unit ${u.n}">U${u.n}</button>`).join("");
+  $("units").querySelectorAll("button").forEach(b =>
+    b.onclick = () => { select(parseInt(b.dataset.n,10), true); });
+}
+
+function select(n, keepPlaying){
+  if (keepPlaying === undefined) keepPlaying = true;
+  cur = n;
+  localStorage.setItem("cr31_u", String(n));
+  const u = unit(n);
+  history.replaceState(null, "", "?u=" + n);
+  drawUnits();
+  $("units").querySelector(`button[data-n="${n}"]`)?.scrollIntoView({inline:"center", block:"nearest"});
+  $("chips").innerHTML =
+    `<span class="chip g ${u.genre==="Nonfiction"?"nf":""}">${u.genre} ${u.genreKo}</span>` +
+    `<span class="chip">${u.phonics}</span>` +
+    `<span class="chip">${u.words} words · AR ${u.ar}</span>`;
+  $("utitle").textContent = u.title;
+  $("umeta").textContent = `Unit ${u.n} · Track 7-${u.n} · ${u.topic}`;
+  $("prev").disabled = n <= 1; $("next").disabled = n >= 12;
+  buildText();
+  setMode(mode, keepPlaying);
+}
+
+function buildText(){
+  const u = unit(cur);
+  const linesHost = $("lines");
+  linesHost.innerHTML = "";
+  lines = [];
+  $("panelTitle").textContent = mode === "repeat" ? "Repeat — 문장마다 따라 읽기(3초 정지)" : "지문 — 문장을 누르면 그 문장부터";
+  u.sentences.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "line";
+    d.innerHTML = `<div class="no">${s.no}</div><div class="txt">${s.text}</div>`;
+    d.onclick = () => seekToLine(i);
+    linesHost.appendChild(d);
+    lines.push(d);
+  });
+}
+
+function setMode(m, keepPlaying){
+  mode = m;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const u = unit(cur);
+  const src = u.files[m];
+  const wasPlaying = keepPlaying !== false && !audio.paused;
+  const t = 0;
+  audio.src = src;
+  audio.playbackRate = speed;
+  $("nowTitle").textContent = "Track 7-" + u.n + " · " + LABEL[m];
+  $("nowSub").textContent = u.title + " · " + u.durs[m];
+  $("tDur").textContent = u.durs[m];
+  if (wasPlaying) audio.play().catch(()=>{});
+  buildText();
+  highlight(-1);
+}
+
+function highlight(i){
+  lines.forEach((d, k) => d.classList.toggle("hi", k === i));
+  if (i >= 0 && lines[i]) {
+    const r = lines[i].getBoundingClientRect();
+    if (r.top < 150 || r.bottom > innerHeight - 130) lines[i].scrollIntoView({block:"center", behavior:"smooth"});
+  }
+}
+
+function seekToLine(i){
+  const u = unit(cur);
+  let sec = null;
+  if (mode === "listen") sec = u.listenStarts[i];
+  else if (mode === "repeat") sec = u.repeatTimes[i] ? u.repeatTimes[i][0] : null;
+  else if (mode === "all"){
+    if (i < u.sentences.length) sec = u.listenStarts[i];
+  }
+  if (sec == null) return;
+  audio.currentTime = sec;
+  audio.play().catch(()=>{});
+}
+
+let speed = 1.0;
+const speeds = [1.0, 0.8, 1.2, 0.6];
+$("speed").onclick = () => {
+  speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+  audio.playbackRate = speed;
+  $("speed").textContent = speed.toFixed(1) + "×";
+};
+
+$("play").onclick = () => {
+  if (!audio.src) { setMode(mode, false); }
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/></svg>';
+audio.onplay = () => { $("play").innerHTML = ICON_PAUSE; $("play").setAttribute("aria-label","일시정지"); };
+audio.onpause = () => { $("play").innerHTML = ICON_PLAY; $("play").setAttribute("aria-label","재생"); };
+audio.onended = () => { $("play").innerHTML = ICON_PLAY; highlight(-1); };
+
+$("seek").oninput = e => {
+  if (!audio.duration) return;
+  audio.currentTime = (e.target.value / 1000) * audio.duration;
+};
+
+let raf = 0;
+audio.ontimeupdate = () => {
+  const t = audio.currentTime, d = audio.duration || unit(cur).durSec || 0;
+  if (d) $("seek").value = Math.min(1000, (t / d) * 1000);
+  $("tCur").textContent = fmt(t);
+  const u = unit(cur);
+  let idx = -1;
+  if (mode === "listen" || mode === "all"){
+    const base = mode === "all" ? 0 : 0;
+    const starts = u.listenStarts, lens = u.listenLens;
+    for (let i = 0; i < starts.length; i++){
+      const s = starts[i] + base, e = s + lens[i] + 0.7;
+      if (t >= s - 0.15 && t < e) { idx = i; break; }
+      if (t < s) break;
+    }
+  } else if (mode === "repeat"){
+    for (let i = 0; i < u.repeatTimes.length; i++){
+      const [s, len] = u.repeatTimes[i];
+      if (t >= s - 0.15 && t < s + len + 0.6) { idx = i; break; }
+      if (t < s) break;
+    }
+  }
+  if (idx !== lastIdx){ highlight(idx); lastIdx = idx; }
+};
+let lastIdx = -2;
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+$("prev").onclick = () => { if (cur > 1) select(cur - 1, true); };
+$("next").onclick = () => { if (cur < 12) select(cur + 1, true); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < 12) select(cur + 1);
+  if (e.key === "ArrowLeft" && cur > 1) select(cur - 1);
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+
+cur = unitFromHash();
+$("bookBadge").textContent = "3-1";
+select(cur, false);
+setMode("listen", false);
+</script>
+</body>
+</html>

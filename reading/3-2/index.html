@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샤온 리딩 (Shaon Reading) 3-2 · 원어민 음성</title>
+<meta name="description" content="『샤온 리딩 (Shaon Reading) 3-2』 유닛별 원어민 음성 — Listen · Listen &amp; Repeat">
+<meta name="theme-color" content="#9A4A2C">
+<style>
+:root{
+  --coral:#9A4A2C; --sun:#ffd93d; --mint:#35c5b0; --sky:#4d96ff; --grape:#a66cff;
+  --ink:#22304a; --ink2:#5b6b86; --paper:#fffaf2; --line:#e9e2d6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.5;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+.top{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.top .mark{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.top .mark small{display:block;font-weight:600;font-size:11px;color:var(--ink2);letter-spacing:0}
+.top .badge{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--coral);
+  padding:5px 10px;border-radius:999px;white-space:nowrap}
+.units{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.units button{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:2px solid #fff;background:#fff;
+  font:700 15px/1 inherit;color:var(--ink2);box-shadow:0 2px 6px rgba(34,48,74,.08);cursor:pointer;
+}
+.units button.on{background:var(--coral);color:#fff;border-color:#ffd5d5;box-shadow:0 4px 12px rgba(255,107,107,.35)}
+main{padding:6px 16px 0;max-width:680px;margin:0 auto}
+.hero{margin:8px 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.chip.g{background:#eaf6ff;border-color:#cfe8ff;color:#1f6fd0}
+.chip.g.nf{background:#eafaf5;border-color:#cbf0e6;color:#0e8a76}
+h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.5px}
+.meta{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.tabs button{
+  border:none;border-radius:14px;background:#fff;padding:10px 4px;font:700 12px/1.25 inherit;color:var(--ink2);
+  box-shadow:0 2px 6px rgba(34,48,74,.07);cursor:pointer;
+}
+.tabs button b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.tabs button.on{background:linear-gradient(180deg,#fff2f2,#ffe3e3);outline:2px solid var(--coral);color:#a03c3c}
+.tabs button.on b{color:#c94141}
+.panel{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(34,48,74,.07);margin-bottom:14px}
+.panel h2{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--ink2);font-weight:800}
+.line{display:flex;gap:10px;padding:9px 10px;border-radius:12px;font-size:16.5px;line-height:1.45;cursor:pointer;transition:background .15s}
+.line .no{flex:0 0 22px;height:22px;border-radius:8px;background:#f2eee6;color:#8b7d66;
+  font:700 11px/22px inherit;text-align:center;margin-top:2px}
+.line.hi{background:#fff4d6}
+.line.hi .no{background:var(--sun);color:#6b4e00}
+.line.chant{font-size:16px;font-weight:600}
+.line.chant em{font-style:normal;color:#c94141}
+.line .txt{padding-top:1px}
+.hintbar{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);background:#f7f4ee;border-radius:12px;padding:10px 12px}
+.hintbar b{color:var(--ink)}
+.playbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 18px rgba(34,48,74,.08);
+}
+.pbrow{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto}
+.play{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#ff8080,#ff5a5a);color:#fff;font-size:22px;line-height:1;
+  box-shadow:0 6px 16px rgba(255,90,90,.4);display:grid;place-items:center;
+}
+.play:active{transform:scale(.96)}
+.who{min-width:0;flex:1}
+.who .t1{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .t2{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.seekwrap{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink2);width:34px;text-align:center}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--coral);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);margin-top:-6px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--coral)}
+.speed{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font:700 11px inherit;color:var(--ink2);cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:700 12.5px inherit;color:var(--ink2);cursor:pointer}
+.nav button:disabled{opacity:.4}
+footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line-height:1.7}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14181f;--ink:#eaeef6;--ink2:#9fadc4;--line:#2a3140}
+  body{background:var(--paper)} .top{background:#181d26} .panel,.tabs button,.units button,.nav button,.speed{background:#1d2330}
+  .line .no{background:#2b3240;color:#9fadc4} .hintbar{background:#1d2330} .playbar{background:rgba(20,24,31,.97)}
+  input[type=range]::-webkit-slider-runnable-track{background:#2b3240}
+  .line.hi{background:#3a3320} .tabs button.on{background:linear-gradient(180deg,#3a2426,#2e1d1f)}
+  .chip{background:#1d2330}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">도서출판 마음토닥<small>샤온 리딩 Shaon Reading</small></div>
+  <div class="badge" id="bookBadge">3-2</div>
+</div>
+
+<div class="units" id="units" aria-label="유닛 선택"></div>
+
+<main>
+  <section class="hero">
+    <div class="chips" id="chips"></div>
+    <h1 id="utitle">—</h1>
+    <p class="meta" id="umeta"></p>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button data-m="listen"><b>Listen</b>듣기</button>
+    <button data-m="repeat"><b>Repeat</b>따라 읽기</button>
+    <button data-m="all"><b>All</b>전체</button>
+  </div>
+
+  <section class="panel" id="textPanel">
+    <h2 id="panelTitle">지문</h2>
+    <div id="lines"></div>
+  </section>
+
+  <section class="panel">
+    <div class="hintbar"><span>💡</span><div id="hint"><b>3번 읽기</b> — ① QR로 듣고 ② 문장마다 따라 읽고 ③ 마지막엔 혼자 소리 내어 읽어요. 문장을 누르면 그 문장부터 들려요.</div></div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">← 이전 유닛</button>
+    <button id="next">다음 유닛 →</button>
+  </div>
+</main>
+
+<div class="playbar">
+  <div class="pbrow">
+    <button class="play" id="play" aria-label="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button>
+    <div class="who">
+      <div class="t1" id="nowTitle">Listen · Unit 1</div>
+      <div class="t2" id="nowSub">The Weekend Camp</div>
+    </div>
+    <button class="speed" id="speed">1.0×</button>
+  </div>
+  <div class="seekwrap">
+    <span class="time" id="tCur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+    <span class="time" id="tDur">0:00</span>
+  </div>
+</div>
+
+<footer>
+  『샤온 리딩 3-2 — 근거를 찾아 추론한다』 · 김은영 (Clara Kim) · 도서출판 마음토닥<br>
+  원어민 음성 수록 · 유닛 12 · 핵심 어휘 72 · Track 8-1 ~ 8-12
+</footer>
+
+<script>
+const DATA = {"units":[{"n":1,"title":"The Message in the Bottle","genre":"Story","genreKo":"이야기","topic":"추리·단서·바닷가","phonics":"port- · spect- · dict- 어근","words":130,"ar":"3.2","sentences":[{"no":1,"text":"On the last day of summer, Mina saw a green bottle in the waves."},{"no":2,"text":"She ran down and picked it up."},{"no":3,"text":"Inside was a rolled message written in blue ink."},{"no":4,"text":"It said: 'We are on Gull Island. Our boat is broken. Send help. - Sam.'"},{"no":5,"text":"Mina had never heard of Gull Island."},{"no":6,"text":"She showed it to her father, a fisherman."},{"no":7,"text":"He frowned at the ink. 'This ink is not old. It is still bright.'"},{"no":8,"text":"He looked at the sand under the bottle. 'And there are no footprints here.'"},{"no":9,"text":"Then he laughed and pointed at the hill."},{"no":10,"text":"Mina's cousin Sam was waving from a tent."},{"no":11,"text":"So the message was a joke — but a very good clue."},{"no":12,"text":"Mina wrote back: 'Help is coming. But first, clean up your bottles!'"}],"listenStarts":[4.69,9.08,11.39,15.3,21.08,23.89,26.67,31.56,36.93,39.64,43.18,47.71],"listenLens":[3.89,1.81,3.41,5.28,2.31,2.28,4.39,4.87,2.21,3.04,4.03,4.78],"repeatTimes":[[2.07,3.89],[8.96,1.81],[13.77,3.41],[20.18,5.28],[28.46,2.31],[33.77,2.28],[39.05,4.39],[46.44,4.87],[54.31,2.21],[59.52,3.04],[65.56,4.03],[72.59,4.78]],"L":52.99,"R":80.37,"A":134.36,"files":{"listen":"audio/u01_listen.mp3","repeat":"audio/u01_repeat.mp3","all":"audio/u01.mp3"},"durs":{"listen":"0:53","repeat":"1:20","all":"2:14"}},{"n":2,"title":"The Mystery of the Moving Rocks","genre":"Nonfiction","genreKo":"논픽션","topic":"과학·미스터리·증거","phonics":"struct- · bio- · geo- 어근","words":134,"ar":"3.2","sentences":[{"no":1,"text":"In Death Valley, a dry desert, there is a strange mystery."},{"no":2,"text":"Heavy rocks sit on a flat lake bed called the Racetrack."},{"no":3,"text":"Some rocks are as heavy as a small child."},{"no":4,"text":"For years, no one knew how they moved."},{"no":5,"text":"On the ground behind them are long trails, as if the rocks had walked."},{"no":6,"text":"Some scientists thought strong wind pushed the rocks."},{"no":7,"text":"Others thought animals dragged them."},{"no":8,"text":"In 2014, scientists used cameras and GPS to watch the rocks day and night."},{"no":9,"text":"In winter, a thin layer of ice forms on the lake bed."},{"no":10,"text":"When the sun melts the ice, big plates float on the water."},{"no":11,"text":"Strong wind pushes the ice plates, and they push the rocks."},{"no":12,"text":"It is very slow, but it leaves a clear trail."},{"no":13,"text":"The mystery is finally solved, with patience and careful evidence."}],"listenStarts":[5.23,10.26,14.36,17.75,20.85,26.29,29.72,32.15,38.01,41.73,45.73,50.22,54.09],"listenLens":[4.53,3.6,2.89,2.6,4.94,2.93,1.93,5.36,3.22,3.5,3.99,3.37,4.38],"repeatTimes":[[2.17,4.53],[9.7,3.6],[16.3,2.89],[22.19,2.6],[27.79,4.94],[35.73,2.93],[41.66,1.93],[46.59,5.36],[54.95,3.22],[61.17,3.5],[67.67,3.99],[74.66,3.37],[81.03,4.38]],"L":58.97,"R":88.41,"A":148.38,"files":{"listen":"audio/u02_listen.mp3","repeat":"audio/u02_repeat.mp3","all":"audio/u02.mp3"},"durs":{"listen":"0:59","repeat":"1:28","all":"2:28"}},{"n":3,"title":"The Empty Seat","genre":"Story","genreKo":"이야기","topic":"친구·관찰·배려","phonics":"port- · spect- · dict- 어근 (심화)","words":134,"ar":"3.2","sentences":[{"no":1,"text":"On Thursday, the seat next to Ari was empty."},{"no":2,"text":"Jae, who always sat there, did not come."},{"no":3,"text":"'Maybe he is sick. He is probably at home,' said the teacher."},{"no":4,"text":"But Ari noticed a clue: his sketchbook was open."},{"no":5,"text":"On the page was a half-finished drawing of the window."},{"no":6,"text":"Beside it lay a colored pencil and the art contest note."},{"no":7,"text":"Ari thought: 'Jae never leaves his sketchbook.'"},{"no":8,"text":"At lunch, she saw the nurse walking toward the art room."},{"no":9,"text":"Ari followed quietly and looked through the door."},{"no":10,"text":"Jae was sitting with his arm in a bandage, drawing."},{"no":11,"text":"'I fell on the way to school,' he said. 'I did not want to miss the contest.'"},{"no":12,"text":"Ari felt relieved. The clues were not about trouble, but about a friend who loved to draw."}],"listenStarts":[4.37,7.29,10.8,15.33,19.63,23.6,27.66,30.95,34.67,38.26,41.71,46.77],"listenLens":[2.42,3.01,4.03,3.8,3.47,3.56,2.79,3.22,3.09,2.95,4.56,5.24],"repeatTimes":[[1.79,2.42],[7.21,3.01],[13.22,4.03],[20.25,3.8],[27.05,3.47],[33.52,3.56],[40.08,2.79],[45.87,3.22],[52.09,3.09],[58.18,2.95],[64.13,4.56],[71.69,5.24]],"L":52.51,"R":79.93,"A":133.44,"files":{"listen":"audio/u03_listen.mp3","repeat":"audio/u03_repeat.mp3","all":"audio/u03.mp3"},"durs":{"listen":"0:53","repeat":"1:20","all":"2:13"}},{"n":4,"title":"What Old Garbage Tells Us","genre":"Nonfiction","genreKo":"논픽션","topic":"고고학·생활사·증거","phonics":"struct- · bio- · geo- 어근 (심화)","words":128,"ar":"3.2","sentences":[{"no":1,"text":"Long ago, people threw their garbage into a pit behind their homes."},{"no":2,"text":"Today, scientists dig up these pits and learn about the past."},{"no":3,"text":"This old garbage is called a midden, and it is full of history."},{"no":4,"text":"In the dirt, scientists find animal bones, fish bones, and broken shells."},{"no":5,"text":"From these remains, they can tell what people ate."},{"no":6,"text":"Pieces of broken pots show which tools people used every day."},{"no":7,"text":"An ancient coin can tell us when people lived there."},{"no":8,"text":"Even seeds and old bread tell scientists about farming."},{"no":9,"text":"Sometimes the garbage even shows what people believed."},{"no":10,"text":"For example, broken cups are often found in a separate area near a temple."},{"no":11,"text":"Scientists who study old objects are called archaeologists."},{"no":12,"text":"To them, one person's old garbage is a treasure of information."}],"listenStarts":[5.46,9.98,14.22,19.43,24.55,27.52,31.74,34.87,38.75,42.07,47.3,51.67],"listenLens":[4.02,3.74,4.71,4.62,2.47,3.72,2.63,3.38,2.82,4.73,3.87,4.52],"repeatTimes":[[1.92,4.02],[8.94,3.74],[15.68,4.71],[23.39,4.62],[31.01,2.47],[36.48,3.72],[43.2,2.63],[48.83,3.38],[55.21,2.82],[61.03,4.73],[68.76,3.87],[75.63,4.52]],"L":56.69,"R":83.15,"A":140.84,"files":{"listen":"audio/u04_listen.mp3","repeat":"audio/u04_repeat.mp3","all":"audio/u04.mp3"},"durs":{"listen":"0:57","repeat":"1:23","all":"2:21"}},{"n":5,"title":"The Painting on the Wall","genre":"Story","genreKo":"이야기","topic":"가족·그림·기억","phonics":"port- · spect- · dict- 어근","words":133,"ar":"3.2","sentences":[{"no":1,"text":"Every time Nuri visited her grandmother, she looked at the painting on the wall."},{"no":2,"text":"It showed a small harbor with a red boat and a white lighthouse."},{"no":3,"text":"'Where is this place?' Nuri asked."},{"no":4,"text":"Grandma just smiled. 'Look closely,' she said."},{"no":5,"text":"Nuri looked for a long time and found a clue."},{"no":6,"text":"In the corner was a tiny sign: 'For my daughter, on her birthday.'"},{"no":7,"text":"Then she noticed a small yellow house behind the boat."},{"no":8,"text":"'Wait, that looks like our old house!'"},{"no":9,"text":"Grandma laughed. 'Your mother painted this when she was twelve.'"},{"no":10,"text":"Nuri had never met the young artist, the girl who would become her mother."},{"no":11,"text":"Now every brush stroke seemed to tell a story."},{"no":12,"text":"A painting is like a door; if you look closely, it opens to the past."}],"listenStarts":[4.49,8.92,13.11,16.24,20.72,25.0,29.93,33.72,36.59,40.92,45.14,48.9],"listenLens":[3.93,3.69,2.63,3.98,3.78,4.43,3.29,2.37,3.83,3.72,3.26,4.5],"repeatTimes":[[1.65,3.93],[8.58,3.69],[15.27,2.63],[20.9,3.98],[27.88,3.78],[34.66,4.43],[42.09,3.29],[48.38,2.37],[53.75,3.83],[60.58,3.72],[67.3,3.26],[73.56,4.5]],"L":53.9,"R":81.06,"A":135.96,"files":{"listen":"audio/u05_listen.mp3","repeat":"audio/u05_repeat.mp3","all":"audio/u05.mp3"},"durs":{"listen":"0:54","repeat":"1:21","all":"2:16"}},{"n":6,"title":"The Giant Squid: The Monster No One Saw","genre":"Nonfiction","genreKo":"논픽션","topic":"과학·심해·증거","phonics":"struct- · bio- · geo- 어근","words":134,"ar":"3.2","sentences":[{"no":1,"text":"For hundreds of years, sailors told stories about a sea monster."},{"no":2,"text":"They called it the kraken, and thought it was a legend."},{"no":3,"text":"Then scientists found a clue: inside sperm whales were strange hard beaks."},{"no":4,"text":"They belong to a real animal, the giant squid."},{"no":5,"text":"The giant squid lives deep in the ocean, where sunlight never reaches."},{"no":6,"text":"Its eyes are as big as dinner plates."},{"no":7,"text":"No one had ever photographed a living giant squid."},{"no":8,"text":"In 2004, Japanese scientists tried a clever method."},{"no":9,"text":"They lowered a long line with bait and a camera into the deep."},{"no":10,"text":"A young giant squid grabbed the bait."},{"no":11,"text":"It lost a tentacle but left the first photos of a living giant squid."},{"no":12,"text":"In 2012, another team filmed one swimming freely."},{"no":13,"text":"The monster was not a monster at all. It was just a shy animal."}],"listenStarts":[6.23,11.06,15.07,21.63,25.18,30.02,33.17,37.27,41.41,45.22,49.13,54.91,58.91],"listenLens":[4.33,3.51,6.06,3.05,4.34,2.65,3.6,3.64,3.31,3.41,5.28,3.5,4.3],"repeatTimes":[[2.36,4.33],[9.69,3.51],[16.2,6.06],[25.26,3.05],[31.31,4.34],[38.65,2.65],[44.3,3.6],[50.9,3.64],[57.54,3.31],[63.85,3.41],[70.26,5.28],[78.54,3.5],[85.04,4.3]],"L":63.71,"R":92.34,"A":157.05,"files":{"listen":"audio/u06_listen.mp3","repeat":"audio/u06_repeat.mp3","all":"audio/u06.mp3"},"durs":{"listen":"1:04","repeat":"1:32","all":"2:37"}},{"n":7,"title":"Footprints in the Snow","genre":"Story","genreKo":"이야기","topic":"추리·반려동물·눈","phonics":"port- · spect- · dict- 어근","words":135,"ar":"3.2","sentences":[{"no":1,"text":"When Hana woke up, the world was white with snow."},{"no":2,"text":"Her little dog, Tofu, was not in his basket."},{"no":3,"text":"She ran outside and saw a trail of small footprints."},{"no":4,"text":"Beside them were bigger footprints, a man's boots."},{"no":5,"text":"'Someone took Tofu!' she thought, her heart pounding."},{"no":6,"text":"She followed the tracks across the yard and behind the barn."},{"no":7,"text":"The tracks stopped at the old wooden gate."},{"no":8,"text":"The big boots had stopped and turned around."},{"no":9,"text":"Only the small footprints went through the gate and under the fence."},{"no":10,"text":"She slipped through the gate and heard a happy bark."},{"no":11,"text":"Tofu was playing with the neighbor's boy and a red ball."},{"no":12,"text":"'He followed me!' the boy said. 'I tried to send him home, but he kept running back.'"},{"no":13,"text":"So Hana breathed out. Every clue had a simple answer."}],"listenStarts":[4.38,8.0,11.27,15.65,19.11,22.9,26.85,29.94,33.72,37.99,41.49,44.76,49.96],"listenLens":[3.12,2.77,3.88,2.96,3.29,3.45,2.59,3.28,3.77,3.0,2.77,4.7,4.27],"repeatTimes":[[1.89,3.12],[8.01,2.77],[13.78,3.88],[20.66,2.96],[26.62,3.29],[32.91,3.45],[39.36,2.59],[44.95,3.28],[51.23,3.77],[58.0,3.0],[64.0,2.77],[69.77,4.7],[77.47,4.27]],"L":54.73,"R":84.74,"A":140.47,"files":{"listen":"audio/u07_listen.mp3","repeat":"audio/u07_repeat.mp3","all":"audio/u07.mp3"},"durs":{"listen":"0:55","repeat":"1:25","all":"2:20"}},{"n":8,"title":"The Lost Library of Alexandria","genre":"Nonfiction","genreKo":"논픽션","topic":"역사·도서관·지식","phonics":"struct- · bio- · geo- 어근 (심화)","words":132,"ar":"3.2","sentences":[{"no":1,"text":"Long ago, Alexandria in Egypt had the greatest library in the world."},{"no":2,"text":"It held thousands of scrolls, books rolled up on paper made from reeds."},{"no":3,"text":"Scholars from many countries came to study math, stars, and medicine."},{"no":4,"text":"For centuries, it was a shining light of knowledge."},{"no":5,"text":"Then, slowly, it was lost."},{"no":6,"text":"What happened to it? Historians still argue about the answer."},{"no":7,"text":"Some say a great fire burned the library during a war."},{"no":8,"text":"Others believe the scrolls were slowly lost."},{"no":9,"text":"Some even say that rulers cut the library's money, and no one made a new copy of the old scrolls."},{"no":10,"text":"We have no clear proof of one single cause."},{"no":11,"text":"Parts of the buildings became ruins, and sand covered the ground."},{"no":12,"text":"The lost library still teaches us one thing: knowledge needs protection, again and again."}],"listenStarts":[6.33,11.64,16.22,20.92,24.48,27.36,31.33,35.34,39.01,44.57,48.18,52.44],"listenLens":[4.81,4.08,4.2,3.06,2.38,3.47,3.51,3.17,5.06,3.11,3.76,5.71],"repeatTimes":[[2.22,4.81],[10.03,4.08],[17.11,4.2],[24.31,3.06],[30.37,2.38],[35.75,3.47],[42.22,3.51],[48.73,3.17],[54.9,5.06],[62.96,3.11],[69.07,3.76],[75.83,5.71]],"L":58.65,"R":84.54,"A":144.19,"files":{"listen":"audio/u08_listen.mp3","repeat":"audio/u08_repeat.mp3","all":"audio/u08.mp3"},"durs":{"listen":"0:59","repeat":"1:25","all":"2:24"}},{"n":9,"title":"The Case of the Missing Cake","genre":"Story","genreKo":"이야기","topic":"추리·가족·유머","phonics":"port- · spect- · dict- 어근","words":130,"ar":"3.2","sentences":[{"no":1,"text":"On Saturday morning, Mom called everyone into the kitchen."},{"no":2,"text":"The chocolate cake for Grandpa's birthday had disappeared."},{"no":3,"text":"Only a few crumbs were left on the plate."},{"no":4,"text":"'Someone ate it,' Mom said with a serious face. 'Who did it?'"},{"no":5,"text":"The family became a team of detectives."},{"no":6,"text":"Dad pointed at the footprint, but it was his own slipper mark."},{"no":7,"text":"Jiho examined the table and found a trail of crumbs."},{"no":8,"text":"The trail went to the backyard door."},{"no":9,"text":"Everyone looked at Bong, the family dog. He wagged his tail happily."},{"no":10,"text":"But Bong could not open the fridge."},{"no":11,"text":"'Look, there is cream on your sleeve,' Jiho said to Yomi."},{"no":12,"text":"Yomi blushed. 'I only wanted a little taste,' she said."},{"no":13,"text":"Mom laughed. 'Case closed. Now let's bake a new cake together.'"}],"listenStarts":[4.47,7.97,11.77,14.73,19.93,23.14,27.43,31.12,33.72,38.6,41.03,45.79,50.6],"listenLens":[3.0,3.3,2.46,4.7,2.71,3.79,3.19,2.1,4.38,1.93,4.26,4.31,4.75],"repeatTimes":[[2.02,3.0],[8.02,3.3],[14.32,2.46],[19.78,4.7],[27.48,2.71],[33.19,3.79],[39.98,3.19],[46.17,2.1],[51.27,4.38],[58.65,1.93],[63.58,4.26],[70.84,4.31],[78.15,4.75]],"L":55.85,"R":85.9,"A":142.75,"files":{"listen":"audio/u09_listen.mp3","repeat":"audio/u09_repeat.mp3","all":"audio/u09.mp3"},"durs":{"listen":"0:56","repeat":"1:26","all":"2:23"}},{"n":10,"title":"The Secrets in Tree Rings","genre":"Nonfiction","genreKo":"논픽션","topic":"과학·나무·기후","phonics":"struct- · bio- · geo- 어근","words":135,"ar":"3.2","sentences":[{"no":1,"text":"Cut a tree trunk, and you can see circles inside: tree rings."},{"no":2,"text":"Every year, a tree grows one new ring."},{"no":3,"text":"Scientists can count the rings to learn the tree's age."},{"no":4,"text":"But tree rings tell us much more."},{"no":5,"text":"In a good year with plenty of rain, the ring grows wide and light."},{"no":6,"text":"In a dry year with little water, the ring is thin and dark."},{"no":7,"text":"By measuring the rings, scientists can read the weather of the past, even a drought."},{"no":8,"text":"This record helps us understand how the earth's climate has changed."},{"no":9,"text":"Tree rings can also tell when a forest fire happened."},{"no":10,"text":"In the far north, some trees have lived for more than a thousand years."},{"no":11,"text":"Their rings hold a long diary of the earth."},{"no":12,"text":"Next time you see a cut trunk, look closely at its story."}],"listenStarts":[4.92,9.0,11.98,15.36,17.84,22.06,25.96,30.99,35.5,38.77,43.66,46.84],"listenLens":[3.58,2.48,2.88,1.98,3.72,3.4,4.53,4.01,2.77,4.39,2.68,3.66],"repeatTimes":[[1.76,3.58],[8.34,2.48],[13.82,2.88],[19.7,1.98],[24.68,3.72],[31.4,3.4],[37.8,4.53],[45.33,4.01],[52.34,2.77],[58.11,4.39],[65.5,2.68],[71.18,3.66]],"L":51.0,"R":77.84,"A":129.84,"files":{"listen":"audio/u10_listen.mp3","repeat":"audio/u10_repeat.mp3","all":"audio/u10.mp3"},"durs":{"listen":"0:51","repeat":"1:18","all":"2:10"}},{"n":11,"title":"The Voice on the Radio","genre":"Story","genreKo":"이야기","topic":"가족·기억·라디오","phonics":"port- · spect- · dict- 어근","words":133,"ar":"3.2","sentences":[{"no":1,"text":"One night, Daniel found an old radio in Grandpa's garage."},{"no":2,"text":"He dusted it off and turned the dial slowly."},{"no":3,"text":"Suddenly, a soft voice came through the static."},{"no":4,"text":"'This is Radio Star, broadcasting from the harbor.'"},{"no":5,"text":"Daniel froze. It sounded exactly like his grandfather, who had died last year."},{"no":6,"text":"The announcer talked about the sea and the stars."},{"no":7,"text":"'Grandpa used to tell those stories,' Daniel whispered."},{"no":8,"text":"The next morning, he told his mother."},{"no":9,"text":"She showed him an old tape recorder. 'Grandpa recorded a radio program for the harbor festival.'"},{"no":10,"text":"'It was never broadcast, or so we thought.'"},{"no":11,"text":"They called the harbor office. A technician laughed."},{"no":12,"text":"'We found the tape last week! It will surprise the town.'"},{"no":13,"text":"That night, Daniel listened again. 'Good night, my boy,' said his grandfather."}],"listenStarts":[4.51,8.93,12.39,16.18,20.03,26.21,29.5,33.03,35.72,42.01,45.99,49.9,53.79],"listenLens":[3.92,2.96,3.29,3.35,5.68,2.79,3.03,2.19,5.79,3.48,3.41,3.39,4.93],"repeatTimes":[[1.86,3.92],[8.78,2.96],[14.74,3.29],[21.03,3.35],[27.38,5.68],[36.06,2.79],[41.85,3.03],[47.88,2.19],[53.07,5.79],[61.86,3.48],[68.34,3.41],[74.75,3.39],[81.14,4.93]],"L":59.22,"R":89.07,"A":149.29,"files":{"listen":"audio/u11_listen.mp3","repeat":"audio/u11_repeat.mp3","all":"audio/u11.mp3"},"durs":{"listen":"0:59","repeat":"1:29","all":"2:29"}},{"n":12,"title":"The Iceman: A Story Frozen in Time","genre":"Nonfiction","genreKo":"논픽션","topic":"고고학·미라·증거","phonics":"struct- · bio- · geo- 어근 (심화)","words":134,"ar":"3.2","sentences":[{"no":1,"text":"In 1991, two hikers were walking high in the Alps mountains."},{"no":2,"text":"Near a melting glacier, they saw a dark body in the ice."},{"no":3,"text":"At first, they thought it was a lost climber."},{"no":4,"text":"But archaeologists soon realized the body was over 5,000 years old."},{"no":5,"text":"The man was called Otzi the Iceman, frozen in ice all those years."},{"no":6,"text":"His body still had skin, hair, and his last meal inside his stomach."},{"no":7,"text":"Around him, scientists found tools, a bow, arrows, and a copper axe."},{"no":8,"text":"His clothes were made from animal skins and grass."},{"no":9,"text":"Marks on his shoulder showed that he was killed by an arrow."},{"no":10,"text":"No one knows why, but the evidence gives us clues."},{"no":11,"text":"Otzi is the oldest human mummy ever found in Europe."},{"no":12,"text":"He is like a message from the Stone Age, quietly waiting in the ice."}],"listenStarts":[6.52,11.23,15.77,18.48,24.16,29.27,34.76,40.36,43.76,47.75,51.54,56.04],"listenLens":[4.21,4.04,2.21,5.18,4.61,4.99,5.1,2.9,3.49,3.29,4.0,5.03],"repeatTimes":[[1.94,4.21],[9.15,4.04],[16.19,2.21],[21.4,5.18],[29.58,4.61],[37.19,4.99],[45.18,5.1],[53.28,2.9],[59.18,3.49],[65.67,3.29],[71.96,4.0],[78.96,5.03]],"L":61.57,"R":86.99,"A":149.56,"files":{"listen":"audio/u12_listen.mp3","repeat":"audio/u12_repeat.mp3","all":"audio/u12.mp3"},"durs":{"listen":"1:02","repeat":"1:27","all":"2:30"}}]};
+const UNITS = DATA.units;
+const audio = new Audio();
+audio.preload = "metadata";
+const LABEL = {listen:"Listen · 듣기", repeat:"Repeat · 따라 읽기", all:"All · 전체 듣기"};
+let cur = 1, mode = "listen", lines = [];
+
+const $ = id => document.getElementById(id);
+const unit = n => UNITS.find(u => u.n === n) || UNITS[0];
+const fmt = s => { s = Math.max(0, Math.round(s||0)); const m = Math.floor(s/60); return m + ":" + String(s%60).padStart(2,"0"); };
+
+function unitFromHash(){
+  const q = new URLSearchParams(location.search).get("u") || (location.hash||"").replace("#u=","");
+  const n = parseInt(q, 10);
+  if (n >= 1 && n <= 12) return n;
+  const saved = parseInt(localStorage.getItem("cr32_u") || "0", 10);
+  return (saved >= 1 && saved <= 12) ? saved : 1;
+}
+
+function drawUnits(){
+  $("units").innerHTML = UNITS.map(u =>
+    `<button data-n="${u.n}" class="${u.n===cur?"on":""}" aria-label="Unit ${u.n}">U${u.n}</button>`).join("");
+  $("units").querySelectorAll("button").forEach(b =>
+    b.onclick = () => { select(parseInt(b.dataset.n,10), true); });
+}
+
+function select(n, keepPlaying){
+  if (keepPlaying === undefined) keepPlaying = true;
+  cur = n;
+  localStorage.setItem("cr32_u", String(n));
+  const u = unit(n);
+  history.replaceState(null, "", "?u=" + n);
+  drawUnits();
+  $("units").querySelector(`button[data-n="${n}"]`)?.scrollIntoView({inline:"center", block:"nearest"});
+  $("chips").innerHTML =
+    `<span class="chip g ${u.genre==="Nonfiction"?"nf":""}">${u.genre} ${u.genreKo}</span>` +
+    `<span class="chip">${u.phonics}</span>` +
+    `<span class="chip">${u.words} words · AR ${u.ar}</span>`;
+  $("utitle").textContent = u.title;
+  $("umeta").textContent = `Unit ${u.n} · Track 8-${u.n} · ${u.topic}`;
+  $("prev").disabled = n <= 1; $("next").disabled = n >= 12;
+  buildText();
+  setMode(mode, keepPlaying);
+}
+
+function buildText(){
+  const u = unit(cur);
+  const linesHost = $("lines");
+  linesHost.innerHTML = "";
+  lines = [];
+  $("panelTitle").textContent = mode === "repeat" ? "Repeat — 문장마다 따라 읽기(3초 정지)" : "지문 — 문장을 누르면 그 문장부터";
+  u.sentences.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "line";
+    d.innerHTML = `<div class="no">${s.no}</div><div class="txt">${s.text}</div>`;
+    d.onclick = () => seekToLine(i);
+    linesHost.appendChild(d);
+    lines.push(d);
+  });
+}
+
+function setMode(m, keepPlaying){
+  mode = m;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const u = unit(cur);
+  const src = u.files[m];
+  const wasPlaying = keepPlaying !== false && !audio.paused;
+  const t = 0;
+  audio.src = src;
+  audio.playbackRate = speed;
+  $("nowTitle").textContent = "Track 8-" + u.n + " · " + LABEL[m];
+  $("nowSub").textContent = u.title + " · " + u.durs[m];
+  $("tDur").textContent = u.durs[m];
+  if (wasPlaying) audio.play().catch(()=>{});
+  buildText();
+  highlight(-1);
+}
+
+function highlight(i){
+  lines.forEach((d, k) => d.classList.toggle("hi", k === i));
+  if (i >= 0 && lines[i]) {
+    const r = lines[i].getBoundingClientRect();
+    if (r.top < 150 || r.bottom > innerHeight - 130) lines[i].scrollIntoView({block:"center", behavior:"smooth"});
+  }
+}
+
+function seekToLine(i){
+  const u = unit(cur);
+  let sec = null;
+  if (mode === "listen") sec = u.listenStarts[i];
+  else if (mode === "repeat") sec = u.repeatTimes[i] ? u.repeatTimes[i][0] : null;
+  else if (mode === "all"){
+    if (i < u.sentences.length) sec = u.listenStarts[i];
+  }
+  if (sec == null) return;
+  audio.currentTime = sec;
+  audio.play().catch(()=>{});
+}
+
+let speed = 1.0;
+const speeds = [1.0, 0.8, 1.2, 0.6];
+$("speed").onclick = () => {
+  speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+  audio.playbackRate = speed;
+  $("speed").textContent = speed.toFixed(1) + "×";
+};
+
+$("play").onclick = () => {
+  if (!audio.src) { setMode(mode, false); }
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/></svg>';
+audio.onplay = () => { $("play").innerHTML = ICON_PAUSE; $("play").setAttribute("aria-label","일시정지"); };
+audio.onpause = () => { $("play").innerHTML = ICON_PLAY; $("play").setAttribute("aria-label","재생"); };
+audio.onended = () => { $("play").innerHTML = ICON_PLAY; highlight(-1); };
+
+$("seek").oninput = e => {
+  if (!audio.duration) return;
+  audio.currentTime = (e.target.value / 1000) * audio.duration;
+};
+
+let raf = 0;
+audio.ontimeupdate = () => {
+  const t = audio.currentTime, d = audio.duration || unit(cur).durSec || 0;
+  if (d) $("seek").value = Math.min(1000, (t / d) * 1000);
+  $("tCur").textContent = fmt(t);
+  const u = unit(cur);
+  let idx = -1;
+  if (mode === "listen" || mode === "all"){
+    const base = mode === "all" ? 0 : 0;
+    const starts = u.listenStarts, lens = u.listenLens;
+    for (let i = 0; i < starts.length; i++){
+      const s = starts[i] + base, e = s + lens[i] + 0.7;
+      if (t >= s - 0.15 && t < e) { idx = i; break; }
+      if (t < s) break;
+    }
+  } else if (mode === "repeat"){
+    for (let i = 0; i < u.repeatTimes.length; i++){
+      const [s, len] = u.repeatTimes[i];
+      if (t >= s - 0.15 && t < s + len + 0.6) { idx = i; break; }
+      if (t < s) break;
+    }
+  }
+  if (idx !== lastIdx){ highlight(idx); lastIdx = idx; }
+};
+let lastIdx = -2;
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+$("prev").onclick = () => { if (cur > 1) select(cur - 1, true); };
+$("next").onclick = () => { if (cur < 12) select(cur + 1, true); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < 12) select(cur + 1);
+  if (e.key === "ArrowLeft" && cur > 1) select(cur - 1);
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+
+cur = unitFromHash();
+$("bookBadge").textContent = "3-2";
+select(cur, false);
+setMode("listen", false);
+</script>
+</body>
+</html>
