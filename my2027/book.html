@@ -234,8 +234,8 @@ textarea{min-height:70px; resize:vertical; line-height:1.75;}
       <div class="panel" style="padding:14px 16px;">
         <div class="lbl">책 정보</div>
         <div class="fld"><label>책 제목</label><input type="text" id="bTitle" maxlength="50" placeholder="About 2027"></div>
-        <div class="fld"><label>지은이</label><input type="text" id="bAuthor" maxlength="20" placeholder="김은영"></div>
-        <div class="fld"><label>표지 (1~10)</label>
+        <div class="fld"><label>지은이</label><input type="text" id="bAuthor" maxlength="20" placeholder="예) 송혜교"></div>
+        <div class="fld"><label>표지 (1~6)</label>
           <select id="bCover" style="width:100%; border:1px solid #E2D6C0; border-radius:11px; padding:10px 12px; font-family:inherit; font-size:14px; background:#FDFBF6;"></select>
         </div>
         <button class="btn btn-o btn-s" type="button" id="saveMeta" style="width:100%; justify-content:center;">책 정보 저장</button>
@@ -430,7 +430,7 @@ function openMember(i){
   $('bCover').innerHTML = window.AboutCovers.list.map(function(c){
     return '<option value="' + c.id + '">' + c.id + ' · ' + c.name + '</option>';
   }).join('');
-  $('bCover').value = String(m.cover || 7);
+  $('bCover').value = String(m.cover || 1);
   api({action:'adminMember', key:S.key, token:m.token}).then(function(r){
     if(!r.ok){ alert(r.error || '기록을 불러오지 못했습니다.'); return; }
     S.member = r.member; S.entries = r.entries || [];
@@ -595,7 +595,7 @@ function renderBook(){
   if(!S.member) return;
   var title = ($('bTitle').value || ('About ' + YEAR)).trim();
   var author = ($('bAuthor').value || S.member.hero).trim();
-  var coverN = Number($('bCover').value) || 7;
+  var coverN = Number($('bCover').value) || 1;
   var pages = [];
 
   /* 1. 앞표지 */
