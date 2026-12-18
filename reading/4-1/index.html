@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샤온 리딩 4-1 · 원어민 음성</title>
+<meta name="description" content="『샤온 리딩 4-1』 유닛별 원어민 음성 — Listen · Listen &amp; Repeat">
+<meta name="theme-color" content="#ff6b6b">
+<style>
+:root{
+  --coral:#c9922e; --sun:#ffd93d; --mint:#35c5b0; --sky:#4d96ff; --grape:#a66cff;
+  --ink:#22304a; --ink2:#5b6b86; --paper:#fffaf2; --line:#e9e2d6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.5;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+.top{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.top .mark{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.top .mark small{display:block;font-weight:600;font-size:11px;color:var(--ink2);letter-spacing:0}
+.top .badge{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--coral);
+  padding:5px 10px;border-radius:999px;white-space:nowrap}
+.units{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.units button{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:2px solid #fff;background:#fff;
+  font:700 15px/1 inherit;color:var(--ink2);box-shadow:0 2px 6px rgba(34,48,74,.08);cursor:pointer;
+}
+.units button.on{background:var(--coral);color:#fff;border-color:#f0dcae;box-shadow:0 4px 12px rgba(201,146,46,.35)}
+main{padding:6px 16px 0;max-width:680px;margin:0 auto}
+.hero{margin:8px 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.chip.g{background:#eaf6ff;border-color:#cfe8ff;color:#1f6fd0}
+.chip.g.nf{background:#eafaf5;border-color:#cbf0e6;color:#0e8a76}
+h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.5px}
+.meta{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.tabs button{
+  border:none;border-radius:14px;background:#fff;padding:10px 4px;font:700 12px/1.25 inherit;color:var(--ink2);
+  box-shadow:0 2px 6px rgba(34,48,74,.07);cursor:pointer;
+}
+.tabs button b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.tabs button.on{background:linear-gradient(180deg,#fff2f2,#ffe3e3);outline:2px solid var(--coral);color:#a03c3c}
+.tabs button.on b{color:#8a6414}
+.panel{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(34,48,74,.07);margin-bottom:14px}
+.panel h2{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--ink2);font-weight:800}
+.line{display:flex;gap:10px;padding:9px 10px;border-radius:12px;font-size:16.5px;line-height:1.45;cursor:pointer;transition:background .15s}
+.line .no{flex:0 0 22px;height:22px;border-radius:8px;background:#f2eee6;color:#8b7d66;
+  font:700 11px/22px inherit;text-align:center;margin-top:2px}
+.line.hi{background:#fff4d6}
+.line.hi .no{background:var(--sun);color:#6b4e00}
+.line.chant{font-size:16px;font-weight:600}
+.line.chant em{font-style:normal;color:#c94141}
+.line .txt{padding-top:1px}
+.hintbar{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);background:#f7f4ee;border-radius:12px;padding:10px 12px}
+.hintbar b{color:var(--ink)}
+.playbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 18px rgba(34,48,74,.08);
+}
+.pbrow{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto}
+.play{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#e0b45a,#b8862a);color:#fff;font-size:22px;line-height:1;
+  box-shadow:0 6px 16px rgba(185,134,42,.4);display:grid;place-items:center;
+}
+.play:active{transform:scale(.96)}
+.who{min-width:0;flex:1}
+.who .t1{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .t2{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.seekwrap{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink2);width:34px;text-align:center}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--coral);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);margin-top:-6px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--coral)}
+.speed{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font:700 11px inherit;color:var(--ink2);cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:700 12.5px inherit;color:var(--ink2);cursor:pointer}
+.nav button:disabled{opacity:.4}
+footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line-height:1.7}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14181f;--ink:#eaeef6;--ink2:#9fadc4;--line:#2a3140}
+  body{background:var(--paper)} .top{background:#181d26} .panel,.tabs button,.units button,.nav button,.speed{background:#1d2330}
+  .line .no{background:#2b3240;color:#9fadc4} .hintbar{background:#1d2330} .playbar{background:rgba(20,24,31,.97)}
+  input[type=range]::-webkit-slider-runnable-track{background:#2b3240}
+  .line.hi{background:#3a3320} .tabs button.on{background:linear-gradient(180deg,#3a2426,#2e1d1f)}
+  .chip{background:#1d2330}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">도서출판 마음토닥<small>샤온 리딩 Shaon Reading · Level 4</small></div>
+  <div class="badge" id="bookBadge">4-1</div>
+</div>
+
+<div class="units" id="units" aria-label="유닛 선택"></div>
+
+<main>
+  <section class="hero">
+    <div class="chips" id="chips"></div>
+    <h1 id="utitle">—</h1>
+    <p class="meta" id="umeta"></p>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button data-m="listen"><b>Listen</b>듣기</button>
+    <button data-m="repeat"><b>Repeat</b>따라 읽기</button>
+    <button data-m="all"><b>All</b>전체</button>
+  </div>
+
+  <section class="panel" id="textPanel">
+    <h2 id="panelTitle">지문</h2>
+    <div id="lines"></div>
+  </section>
+
+  <section class="panel">
+    <div class="hintbar"><span>💡</span><div id="hint"><b>3번 읽기</b> — ① QR로 듣고 ② 문장마다 따라 읽고 ③ 마지막엔 혼자 소리 내어 읽어요. 문장을 누르면 그 문장부터 들려요.</div></div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">← 이전 유닛</button>
+    <button id="next">다음 유닛 →</button>
+  </div>
+</main>
+
+<div class="playbar">
+  <div class="pbrow">
+    <button class="play" id="play" aria-label="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button>
+    <div class="who">
+      <div class="t1" id="nowTitle">Listen · Unit 1</div>
+      <div class="t2" id="nowSub">The Weekend Camp</div>
+    </div>
+    <button class="speed" id="speed">1.0×</button>
+  </div>
+  <div class="seekwrap">
+    <span class="time" id="tCur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+    <span class="time" id="tDur">0:00</span>
+  </div>
+</div>
+
+<footer>
+  『샤온 리딩 4-1 — 사실과 생각을 가려 읽는다』 · 김은영 (Clara Kim) · 도서출판 마음토닥<br>
+  원어민 음성 수록 · 유닛 12 · 핵심 어휘 72 · Track 7-1 ~ 7-12
+</footer>
+
+<script>
+const DATA = {"units":[{"n":1,"title":"The Last Seat on the Bus","genre":"Story","genreKo":"이야기","topic":"배려 · 첫인상","phonics":"Collocation · make / take / keep","words":198,"ar":"3.6","sentences":[{"no":1,"text":"Maya moved to a new school in March, and she did not know anyone in her class."},{"no":2,"text":"On the first morning, she stepped onto the crowded bus and looked down the aisle."},{"no":3,"text":"Every seat was taken except one, next to a boy with headphones. He was a stranger to her."},{"no":4,"text":"She hesitated for a second, then sat down in silence without saying a word."},{"no":5,"text":"The bus started, and the boy pulled off his headphones and smiled."},{"no":6,"text":"'You're new, right? I'm Leo,' he said."},{"no":7,"text":"Maya nodded; she wanted to say more, but the words stayed in her throat."},{"no":8,"text":"At the school gate, she dropped her books in the mud."},{"no":9,"text":"Before she could pick them up, a girl she had never met offered a hand."},{"no":10,"text":"'I'm Rina. Let me help you,' the girl said, brushing the mud off the cover."},{"no":11,"text":"Maya was surprised, and her voice came out loud and clear: 'Thank you.'"},{"no":12,"text":"At lunch, she found Leo and Rina sitting together and asked, 'Can I join you?'"},{"no":13,"text":"'We made room for you,' Leo laughed."},{"no":14,"text":"Maya learned something that day: a new place feels less strange when someone offers a seat, and she felt grateful."}],"listenStarts":[5.05,10.0,14.83,21.55,26.83,30.98,33.8,39.27,42.33,46.71,51.58,56.97,61.54,64.26],"listenLens":[4.45,4.33,6.22,4.78,3.65,2.32,4.97,2.56,3.88,4.37,4.89,4.07,2.22,6.58],"repeatTimes":[[2.07,4.45],[9.52,4.33],[16.85,6.22],[26.07,4.78],[33.85,3.65],[40.5,2.32],[45.82,4.97],[53.79,2.56],[59.35,3.88],[66.23,4.37],[73.6,4.89],[81.49,4.07],[88.56,2.22],[93.78,6.58]],"L":71.34,"R":103.36,"A":175.7,"files":{"listen":"audio/u01_listen.mp3","repeat":"audio/u01_repeat.mp3","all":"audio/u01.mp3"},"durs":{"listen":"1:11","repeat":"1:43","all":"2:56"}},{"n":2,"title":"How Bees Build a City","genre":"Nonfiction","genreKo":"논픽션","topic":"곤충 · 군집","phonics":"Collocation · build / collect / share","words":168,"ar":"3.8","sentences":[{"no":1,"text":"A honeybee colony is like a busy city with thousands of citizens."},{"no":2,"text":"It can hold from twenty thousand to eighty thousand bees, and almost all of them are workers."},{"no":3,"text":"The comb, where the young grow and honey is stored, is made of thin wax."},{"no":4,"text":"Each worker has her own job, and the job often changes with age."},{"no":5,"text":"Young bees clean the cells and take care of the queen."},{"no":6,"text":"Older workers fly out to collect nectar and pollen from flowers."},{"no":7,"text":"Nectar is turned into honey inside the hive, drop by drop."},{"no":8,"text":"Pollen is mixed with a little nectar and kept as food for the young."},{"no":9,"text":"How does a bee tell the others where a flower field is?"},{"no":10,"text":"She performs a special dance, and the direction of her body shows the way."},{"no":11,"text":"When a colony grows too crowded, a swarm leaves with a new queen."},{"no":12,"text":"The swarm finds an empty place and starts building a new city."},{"no":13,"text":"It is a tiny city, but every bee has a place in it."}],"listenStarts":[5.04,9.64,15.47,20.52,25.26,28.83,33.4,38.16,42.25,45.62,50.4,54.44,58.35],"listenLens":[4.1,5.33,4.55,4.24,3.07,4.07,4.26,3.59,2.87,4.28,3.54,3.41,3.65],"repeatTimes":[[2.33,4.1],[9.43,5.33],[17.76,4.55],[25.31,4.24],[32.55,3.07],[38.62,4.07],[45.69,4.26],[52.95,3.59],[59.54,2.87],[65.41,4.28],[72.69,3.54],[79.23,3.41],[85.64,3.65]],"L":62.5,"R":92.29,"A":155.79,"files":{"listen":"audio/u02_listen.mp3","repeat":"audio/u02_repeat.mp3","all":"audio/u02.mp3"},"durs":{"listen":"1:02","repeat":"1:32","all":"2:36"}},{"n":3,"title":"The Clockmaker's Apprentice","genre":"Story","genreKo":"이야기","topic":"장인 · 인내","phonics":"Collocation · fix / waste / lose","words":181,"ar":"3.7","sentences":[{"no":1,"text":"For six weeks, Lena has worked as an apprentice in Mr. Han's clock workshop."},{"no":2,"text":"The workshop smells of oil and old wood, and dozens of clocks tick on the walls."},{"no":3,"text":"On her first day, she tried to fix a big clock in an hour, but she failed."},{"no":4,"text":"Mr. Han shook his head. 'A clock cannot be rushed,' he said."},{"no":5,"text":"He showed her how to take apart the clock piece by piece."},{"no":6,"text":"Lena cleaned each tiny gear and laid it on a soft cloth."},{"no":7,"text":"Some gears were covered with thick dust, and one was badly bent."},{"no":8,"text":"She wanted to give up, but she remembered Mr. Han's words."},{"no":9,"text":"Day after day, she worked slowly and wrote every step in her notebook."},{"no":10,"text":"She has lost her patience many times, but she has never lost her curiosity."},{"no":11,"text":"At last, she fixed the last gear and hung the pendulum again."},{"no":12,"text":"Everyone in the workshop held their breath."},{"no":13,"text":"Tick, tock. The old clock woke up and kept perfect time."},{"no":14,"text":"Mr. Han smiled and said, 'Now you have learned how to repair a clock — and yourself.'"}],"listenStarts":[6.28,11.47,17.34,23.19,27.93,31.23,35.66,40.73,45.13,50.46,55.18,60.43,63.53,68.18],"listenLens":[4.69,5.37,5.35,4.24,2.8,3.93,4.57,3.9,4.83,4.22,4.75,2.6,4.15,6.13],"repeatTimes":[[1.78,4.69],[9.47,5.37],[17.84,5.35],[26.19,4.24],[33.43,2.8],[39.23,3.93],[46.16,4.57],[53.73,3.9],[60.63,4.83],[68.46,4.22],[75.68,4.75],[83.43,2.6],[89.03,4.15],[96.18,6.13]],"L":74.81,"R":105.31,"A":181.12,"files":{"listen":"audio/u03_listen.mp3","repeat":"audio/u03_repeat.mp3","all":"audio/u03.mp3"},"durs":{"listen":"1:15","repeat":"1:45","all":"3:01"}},{"n":4,"title":"The Story of Chocolate","genre":"Nonfiction","genreKo":"논픽션","topic":"음식 · 역사","phonics":"Collocation · grow / add / taste","words":179,"ar":"3.9","sentences":[{"no":1,"text":"Chocolate begins as a fruit that grows on the trunk of a small tree."},{"no":2,"text":"The tree is called cacao, and the large pods hold many seeds called beans."},{"no":3,"text":"More than three thousand years ago, people in Central America discovered the beans."},{"no":4,"text":"They dried the beans, roasted them, and crushed them into a powder."},{"no":5,"text":"Mixed with hot water and spices, the powder became a bitter beverage."},{"no":6,"text":"At first, it was a drink for kings and for special ceremonies, not for children."},{"no":7,"text":"In the 1500s, Spanish ships carried the beans across the ocean to Europe."},{"no":8,"text":"There, sugar and milk were added to the drink, and it became sweet."},{"no":9,"text":"In the 1800s, a Dutch chemist found a way to press cocoa butter from the beans."},{"no":10,"text":"Soon after, a British company made the first solid chocolate bar."},{"no":11,"text":"Today, cacao is grown in hot countries, and the beans are traded around the world."},{"no":12,"text":"But the fruit is still picked by hand, as it was hundreds of years ago."},{"no":13,"text":"So the next time you eat a piece of chocolate, remember: it began as a fruit."}],"listenStarts":[5.71,10.21,15.98,21.61,25.96,30.8,36.03,40.96,44.89,50.23,54.48,59.82,65.01],"listenLens":[4.0,5.27,5.13,3.85,4.34,4.73,4.43,3.43,4.84,3.75,4.84,4.69,4.34],"repeatTimes":[[1.78,4.0],[8.78,5.27],[17.05,5.13],[25.18,3.85],[32.03,4.34],[39.37,4.73],[47.1,4.43],[54.53,3.43],[60.96,4.84],[68.8,3.75],[75.55,4.84],[83.39,4.69],[91.08,4.34]],"L":69.85,"R":98.42,"A":169.27,"files":{"listen":"audio/u04_listen.mp3","repeat":"audio/u04_repeat.mp3","all":"audio/u04.mp3"},"durs":{"listen":"1:10","repeat":"1:38","all":"2:49"}},{"n":5,"title":"A Note in the Margins","genre":"Story","genreKo":"이야기","topic":"책 · 우정","phonics":"Collocation · write / return / find","words":206,"ar":"3.8","sentences":[{"no":1,"text":"Every Saturday, Nora went to the town library to borrow a book."},{"no":2,"text":"One afternoon, she took down an old copy of The Secret Garden from a high shelf."},{"no":3,"text":"As she turned the pages, she noticed small words written in pencil in the margins."},{"no":4,"text":"'Whoever reads this, I hope you like chapter five,' said the first note."},{"no":5,"text":"Nora smiled. Then she found another note at the back of the book."},{"no":6,"text":"She wanted to know the writer, so she wrote a short reply below it."},{"no":7,"text":"'I liked chapter five, but I think chapter eleven is better. — Nora.'"},{"no":8,"text":"The next week, she returned the book and looked for a new note."},{"no":9,"text":"It was there: 'Chapter eleven? I will read it again tonight! — S.'"},{"no":10,"text":"Week after week, the two strangers wrote notes about the characters and the ending."},{"no":11,"text":"Nora did not know if S. was a boy or a girl, a child or a grandparent."},{"no":12,"text":"One rainy Saturday, she found a final message: 'Meet me at the shelf at three?'"},{"no":13,"text":"Nora was nervous, but she walked to the shelf at three o'clock."},{"no":14,"text":"A girl was holding the book and smiling, a silver pencil in her hand."},{"no":15,"text":"'Chapter eleven,' the girl said. 'You were right.'"}],"listenStarts":[4.84,9.07,14.93,20.15,24.62,29.16,33.29,37.89,41.8,47.43,52.82,59.42,65.25,69.34,73.98],"listenLens":[3.73,5.36,4.72,3.97,4.04,3.63,4.1,3.41,5.13,4.89,6.1,5.33,3.59,4.14,3.01],"repeatTimes":[[1.9,3.73],[8.63,5.36],[16.99,4.72],[24.71,3.97],[31.68,4.04],[38.72,3.63],[45.35,4.1],[52.45,3.41],[58.86,5.13],[66.99,4.89],[74.88,6.1],[83.98,5.33],[92.31,3.59],[98.9,4.14],[106.04,3.01]],"L":77.49,"R":112.05,"A":190.54,"files":{"listen":"audio/u05_listen.mp3","repeat":"audio/u05_repeat.mp3","all":"audio/u05.mp3"},"durs":{"listen":"1:17","repeat":"1:52","all":"3:11"}},{"n":6,"title":"Why Do We Yawn?","genre":"Nonfiction","genreKo":"논픽션","topic":"몸 · 과학","phonics":"Collocation · catch / take / keep","words":184,"ar":"4.0","sentences":[{"no":1,"text":"Everybody yawns: babies, children, adults, and even many animals."},{"no":2,"text":"When you are tired or bored, your mouth opens wide, and you take a deep breath."},{"no":3,"text":"For a long time, people believed that yawning was simply a way to get more oxygen."},{"no":4,"text":"The idea was that a tired person had low oxygen in the blood and needed fresh air."},{"no":5,"text":"However, scientists have found no strong evidence for this idea."},{"no":6,"text":"A recent clue comes from the temperature of the brain."},{"no":7,"text":"When you yawn, cool air enters your mouth, and your brain cools down a little."},{"no":8,"text":"That may help you stay awake when you are sleepy."},{"no":9,"text":"Another strange fact is that yawns are contagious."},{"no":10,"text":"Reading about yawning makes most people yawn within minutes."},{"no":11,"text":"Researchers asked volunteers to watch videos of people stretching and yawning."},{"no":12,"text":"Half of the volunteers yawned while they were watching."},{"no":13,"text":"Scientists think this happens because a special group of brain cells reacts to faces."},{"no":14,"text":"Dogs and chimpanzees also yawn when they see a familiar animal or person yawn."},{"no":15,"text":"So a yawn is more than a deep breath — it may be a social signal, too."}],"listenStarts":[4.69,10.31,16.07,21.22,26.63,31.01,34.27,39.86,42.71,46.47,50.57,55.84,59.08,64.62,70.28],"listenLens":[5.12,5.26,4.65,4.91,3.88,2.76,5.09,2.35,3.26,3.6,4.77,2.74,5.04,5.16,5.33],"repeatTimes":[[1.96,5.12],[10.08,5.26],[18.34,4.65],[25.99,4.91],[33.9,3.88],[40.78,2.76],[46.54,5.09],[54.63,2.35],[59.98,3.26],[66.24,3.6],[72.84,4.77],[80.61,2.74],[86.35,5.04],[94.39,5.16],[102.55,5.33]],"L":76.11,"R":110.88,"A":187.99,"files":{"listen":"audio/u06_listen.mp3","repeat":"audio/u06_repeat.mp3","all":"audio/u06.mp3"},"durs":{"listen":"1:16","repeat":"1:51","all":"3:08"}},{"n":7,"title":"The Garden on the Roof","genre":"Story","genreKo":"이야기","topic":"환경 · 협동","phonics":"Collocation · plant / water / share","words":198,"ar":"3.9","sentences":[{"no":1,"text":"The roof of our apartment building was always empty and gray."},{"no":2,"text":"Then one spring, Mrs. Park from the second floor had an idea."},{"no":3,"text":"She asked the neighbors to turn the empty roof into a garden."},{"no":4,"text":"At first, only five people came to the meeting, and some of them doubted."},{"no":5,"text":"'Can we really grow vegetables on a roof?' asked a tall boy."},{"no":6,"text":"Mrs. Park smiled. 'We can try,' she said."},{"no":7,"text":"Every Saturday, the neighbors carried bags of soil up the stairs."},{"no":8,"text":"They built wooden boxes, planted seeds, and took turns watering the plants."},{"no":9,"text":"My grandmother grew tomatoes, and a young couple planted lettuce and peppers."},{"no":10,"text":"In the middle of summer, the roof became a green island above the noisy street."},{"no":11,"text":"On hot days, the garden was a little cooler than the street below."},{"no":12,"text":"In September, we shared the harvest at a long table on the roof."},{"no":13,"text":"First, each neighbor picked tomatoes, lettuce, peppers, and small sweet cucumbers."},{"no":14,"text":"Then we cooked together and invited the whole building."},{"no":15,"text":"That night, an old man who never spoke to anyone was laughing with a child."},{"no":16,"text":"'The garden did not only grow vegetables,' said Mrs. Park. 'It improved our neighborhood.'"}],"listenStarts":[4.86,8.71,13.18,16.82,21.86,25.85,29.65,33.94,39.04,44.19,48.85,53.04,57.0,63.68,67.03,72.08],"listenLens":[3.35,3.97,3.14,4.54,3.49,3.3,3.79,4.6,4.65,4.16,3.69,3.46,6.18,2.85,4.55,5.33],"repeatTimes":[[1.86,3.35],[8.21,3.97],[15.18,3.14],[21.32,4.54],[28.86,3.49],[35.35,3.3],[41.65,3.79],[48.44,4.6],[56.04,4.65],[63.69,4.16],[70.85,3.69],[77.54,3.46],[84.0,6.18],[93.18,2.85],[99.03,4.55],[106.58,5.33]],"L":77.91,"R":114.91,"A":193.82,"files":{"listen":"audio/u07_listen.mp3","repeat":"audio/u07_repeat.mp3","all":"audio/u07.mp3"},"durs":{"listen":"1:18","repeat":"1:55","all":"3:14"}},{"n":8,"title":"The Deepest Place on Earth","genre":"Nonfiction","genreKo":"논픽션","topic":"심해 · 탐사","phonics":"Collocation · reach / dive / discover","words":197,"ar":"4.1","sentences":[{"no":1,"text":"The deepest place on Earth is not on land but under the sea."},{"no":2,"text":"It is the Mariana Trench in the western Pacific Ocean."},{"no":3,"text":"The trench is a long, curved valley on the ocean floor, more than two thousand kilometers long."},{"no":4,"text":"Its lowest point, called Challenger Deep, lies almost eleven kilometers below the surface."},{"no":5,"text":"If you dropped Mount Everest into it, its top would still be under water."},{"no":6,"text":"At that depth, no sunlight reaches the bottom, and the water is freezing cold."},{"no":7,"text":"The pressure is enormous — about one thousand times greater than at the surface."},{"no":8,"text":"For many years, no one believed that any creature could live there."},{"no":9,"text":"In 1960, two scientists rode a special submarine down to the bottom and saw a flat fish."},{"no":10,"text":"In 2012, a film director, James Cameron, went down alone and stayed for three hours."},{"no":11,"text":"Scientists have also sent remote cameras and found strange creatures on the sea floor."},{"no":12,"text":"Some look like soft pink umbrellas, and others have long teeth and a light on their heads."},{"no":13,"text":"So far, more than eighty percent of the ocean floor is still unexplored."},{"no":14,"text":"Every new dive helps us explore the deep sea and gives us new clues about life there."}],"listenStarts":[4.99,9.3,13.32,19.83,26.04,30.6,35.82,40.92,45.17,52.62,58.83,63.98,70.04,74.85],"listenLens":[3.81,3.52,6.01,5.71,4.06,4.72,4.6,3.75,6.95,5.71,4.65,5.56,4.31,5.04],"repeatTimes":[[2.26,3.81],[9.07,3.52],[15.59,6.01],[24.6,5.71],[33.31,4.06],[40.37,4.72],[48.09,4.6],[55.69,3.75],[62.44,6.95],[72.39,5.71],[81.1,4.65],[88.75,5.56],[97.31,4.31],[104.62,5.04]],"L":80.39,"R":112.66,"A":194.05,"files":{"listen":"audio/u08_listen.mp3","repeat":"audio/u08_repeat.mp3","all":"audio/u08.mp3"},"durs":{"listen":"1:20","repeat":"1:53","all":"3:14"}},{"n":9,"title":"The Wrong Bus","genre":"Story","genreKo":"이야기","topic":"우연 · 도전","phonics":"Collocation · miss / get / ask","words":209,"ar":"3.9","sentences":[{"no":1,"text":"On the first Monday of summer vacation, I took the wrong bus."},{"no":2,"text":"I meant to go to the library, but I was thinking about my phone and missed my stop."},{"no":3,"text":"When I looked up, the buildings outside were new to me."},{"no":4,"text":"My usual route went east, but this bus was going north."},{"no":5,"text":"My heart raced, and I felt panic rise in my chest."},{"no":6,"text":"An old woman with a flower bag noticed my face and leaned over."},{"no":7,"text":"'You look lost. Where is your destination?' she asked."},{"no":8,"text":"I showed her the address and told her I had taken the wrong bus."},{"no":9,"text":"She laughed. 'Get off with me at the next stop. I will show you the direction.'"},{"no":10,"text":"We walked past a busy market, colorful murals, and a quiet river."},{"no":11,"text":"'I have lived here for forty years,' she said, 'but I have never had a guide like you.'"},{"no":12,"text":"I laughed — she was a stranger, but she was my guide."},{"no":13,"text":"At the corner, she pointed to a bus stop across the street."},{"no":14,"text":"'Take number 12, and it will take you straight back,' she said."},{"no":15,"text":"I saw a new part of my own city that day and made a new friend."},{"no":16,"text":"Sometimes the wrong bus shows you the right way."}],"listenStarts":[4.8,9.16,14.84,18.04,21.7,25.76,29.76,33.41,37.09,41.86,46.63,52.48,56.95,60.16,63.96,68.09],"listenLens":[3.86,5.18,2.7,3.16,3.56,3.5,3.15,3.18,4.27,4.27,5.35,3.97,2.71,3.3,3.63,2.39],"repeatTimes":[[2.0,3.86],[8.86,5.18],[17.04,2.7],[22.74,3.16],[28.9,3.56],[35.46,3.5],[41.96,3.15],[48.11,3.18],[54.29,4.27],[61.56,4.27],[68.83,5.35],[77.18,3.97],[84.15,2.71],[89.86,3.3],[96.16,3.63],[102.79,2.39]],"L":70.98,"R":108.18,"A":180.16,"files":{"listen":"audio/u09_listen.mp3","repeat":"audio/u09_repeat.mp3","all":"audio/u09.mp3"},"durs":{"listen":"1:11","repeat":"1:48","all":"3:00"}},{"n":10,"title":"The Secret Life of Sleep","genre":"Nonfiction","genreKo":"논픽션","topic":"수면 · 뇌","phonics":"Collocation · get / stay / keep","words":198,"ar":"4.0","sentences":[{"no":1,"text":"Every night, while you lie in bed, your brain stays busy."},{"no":2,"text":"Sleep is not one simple state; it has several stages that repeat in a cycle."},{"no":3,"text":"Each cycle lasts about ninety minutes, and you go through it four or five times a night."},{"no":4,"text":"During deep sleep, your body rests, and your cells restore themselves."},{"no":5,"text":"This is also when the body releases a growth hormone, especially in teenagers."},{"no":6,"text":"In another stage, called REM sleep, your eyes move quickly under your closed lids."},{"no":7,"text":"Most of your dreams happen in REM sleep, and the brain works almost as hard as when you are awake."},{"no":8,"text":"Scientists believe that sleep helps the brain sort and store memories."},{"no":9,"text":"Students who get enough sleep remember new words and lessons much better."},{"no":10,"text":"However, teenagers need about eight to ten hours of sleep each night."},{"no":11,"text":"Many students stay up late and get less than six hours."},{"no":12,"text":"They may feel sleepy in class, and their attention drops."},{"no":13,"text":"It is not easy to change a habit in one night."},{"no":14,"text":"So start small: put your phone away an hour before bed and keep the same bedtime every day."},{"no":15,"text":"Your brain will thank you with better memory and a clearer morning."}],"listenStarts":[5.72,10.07,14.97,20.44,25.08,30.18,35.5,41.13,45.61,50.11,54.65,58.56,62.26,65.44,71.15],"listenLens":[3.85,4.4,4.97,4.14,4.6,4.82,5.13,3.98,4.0,4.04,3.41,3.2,2.68,5.21,4.21],"repeatTimes":[[1.7,3.85],[8.55,4.4],[15.95,4.97],[23.92,4.14],[31.06,4.6],[38.66,4.82],[46.48,5.13],[54.61,3.98],[61.59,4.0],[68.59,4.04],[75.63,3.41],[82.04,3.2],[88.24,2.68],[93.92,5.21],[102.13,4.21]],"L":75.86,"R":109.34,"A":186.2,"files":{"listen":"audio/u10_listen.mp3","repeat":"audio/u10_repeat.mp3","all":"audio/u10.mp3"},"durs":{"listen":"1:16","repeat":"1:49","all":"3:06"}},{"n":11,"title":"The Photo on the Wall","genre":"Story","genreKo":"이야기","topic":"가족 · 뿌리","phonics":"Collocation · keep / look / start","words":210,"ar":"4.0","sentences":[{"no":1,"text":"Above my grandmother's desk hangs an old black-and-white photograph."},{"no":2,"text":"In it, a young woman stands on a windy harbor with a small suitcase."},{"no":3,"text":"Last winter, I finally asked Grandma who the woman was."},{"no":4,"text":"'That is my grandmother, your ancestor,' she said. 'She came across the sea from far away.'"},{"no":5,"text":"Grandma opened the desk drawer and took out a thin notebook."},{"no":6,"text":"Inside were letters in small handwriting, in a language I could not read."},{"no":7,"text":"'She was only nineteen,' Grandma said. 'She left her family and started a new life here.'"},{"no":8,"text":"'Didn't she feel afraid?' I asked."},{"no":9,"text":"'Every day,' Grandma smiled. 'But she learned the language, worked in a factory, and made friends slowly.'"},{"no":10,"text":"The young woman had kept her eyes on the harbor, not on the camera."},{"no":11,"text":"She looked like she was waiting for a ship to come in."},{"no":12,"text":"'She never saw her mother again,' Grandma said."},{"no":13,"text":"'She gave this notebook to my mother, and my mother gave it to me.'"},{"no":14,"text":"'Someday, I will inherit it,' I said."},{"no":15,"text":"Grandma nodded. 'It will belong to you, and you will belong to her story.'"},{"no":16,"text":"That night, I looked at the photograph again, and she seemed to look back at me."}],"listenStarts":[5.38,9.75,14.61,17.91,24.45,28.26,33.06,38.83,41.56,48.85,53.19,56.12,59.48,63.28,66.07,71.48],"listenLens":[3.87,4.36,2.8,6.04,3.31,4.3,5.27,2.23,6.79,3.84,2.43,2.86,3.3,2.29,4.91,4.11],"repeatTimes":[[2.43,3.87],[9.3,4.36],[16.66,2.8],[22.46,6.04],[31.5,3.31],[37.81,4.3],[45.11,5.27],[53.38,2.23],[58.61,6.79],[68.4,3.84],[75.24,2.43],[80.67,2.86],[86.53,3.3],[92.83,2.29],[98.12,4.91],[106.03,4.11]],"L":76.09,"R":113.14,"A":190.23,"files":{"listen":"audio/u11_listen.mp3","repeat":"audio/u11_repeat.mp3","all":"audio/u11.mp3"},"durs":{"listen":"1:16","repeat":"1:53","all":"3:10"}},{"n":12,"title":"Cities That Float","genre":"Nonfiction","genreKo":"논픽션","topic":"건축 · 미래","phonics":"Collocation · rise / build / save","words":205,"ar":"4.2","sentences":[{"no":1,"text":"Imagine a city that moves gently on the water."},{"no":2,"text":"As the sea rises, floods are becoming a bigger problem for many countries."},{"no":3,"text":"In cities near the coast, a few centimeters of water can damage homes and roads."},{"no":4,"text":"One answer may be a floating city designed on a platform on the sea."},{"no":5,"text":"The platform is made of huge hollow blocks that keep it above the water."},{"no":6,"text":"It can float like a boat, yet people walk and live on it as they do on land."},{"no":7,"text":"Solar panels on the roofs and small wind turbines produce most of its energy."},{"no":8,"text":"Rain is collected, cleaned, and used again, so water is not wasted."},{"no":9,"text":"Some floating farms grow vegetables, and fish are raised in cages below."},{"no":10,"text":"In the Netherlands, houses are already floating on a lake near Amsterdam."},{"no":11,"text":"If sea levels rise, the houses rise with the water instead of being flooded."},{"no":12,"text":"Supporters say these cities can help people survive climate change."},{"no":13,"text":"However, critics point out that building on water is very expensive."},{"no":14,"text":"Storms are also stronger on open water, so the platform must be very safe."},{"no":15,"text":"No one knows if floating cities will be our future."},{"no":16,"text":"But for countries that have little land, they may be a practical answer."}],"listenStarts":[4.55,7.97,12.91,18.11,23.23,27.5,32.14,36.77,42.6,47.62,52.21,56.47,60.2,65.01,70.43,73.78],"listenLens":[2.92,4.44,4.7,4.62,3.77,4.14,4.13,5.33,4.52,4.09,3.76,3.23,4.31,4.92,2.85,3.96],"repeatTimes":[[2.24,2.92],[8.16,4.44],[15.6,4.7],[23.3,4.62],[30.92,3.77],[37.69,4.14],[44.83,4.13],[51.96,5.33],[60.29,4.52],[67.81,4.09],[74.9,3.76],[81.66,3.23],[87.89,4.31],[95.2,4.92],[103.12,2.85],[108.97,3.96]],"L":78.24,"R":115.93,"A":195.17,"files":{"listen":"audio/u12_listen.mp3","repeat":"audio/u12_repeat.mp3","all":"audio/u12.mp3"},"durs":{"listen":"1:18","repeat":"1:56","all":"3:15"}}]};
+const UNITS = DATA.units;
+const audio = new Audio();
+audio.preload = "metadata";
+const LABEL = {listen:"Listen · 듣기", repeat:"Repeat · 따라 읽기", all:"All · 전체 듣기"};
+let cur = 1, mode = "listen", lines = [];
+
+const $ = id => document.getElementById(id);
+const unit = n => UNITS.find(u => u.n === n) || UNITS[0];
+const fmt = s => { s = Math.max(0, Math.round(s||0)); const m = Math.floor(s/60); return m + ":" + String(s%60).padStart(2,"0"); };
+
+function unitFromHash(){
+  const q = new URLSearchParams(location.search).get("u") || (location.hash||"").replace("#u=","");
+  const n = parseInt(q, 10);
+  if (n >= 1 && n <= 12) return n;
+  const saved = parseInt(localStorage.getItem("sr41_u") || "0", 10);
+  return (saved >= 1 && saved <= 12) ? saved : 1;
+}
+
+function drawUnits(){
+  $("units").innerHTML = UNITS.map(u =>
+    `<button data-n="${u.n}" class="${u.n===cur?"on":""}" aria-label="Unit ${u.n}">U${u.n}</button>`).join("");
+  $("units").querySelectorAll("button").forEach(b =>
+    b.onclick = () => { select(parseInt(b.dataset.n,10), true); });
+}
+
+function select(n, keepPlaying){
+  if (keepPlaying === undefined) keepPlaying = true;
+  cur = n;
+  localStorage.setItem("sr41_u", String(n));
+  const u = unit(n);
+  history.replaceState(null, "", "?u=" + n);
+  drawUnits();
+  $("units").querySelector(`button[data-n="${n}"]`)?.scrollIntoView({inline:"center", block:"nearest"});
+  $("chips").innerHTML =
+    `<span class="chip g ${u.genre==="Nonfiction"?"nf":""}">${u.genre} ${u.genreKo}</span>` +
+    `<span class="chip">${u.phonics}</span>` +
+    `<span class="chip">${u.words} words · AR ${u.ar}</span>`;
+  $("utitle").textContent = u.title;
+  $("umeta").textContent = `Unit ${u.n} · Track 7-${u.n} · ${u.topic}`;
+  $("prev").disabled = n <= 1; $("next").disabled = n >= 12;
+  buildText();
+  setMode(mode, keepPlaying);
+}
+
+function buildText(){
+  const u = unit(cur);
+  const linesHost = $("lines");
+  linesHost.innerHTML = "";
+  lines = [];
+  $("panelTitle").textContent = mode === "repeat" ? "Repeat — 문장마다 따라 읽기(3초 정지)" : "지문 — 문장을 누르면 그 문장부터";
+  u.sentences.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "line";
+    d.innerHTML = `<div class="no">${s.no}</div><div class="txt">${s.text}</div>`;
+    d.onclick = () => seekToLine(i);
+    linesHost.appendChild(d);
+    lines.push(d);
+  });
+}
+
+function setMode(m, keepPlaying){
+  mode = m;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const u = unit(cur);
+  const src = u.files[m];
+  const wasPlaying = keepPlaying !== false && !audio.paused;
+  const t = 0;
+  audio.src = src;
+  audio.playbackRate = speed;
+  $("nowTitle").textContent = "Track 7-" + u.n + " · " + LABEL[m];
+  $("nowSub").textContent = u.title + " · " + u.durs[m];
+  $("tDur").textContent = u.durs[m];
+  if (wasPlaying) audio.play().catch(()=>{});
+  buildText();
+  highlight(-1);
+}
+
+function highlight(i){
+  lines.forEach((d, k) => d.classList.toggle("hi", k === i));
+  if (i >= 0 && lines[i]) {
+    const r = lines[i].getBoundingClientRect();
+    if (r.top < 150 || r.bottom > innerHeight - 130) lines[i].scrollIntoView({block:"center", behavior:"smooth"});
+  }
+}
+
+function seekToLine(i){
+  const u = unit(cur);
+  let sec = null;
+  if (mode === "listen") sec = u.listenStarts[i];
+  else if (mode === "repeat") sec = u.repeatTimes[i] ? u.repeatTimes[i][0] : null;
+  else if (mode === "all"){
+    if (i < u.sentences.length) sec = u.listenStarts[i];
+  }
+  if (sec == null) return;
+  audio.currentTime = sec;
+  audio.play().catch(()=>{});
+}
+
+let speed = 1.0;
+const speeds = [1.0, 0.8, 1.2, 0.6];
+$("speed").onclick = () => {
+  speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+  audio.playbackRate = speed;
+  $("speed").textContent = speed.toFixed(1) + "×";
+};
+
+$("play").onclick = () => {
+  if (!audio.src) { setMode(mode, false); }
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/></svg>';
+audio.onplay = () => { $("play").innerHTML = ICON_PAUSE; $("play").setAttribute("aria-label","일시정지"); };
+audio.onpause = () => { $("play").innerHTML = ICON_PLAY; $("play").setAttribute("aria-label","재생"); };
+audio.onended = () => { $("play").innerHTML = ICON_PLAY; highlight(-1); };
+
+$("seek").oninput = e => {
+  if (!audio.duration) return;
+  audio.currentTime = (e.target.value / 1000) * audio.duration;
+};
+
+let raf = 0;
+audio.ontimeupdate = () => {
+  const t = audio.currentTime, d = audio.duration || unit(cur).durSec || 0;
+  if (d) $("seek").value = Math.min(1000, (t / d) * 1000);
+  $("tCur").textContent = fmt(t);
+  const u = unit(cur);
+  let idx = -1;
+  if (mode === "listen" || mode === "all"){
+    const base = mode === "all" ? 0 : 0;
+    const starts = u.listenStarts, lens = u.listenLens;
+    for (let i = 0; i < starts.length; i++){
+      const s = starts[i] + base, e = s + lens[i] + 0.7;
+      if (t >= s - 0.15 && t < e) { idx = i; break; }
+      if (t < s) break;
+    }
+  } else if (mode === "repeat"){
+    for (let i = 0; i < u.repeatTimes.length; i++){
+      const [s, len] = u.repeatTimes[i];
+      if (t >= s - 0.15 && t < s + len + 0.6) { idx = i; break; }
+      if (t < s) break;
+    }
+  }
+  if (idx !== lastIdx){ highlight(idx); lastIdx = idx; }
+};
+let lastIdx = -2;
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+$("prev").onclick = () => { if (cur > 1) select(cur - 1, true); };
+$("next").onclick = () => { if (cur < 12) select(cur + 1, true); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < 12) select(cur + 1);
+  if (e.key === "ArrowLeft" && cur > 1) select(cur - 1);
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+
+cur = unitFromHash();
+$("bookBadge").textContent = "4-1";
+select(cur, false);
+setMode("listen", false);
+</script>
+</body>
+</html>
