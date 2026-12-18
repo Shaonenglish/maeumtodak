@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샤온 리딩 4-3 · 원어민 음성</title>
+<meta name="description" content="『샤온 리딩 4-3』 유닛별 원어민 음성 — Listen · Listen &amp; Repeat">
+<meta name="theme-color" content="#ff6b6b">
+<style>
+:root{
+  --coral:#c9922e; --sun:#ffd93d; --mint:#35c5b0; --sky:#4d96ff; --grape:#a66cff;
+  --ink:#22304a; --ink2:#5b6b86; --paper:#fffaf2; --line:#e9e2d6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.5;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+.top{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.top .mark{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.top .mark small{display:block;font-weight:600;font-size:11px;color:var(--ink2);letter-spacing:0}
+.top .badge{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--coral);
+  padding:5px 10px;border-radius:999px;white-space:nowrap}
+.units{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 6px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.units button{
+  flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:2px solid #fff;background:#fff;
+  font:700 15px/1 inherit;color:var(--ink2);box-shadow:0 2px 6px rgba(34,48,74,.08);cursor:pointer;
+}
+.units button.on{background:var(--coral);color:#fff;border-color:#f0dcae;box-shadow:0 4px 12px rgba(201,146,46,.35)}
+main{padding:6px 16px 0;max-width:680px;margin:0 auto}
+.hero{margin:8px 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.chip.g{background:#eaf6ff;border-color:#cfe8ff;color:#1f6fd0}
+.chip.g.nf{background:#eafaf5;border-color:#cbf0e6;color:#0e8a76}
+h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.5px}
+.meta{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.tabs button{
+  border:none;border-radius:14px;background:#fff;padding:10px 4px;font:700 12px/1.25 inherit;color:var(--ink2);
+  box-shadow:0 2px 6px rgba(34,48,74,.07);cursor:pointer;
+}
+.tabs button b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.tabs button.on{background:linear-gradient(180deg,#fff2f2,#ffe3e3);outline:2px solid var(--coral);color:#a03c3c}
+.tabs button.on b{color:#8a6414}
+.panel{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(34,48,74,.07);margin-bottom:14px}
+.panel h2{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--ink2);font-weight:800}
+.line{display:flex;gap:10px;padding:9px 10px;border-radius:12px;font-size:16.5px;line-height:1.45;cursor:pointer;transition:background .15s}
+.line .no{flex:0 0 22px;height:22px;border-radius:8px;background:#f2eee6;color:#8b7d66;
+  font:700 11px/22px inherit;text-align:center;margin-top:2px}
+.line.hi{background:#fff4d6}
+.line.hi .no{background:var(--sun);color:#6b4e00}
+.line.chant{font-size:16px;font-weight:600}
+.line.chant em{font-style:normal;color:#c94141}
+.line .txt{padding-top:1px}
+.hintbar{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);background:#f7f4ee;border-radius:12px;padding:10px 12px}
+.hintbar b{color:var(--ink)}
+.playbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 18px rgba(34,48,74,.08);
+}
+.pbrow{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto}
+.play{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#e0b45a,#b8862a);color:#fff;font-size:22px;line-height:1;
+  box-shadow:0 6px 16px rgba(185,134,42,.4);display:grid;place-items:center;
+}
+.play:active{transform:scale(.96)}
+.who{min-width:0;flex:1}
+.who .t1{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .t2{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.seekwrap{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.time{font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink2);width:34px;text-align:center}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--coral);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);margin-top:-6px}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#eee6da}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--coral)}
+.speed{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font:700 11px inherit;color:var(--ink2);cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:2px 0 16px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:700 12.5px inherit;color:var(--ink2);cursor:pointer}
+.nav button:disabled{opacity:.4}
+footer{padding:6px 16px 22px;text-align:center;font-size:11px;color:#a2947c;line-height:1.7}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14181f;--ink:#eaeef6;--ink2:#9fadc4;--line:#2a3140}
+  body{background:var(--paper)} .top{background:#181d26} .panel,.tabs button,.units button,.nav button,.speed{background:#1d2330}
+  .line .no{background:#2b3240;color:#9fadc4} .hintbar{background:#1d2330} .playbar{background:rgba(20,24,31,.97)}
+  input[type=range]::-webkit-slider-runnable-track{background:#2b3240}
+  .line.hi{background:#3a3320} .tabs button.on{background:linear-gradient(180deg,#3a2426,#2e1d1f)}
+  .chip{background:#1d2330}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">도서출판 마음토닥<small>샤온 리딩 Shaon Reading · Level 4</small></div>
+  <div class="badge" id="bookBadge">4-3</div>
+</div>
+
+<div class="units" id="units" aria-label="유닛 선택"></div>
+
+<main>
+  <section class="hero">
+    <div class="chips" id="chips"></div>
+    <h1 id="utitle">—</h1>
+    <p class="meta" id="umeta"></p>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button data-m="listen"><b>Listen</b>듣기</button>
+    <button data-m="repeat"><b>Repeat</b>따라 읽기</button>
+    <button data-m="all"><b>All</b>전체</button>
+  </div>
+
+  <section class="panel" id="textPanel">
+    <h2 id="panelTitle">지문</h2>
+    <div id="lines"></div>
+  </section>
+
+  <section class="panel">
+    <div class="hintbar"><span>💡</span><div id="hint"><b>3번 읽기</b> — ① QR로 듣고 ② 문장마다 따라 읽고 ③ 마지막엔 혼자 소리 내어 읽어요. 문장을 누르면 그 문장부터 들려요.</div></div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">← 이전 유닛</button>
+    <button id="next">다음 유닛 →</button>
+  </div>
+</main>
+
+<div class="playbar">
+  <div class="pbrow">
+    <button class="play" id="play" aria-label="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button>
+    <div class="who">
+      <div class="t1" id="nowTitle">Listen · Unit 1</div>
+      <div class="t2" id="nowSub">The Weekend Camp</div>
+    </div>
+    <button class="speed" id="speed">1.0×</button>
+  </div>
+  <div class="seekwrap">
+    <span class="time" id="tCur">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+    <span class="time" id="tDur">0:00</span>
+  </div>
+</div>
+
+<footer>
+  『샤온 리딩 4-3 — 필자의 의도와 관점을 읽는다』 · 김은영 (Clara Kim) · 도서출판 마음토닥<br>
+  원어민 음성 수록 · 유닛 12 · 핵심 어휘 72 · Track 7-1 ~ 7-12
+</footer>
+
+<script>
+const DATA = {"units":[{"n":1,"title":"The Debate Final","genre":"Story","genreKo":"이야기","topic":"토론 · 관점과 존중","phonics":"Collocation · state / defend / win","words":205,"ar":"4.8","sentences":[{"no":1,"text":"The final round of our school debate asked: should our town cut down the old trees on Center Street for a parking lot?"},{"no":2,"text":"Our team argued for the trees; the other argued for the parking lot."},{"no":3,"text":"In a debate, the first job is to state your claim clearly."},{"no":4,"text":"Our claim was simple: trees are worth more than fifty parking spaces."},{"no":5,"text":"The other speaker, Hana, claimed the town needs parking for small shops."},{"no":6,"text":"Then came the counterargument — the part we feared most."},{"no":7,"text":"Hana said our plan to 'protect nature' would close family businesses."},{"no":8,"text":"For a moment, the crowd turned toward her."},{"no":9,"text":"I took a breath and gave our rebuttal: shops mattered, but a study showed shoppers visit more when a street is pleasant."},{"no":10,"text":"I also pointed out that a parking lot would make the street hotter."},{"no":11,"text":"In the end, the judges gave the win to our team — but the best part was not the outcome."},{"no":12,"text":"After the bell, Hana shook my hand. 'You persuaded me to respect the trees,' she said."},{"no":13,"text":"'And you persuaded me that shops need help,' I said."},{"no":14,"text":"A good debate does not destroy the other side. It makes both opinions stronger and teaches respect for the person you disagree with."}],"listenStarts":[4.46,11.63,15.93,19.94,24.67,29.62,33.57,38.8,41.89,49.29,53.07,58.96,65.15,68.62],"listenLens":[6.67,3.8,3.51,4.23,4.45,3.45,4.73,2.59,6.9,3.28,5.39,5.69,2.97,7.7],"repeatTimes":[[2.29,6.67],[11.96,3.8],[18.76,3.51],[25.27,4.23],[32.5,4.45],[39.95,3.45],[46.4,4.73],[54.13,2.59],[59.72,6.9],[69.62,3.28],[75.9,5.39],[84.29,5.69],[92.98,2.97],[98.95,7.7]],"L":76.82,"R":109.65,"A":187.47,"files":{"listen":"audio/u01_listen.mp3","repeat":"audio/u01_repeat.mp3","all":"audio/u01.mp3"},"durs":{"listen":"1:17","repeat":"1:50","all":"3:07"}},{"n":2,"title":"The Truth About Multitasking","genre":"Nonfiction","genreKo":"논픽션","topic":"뇌 · 집중 · 연구","phonics":"Collocation · switch / lose / pay","words":201,"ar":"4.9","sentences":[{"no":1,"text":"Many people believe they are good at doing two or three things at once."},{"no":2,"text":"They check messages while studying and watch videos while doing homework."},{"no":3,"text":"Yet a growing body of research tells a different story."},{"no":4,"text":"When you think you are multitasking, your brain is not doing two tasks at once."},{"no":5,"text":"Instead, it switches quickly from one task to the other."},{"no":6,"text":"Each switch takes only a few seconds."},{"no":7,"text":"But do it dozens of times, and those seconds turn into minutes; your efficiency drops."},{"no":8,"text":"People who switch often make more mistakes and remember less of what they read."},{"no":9,"text":"Worse, the brain does not switch cleanly. Part of your attention stays on the first task while you try to focus on the second."},{"no":10,"text":"This is attention residue: a message can ruin your concentration for minutes."},{"no":11,"text":"Another problem is distraction. A phone buzz pulls your focus away."},{"no":12,"text":"Students who put their phones in another room study faster and feel less tired."},{"no":13,"text":"None of this means technology is bad. It means we should choose one task when the work is hard."},{"no":14,"text":"When you really must pay attention, do one thing, finish it, and then move on."},{"no":15,"text":"Your brain will thank you — and your grades will, too."}],"listenStarts":[5.32,10.0,14.43,18.12,22.76,26.74,29.64,35.63,40.88,49.05,54.02,58.36,63.95,69.85,75.27],"listenLens":[4.18,3.93,3.19,4.14,3.48,2.4,5.49,4.75,7.67,4.47,3.84,5.09,5.4,4.92,2.77],"repeatTimes":[[1.82,4.18],[9.0,3.93],[15.93,3.19],[22.12,4.14],[29.26,3.48],[35.74,2.4],[41.14,5.49],[49.63,4.75],[57.38,7.67],[68.05,4.47],[75.52,3.84],[82.36,5.09],[90.45,5.4],[98.85,4.92],[106.77,2.77]],"L":78.54,"R":112.54,"A":192.08,"files":{"listen":"audio/u02_listen.mp3","repeat":"audio/u02_repeat.mp3","all":"audio/u02.mp3"},"durs":{"listen":"1:19","repeat":"1:53","all":"3:12"}},{"n":3,"title":"The New Kid's Podcast","genre":"Story","genreKo":"이야기","topic":"미디어 · 편집과 편향","phonics":"Collocation · record / edit / share","words":210,"ar":"4.9","sentences":[{"no":1,"text":"When Jae moved to our school, he did not join the soccer team."},{"no":2,"text":"Instead, he started a podcast called 'Two Minutes at Northside.'"},{"no":3,"text":"Every Friday, he recorded one interview and broadcast it on the school website."},{"no":4,"text":"At first, nobody listened. Then he interviewed our new cook."},{"no":5,"text":"That episode got two hundred plays, and everyone wanted to be on his show."},{"no":6,"text":"I asked him to record an episode about the upcoming school election."},{"no":7,"text":"He interviewed the two candidates, but he cut most of Candidate A's answers."},{"no":8,"text":"He kept only her nervous pause, and he played it three times with a funny sound."},{"no":9,"text":"The episode was hilarious — and totally unfair."},{"no":10,"text":"On Monday, Candidate A's friends complained to the principal."},{"no":11,"text":"Jae sat with his headphones and did not know what to say."},{"no":12,"text":"'It's just editing,' he said. 'Everyone edits.'"},{"no":13,"text":"Our teacher sat beside him. 'Yes, everyone edits. That is why editing is power.'"},{"no":14,"text":"She told Jae that choosing what to cut or keep creates bias, and every audience deserves a fair perspective."},{"no":15,"text":"On Friday, Jae broadcast a new episode: he said he had made a mistake, then played the full interview with both candidates."},{"no":16,"text":"After the show, he showed me a note: 'A microphone is not a judge.'"}],"listenStarts":[4.55,8.57,13.0,17.93,22.27,26.72,30.59,35.42,41.05,44.98,48.78,52.54,56.44,62.51,69.65,77.22],"listenLens":[3.52,3.93,4.43,3.84,3.95,3.37,4.33,5.13,3.43,3.3,3.26,3.4,5.57,6.64,7.07,4.82],"repeatTimes":[[2.21,3.52],[8.73,3.93],[15.66,4.43],[23.09,3.84],[29.93,3.95],[36.88,3.37],[43.25,4.33],[50.58,5.13],[58.71,3.43],[65.14,3.3],[71.44,3.26],[77.7,3.4],[84.1,5.57],[92.67,6.64],[102.31,7.07],[112.38,4.82]],"L":82.54,"R":120.2,"A":203.74,"files":{"listen":"audio/u03_listen.mp3","repeat":"audio/u03_repeat.mp3","all":"audio/u03.mp3"},"durs":{"listen":"1:23","repeat":"2:00","all":"3:24"}},{"n":4,"title":"Who Wrote the First News?","genre":"Nonfiction","genreKo":"논픽션","topic":"저널리즘 · 역사","phonics":"Collocation · write / check / spread","words":209,"ar":"5.0","sentences":[{"no":1,"text":"Long before newspapers, people needed news: which road was safe, which ship had arrived, which king had died."},{"no":2,"text":"In ancient Rome, a daily notice called the Acta Diurna was carved on a wall."},{"no":3,"text":"For centuries, news traveled by mouth — from traders, travelers, and soldiers."},{"no":4,"text":"In the 1440s, Gutenberg made printing with movable metal type practical."},{"no":5,"text":"Suddenly, a story could be copied hundreds of times and spread faster than a person could walk."},{"no":6,"text":"The first weekly newspapers appeared in Europe in the early 1600s."},{"no":7,"text":"At that time, 'news' often meant messages from foreign cities, and accuracy was not always a goal."},{"no":8,"text":"Early reporters were happy to print rumors, because rumors sold."},{"no":9,"text":"By the 1700s, some editors began to insist: every important report should name its source."},{"no":10,"text":"Later, journalists added another rule: verify the facts with at least two independent sources."},{"no":11,"text":"These rules created the modern idea of news as something we can check, not just something we hear."},{"no":12,"text":"Today, anyone with a phone can report and spread news in seconds."},{"no":13,"text":"That is powerful, but it also means that readers, more than ever, must ask: who wrote this, and how do they know?"},{"no":14,"text":"Gutenberg's press made news fast. The question of truth has always been slower — and still ours to answer."}],"listenStarts":[5.25,12.58,18.67,24.01,29.18,35.3,39.71,46.35,50.95,57.93,63.89,70.19,74.47,82.67],"listenLens":[6.83,5.59,4.84,4.67,5.62,3.91,6.14,4.1,6.48,5.46,5.8,3.78,7.7,6.68],"repeatTimes":[[2.12,6.83],[11.95,5.59],[20.54,4.84],[28.38,4.67],[36.05,5.62],[44.67,3.91],[51.58,6.14],[60.72,4.1],[67.82,6.48],[77.3,5.46],[85.76,5.8],[94.56,3.78],[101.34,7.7],[112.04,6.68]],"L":89.85,"R":121.72,"A":212.57,"files":{"listen":"audio/u04_listen.mp3","repeat":"audio/u04_repeat.mp3","all":"audio/u04.mp3"},"durs":{"listen":"1:30","repeat":"2:02","all":"3:33"}},{"n":5,"title":"The Painting in the Attic","genre":"Story","genreKo":"이야기","topic":"미술품 · 진위와 가치","phonics":"Collocation · check / prove / hang","words":208,"ar":"5.0","sentences":[{"no":1,"text":"Every summer, I cleaned my aunt's attic and found something strange."},{"no":2,"text":"Last year, under a heavy blanket, I found a small oil painting."},{"no":3,"text":"It showed a harbor at sunset, signed in a corner with a name I could not read."},{"no":4,"text":"My aunt shrugged. 'It was my grandfather's, from a market, for nothing.'"},{"no":5,"text":"I took a photo and sent it to my art teacher."},{"no":6,"text":"She studied it for a week. 'It might be genuine,' she said. 'Or a copy.'"},{"no":7,"text":"The expert came on a Tuesday. She looked at the brush strokes and the back of the frame."},{"no":8,"text":"'The style is right for the period,' she said. 'But the signature is too clean; I doubt it is genuine.'"},{"no":9,"text":"My aunt was disappointed, but the expert was not finished."},{"no":10,"text":"'Even if it is a copy, it is a hundred years old, and someone loved this harbor enough to paint it.'"},{"no":11,"text":"She offered to restore it — cleaning the surface and fixing a small crack."},{"no":12,"text":"Two months later, the painting hung in her living room, brighter than before."},{"no":13,"text":"It did not prove anything about the past — and did not need to."},{"no":14,"text":"Sometimes a picture is valuable not because of a signature, but because of who kept it."}],"listenStarts":[5.09,10.11,15.1,20.13,24.44,27.22,32.31,37.19,44.33,48.35,54.29,59.05,63.51,67.67],"listenLens":[4.52,4.49,4.53,3.81,2.28,4.59,4.38,6.64,3.52,5.44,4.26,3.96,3.66,4.6],"repeatTimes":[[2.18,4.52],[9.7,4.49],[17.19,4.53],[24.72,3.81],[31.53,2.28],[36.81,4.59],[44.4,4.38],[51.78,6.64],[61.42,3.52],[67.94,5.44],[76.38,4.26],[83.64,3.96],[90.6,3.66],[97.26,4.6]],"L":72.77,"R":104.86,"A":178.63,"files":{"listen":"audio/u05_listen.mp3","repeat":"audio/u05_repeat.mp3","all":"audio/u05.mp3"},"durs":{"listen":"1:13","repeat":"1:45","all":"2:59"}},{"n":6,"title":"The Power of a Headline","genre":"Nonfiction","genreKo":"논픽션","topic":"미디어 · 제목과 편향","phonics":"Collocation · read / catch / shape","words":210,"ar":"5.1","sentences":[{"no":1,"text":"Two newspapers reported the same event last Tuesday: the city decided to build a new bridge."},{"no":2,"text":"Newspaper A's headline read: 'City Finally Fixes the Broken Bridge Problem.'"},{"no":3,"text":"Newspaper B's headline read: 'City Spends Millions on Another Bridge While Schools Wait.'"},{"no":4,"text":"Same decision. Same facts. Yet after reading, you would feel two different things."},{"no":5,"text":"That is the power of a headline."},{"no":6,"text":"A headline is short by design: usually fewer than ten words."},{"no":7,"text":"Because it is short, it cannot include every detail, so it must choose which part to emphasize."},{"no":8,"text":"This choice is called framing, and it creates a silent bias in the reader."},{"no":9,"text":"Like a photo frame, it decides what you see and what stays outside."},{"no":10,"text":"Many headlines are also written to catch your attention and earn a click."},{"no":11,"text":"Words like 'finally,' 'another,' and 'wait' are small, but they carry strong emotion."},{"no":12,"text":"Researchers say headlines with emotional words get shared far more often than neutral ones."},{"no":13,"text":"This does not mean every editor is trying to lie. Most just want a reader to stop and read."},{"no":14,"text":"Still, as readers, we need a habit: ask what feeling the headline creates, and read the article before you share it."},{"no":15,"text":"A good reader sees the frame — and then looks outside it."}],"listenStarts":[4.77,10.76,16.04,21.79,27.79,30.34,34.51,40.29,44.86,49.46,54.18,59.85,65.6,71.45,78.9],"listenLens":[5.49,4.78,5.25,5.5,2.05,3.67,5.28,4.07,4.1,4.22,5.17,5.25,5.35,6.95,3.6],"repeatTimes":[[2.31,5.49],[10.8,4.78],[18.58,5.25],[26.83,5.5],[35.33,2.05],[40.38,3.67],[47.05,5.28],[55.33,4.07],[62.4,4.1],[69.5,4.22],[76.72,5.17],[84.89,5.25],[93.14,5.35],[101.49,6.95],[111.44,3.6]],"L":83.0,"R":118.04,"A":202.04,"files":{"listen":"audio/u06_listen.mp3","repeat":"audio/u06_repeat.mp3","all":"audio/u06.mp3"},"durs":{"listen":"1:23","repeat":"1:58","all":"3:22"}},{"n":7,"title":"The Coach's Choice","genre":"Story","genreKo":"이야기","topic":"스포츠 · 공정성과 결정","phonics":"Collocation · make / sit / score","words":204,"ar":"5.0","sentences":[{"no":1,"text":"With two minutes left in the final game, our team was ahead by one point."},{"no":2,"text":"Our best player, Min, had scored twelve points, but he had also broken a rule twice."},{"no":3,"text":"In our league, any player with three warnings must leave the game."},{"no":4,"text":"Min had only two warnings — but I saw what the referee did not."},{"no":5,"text":"He had pulled the other team's shirt, and I was sure it was his third."},{"no":6,"text":"I looked at our coach, Mr. Lee. He had seen it too."},{"no":7,"text":"If he said nothing, we would win. Nobody would know."},{"no":8,"text":"He called the referee over and told him about the warning."},{"no":9,"text":"The referee agreed, and Min had to sit on the bench for the rest of the game."},{"no":10,"text":"We lost by four points."},{"no":11,"text":"In the locker room, nobody spoke. Then Min stood up. 'Coach, you made the right decision,' he said quietly."},{"no":12,"text":"'I am angry, but I know you were right.'"},{"no":13,"text":"Mr. Lee nodded slowly. 'Fairness is easy when everyone is watching,' he said. 'It costs the most when you are the one who loses.'"},{"no":14,"text":"The next season, when we won the league, nobody remembered the score of that lost game."},{"no":15,"text":"But everyone remembered our coach's decision."}],"listenStarts":[4.76,9.68,16.08,20.3,25.16,29.35,33.11,36.86,40.34,45.39,47.68,55.49,58.54,67.68,72.82],"listenLens":[4.42,5.9,3.72,4.36,3.69,3.26,3.25,2.98,4.55,1.79,7.31,2.55,8.64,4.64,2.75],"repeatTimes":[[2.41,4.42],[9.83,5.9],[18.73,3.72],[25.45,4.36],[32.81,3.69],[39.5,3.26],[45.76,3.25],[52.01,2.98],[57.99,4.55],[65.54,1.79],[70.33,7.31],[80.64,2.55],[86.19,8.64],[97.83,4.64],[105.47,2.75]],"L":76.07,"R":111.22,"A":188.29,"files":{"listen":"audio/u07_listen.mp3","repeat":"audio/u07_repeat.mp3","all":"audio/u07.mp3"},"durs":{"listen":"1:16","repeat":"1:51","all":"3:08"}},{"n":8,"title":"Fast Fashion and the True Cost","genre":"Nonfiction","genreKo":"논픽션","topic":"의류 산업 · 소비와 윤리","phonics":"Collocation · follow / produce / throw away","words":209,"ar":"5.1","sentences":[{"no":1,"text":"Have you ever bought a shirt, worn it twice, and forgotten it in your closet?"},{"no":2,"text":"If so, you are part of the 'fast fashion' story."},{"no":3,"text":"Fast fashion means cheap clothes that are made quickly to follow the newest trends."},{"no":4,"text":"A new style appears online, and within two weeks, factories produce thousands of copies."},{"no":5,"text":"Because prices are low, buyers see clothing as something they can throw away."},{"no":6,"text":"The average person buys about sixty percent more clothes than fifteen years ago and keeps each piece half as long."},{"no":7,"text":"Every year, millions of tons of clothes end up as waste, much of it in poorer countries."},{"no":8,"text":"Making clothes also uses huge amounts of water and produces carbon dioxide."},{"no":9,"text":"Natural cotton needs water; cheap synthetics come from oil and take centuries to break down."},{"no":10,"text":"And behind every low price is some kind of labor — often a worker who is paid very little."},{"no":11,"text":"None of this means fashion is a crime. People have always enjoyed new clothes."},{"no":12,"text":"But more shoppers are changing their demand. They look for durable clothes, repair what they own, and buy second-hand."},{"no":13,"text":"Some companies are responding, making stronger fabric and explaining where their clothes come from."},{"no":14,"text":"The next time a trend calls you, ask: what does it really cost?"}],"listenStarts":[5.42,10.14,13.42,18.32,24.11,29.13,36.86,42.57,48.71,55.19,61.4,66.45,72.85,78.46],"listenLens":[4.22,2.78,4.4,5.29,4.52,7.23,5.21,5.64,5.98,5.71,4.55,5.9,5.11,4.26],"repeatTimes":[[1.83,4.22],[9.05,2.78],[14.83,4.4],[22.23,5.29],[30.52,4.52],[38.04,7.23],[48.27,5.21],[56.48,5.64],[65.12,5.98],[74.1,5.71],[82.81,4.55],[90.36,5.9],[99.26,5.11],[107.37,4.26]],"L":83.22,"R":114.63,"A":198.85,"files":{"listen":"audio/u08_listen.mp3","repeat":"audio/u08_repeat.mp3","all":"audio/u08.mp3"},"durs":{"listen":"1:23","repeat":"1:55","all":"3:19"}},{"n":9,"title":"The Speech I Didn't Give","genre":"Story","genreKo":"이야기","topic":"발표 · 두려움과 용기","phonics":"Collocation · give / stand / take","words":210,"ar":"5.2","sentences":[{"no":1,"text":"I had written my speech three times and practiced it in front of my mirror seventeen times."},{"no":2,"text":"Every rehearsal went perfectly — until the real day."},{"no":3,"text":"On presentation day, I walked to the podium and looked at three hundred faces."},{"no":4,"text":"My hands began to tremble, and my notes turned into gray lines."},{"no":5,"text":"I opened my mouth: 'Thank you for coming to my... to my...'"},{"no":6,"text":"Nothing else came out."},{"no":7,"text":"The hall was silent. I wanted to run."},{"no":8,"text":"Then a voice inside my head said: 'Be honest.' It was the title of my speech — and I was not honest at all."},{"no":9,"text":"So I put the notes down and said the truth."},{"no":10,"text":"'I'm sorry. I am nervous. But I wrote this speech because I believe it.'"},{"no":11,"text":"I told the audience about my father's bookstore and why our town needs places to read."},{"no":12,"text":"I forgot my clever lines, and my voice shook — but I meant every word."},{"no":13,"text":"When I finished, there was silence. Then the applause began, slow, then loud."},{"no":14,"text":"I did not know if I had won the contest."},{"no":15,"text":"I did know that I had found the courage I needed."},{"no":16,"text":"Sometimes the best speech is not the one you memorized; it is the one you are brave enough to tell honestly."}],"listenStarts":[5.24,11.14,14.96,19.81,24.31,29.02,30.75,34.04,41.4,44.74,50.66,55.9,61.68,69.52,72.19,75.56],"listenLens":[5.4,3.32,4.35,4.0,4.21,1.23,2.79,6.86,2.84,5.42,4.74,5.28,7.34,2.17,2.87,6.24],"repeatTimes":[[2.1,5.4],[10.5,3.32],[16.82,4.35],[24.17,4.0],[31.17,4.21],[38.38,1.23],[42.61,2.79],[48.4,6.86],[58.26,2.84],[64.1,5.42],[72.52,4.74],[80.26,5.28],[88.54,7.34],[98.88,2.17],[104.05,2.87],[109.92,6.24]],"L":82.3,"R":119.16,"A":202.46,"files":{"listen":"audio/u09_listen.mp3","repeat":"audio/u09_repeat.mp3","all":"audio/u09.mp3"},"durs":{"listen":"1:22","repeat":"1:59","all":"3:22"}},{"n":10,"title":"Should We Bring Back Extinct Animals?","genre":"Nonfiction","genreKo":"논픽션","topic":"유전공학 · 찬반","phonics":"Collocation · bring back / weigh / change","words":207,"ar":"5.2","sentences":[{"no":1,"text":"In 2023, scientists announced a project to bring back the dodo, a bird that disappeared in the 1600s."},{"no":2,"text":"Several teams are working to revive extinct species with gene technology."},{"no":3,"text":"The idea is simple. First, find the genes that made an extinct animal what it was."},{"no":4,"text":"Then use those genes to change the DNA of a living relative."},{"no":5,"text":"The result would not be a perfect copy, but close enough to survive in the wild."},{"no":6,"text":"Supporters say this is more than an adventure."},{"no":7,"text":"Reviving a species can restore balance to an ecosystem."},{"no":8,"text":"A lost animal may have been a key seed spreader or top predator."},{"no":9,"text":"The project may also help us protect species that are dying out today."},{"no":10,"text":"Critics, however, point to the risks."},{"no":11,"text":"The money spent on one extinct animal could save many living ones."},{"no":12,"text":"If a cloned animal is released, its new home may have changed too much."},{"no":13,"text":"What if the ecosystem can no longer support it — or it hurts animals living there now?"},{"no":14,"text":"In any case, a new species would still face disease, habitat loss, and climate crisis."},{"no":15,"text":"Most scientists agree: bringing extinct animals back is not a way to undo the past."},{"no":16,"text":"It is a choice we must weigh carefully — and it belongs to this generation."}],"listenStarts":[5.94,12.93,17.48,23.75,27.8,33.2,36.04,39.9,44.67,49.04,51.97,56.62,61.25,66.68,73.13,78.83],"listenLens":[6.49,4.05,5.77,3.55,4.9,2.34,3.36,4.27,3.87,2.43,4.15,4.13,4.93,5.95,5.2,4.75],"repeatTimes":[[2.03,6.49],[11.52,4.05],[18.57,5.77],[27.34,3.55],[33.89,4.9],[41.79,2.34],[47.13,3.36],[53.49,4.27],[60.76,3.87],[67.63,2.43],[73.06,4.15],[80.21,4.13],[87.34,4.93],[95.27,5.95],[104.22,5.2],[112.42,4.75]],"L":84.08,"R":120.17,"A":205.25,"files":{"listen":"audio/u10_listen.mp3","repeat":"audio/u10_repeat.mp3","all":"audio/u10.mp3"},"durs":{"listen":"1:24","repeat":"2:00","all":"3:25"}},{"n":11,"title":"The Bookstore That Refused to Close","genre":"Story","genreKo":"이야기","topic":"지역 서점 · 공동체","phonics":"Collocation · keep / raise / spread","words":209,"ar":"5.2","sentences":[{"no":1,"text":"When my father opened his bookstore on Third Street twenty years ago, the town had three."},{"no":2,"text":"One closed when the owner retired. Another closed when online shopping became easier."},{"no":3,"text":"My father's shop, the Corner Bookstore, survived — but last winter, the rent doubled."},{"no":4,"text":"'We should close,' I told him. 'The math does not work.'"},{"no":5,"text":"He looked at the shelves and said, 'Let me try one more thing.'"},{"no":6,"text":"He did not make a poster. He wrote a small note on the door: 'We may have to close. Tell us what this shop means to you.'"},{"no":7,"text":"For two days, almost nothing happened."},{"no":8,"text":"Then, on Wednesday, a line of customers waited in the snow."},{"no":9,"text":"They brought old photos, letters, and stories about books they first read here."},{"no":10,"text":"A high school girl wrote: 'I learned to love reading in your shop.'"},{"no":11,"text":"Someone started a campaign to raise money, and other shops joined in."},{"no":12,"text":"By spring, the Corner Bookstore had a new five-year lease; my father had raised more than the rent."},{"no":13,"text":"'It was not the money,' he told me. 'It was the community. People needed to be asked.'"},{"no":14,"text":"A shop does not survive for one owner. It survives because a community decides it belongs to them."}],"listenStarts":[5.51,10.62,16.29,22.57,26.19,30.61,38.49,41.42,45.45,50.6,54.96,59.89,65.79,71.66],"listenLens":[4.61,5.17,5.78,3.12,3.92,7.38,2.43,3.53,4.65,3.86,4.43,5.4,5.37,6.11],"repeatTimes":[[1.77,4.61],[9.38,5.17],[17.55,5.78],[26.33,3.12],[32.45,3.92],[39.37,7.38],[49.75,2.43],[55.18,3.53],[61.71,4.65],[69.36,3.86],[76.22,4.43],[83.65,5.4],[92.05,5.37],[100.42,6.11]],"L":78.27,"R":109.53,"A":188.8,"files":{"listen":"audio/u11_listen.mp3","repeat":"audio/u11_repeat.mp3","all":"audio/u11.mp3"},"durs":{"listen":"1:18","repeat":"1:50","all":"3:09"}},{"n":12,"title":"The Future of Work: Help or Threat?","genre":"Nonfiction","genreKo":"논픽션","topic":"AI · 일자리 · 찬반","phonics":"Collocation · take / learn / adapt to","words":208,"ar":"5.3","sentences":[{"no":1,"text":"Every new machine has made people ask the same question: will it take my job?"},{"no":2,"text":"When power looms appeared in the 1800s, textile workers feared being replaced."},{"no":3,"text":"When computers arrived in the 1980s, clerks asked the same question."},{"no":4,"text":"Now it is artificial intelligence's turn — this time, the 'machine' can write, draw, and answer."},{"no":5,"text":"Some reports say that almost half of today's jobs could be automated in part within twenty years."},{"no":6,"text":"That sounds like a threat, and for some workers it is."},{"no":7,"text":"Jobs that repeat the same steps — sorting, copying, filling forms — are especially at risk."},{"no":8,"text":"Yet the same technology also creates opportunities."},{"no":9,"text":"It can do boring work, help doctors find diseases earlier, and free people for ideas."},{"no":10,"text":"The hardest part is not the technology itself, but the speed of change."},{"no":11,"text":"A worker who loses a job to automation needs a new skill, and learning it takes months."},{"no":12,"text":"Governments and companies can help by training workers and supporting people between jobs."},{"no":13,"text":"For individuals, the most useful habit is to adapt."},{"no":14,"text":"People who keep learning — a new tool, a new language — usually find a place."},{"no":15,"text":"So will AI replace us? In some jobs, perhaps."},{"no":16,"text":"But the future of work will be decided less by machines than by what we learn."}],"listenStarts":[6.69,11.74,16.85,21.66,29.11,35.19,39.26,46.36,50.11,56.64,61.35,67.14,72.38,76.24,81.74,85.85],"listenLens":[4.55,4.61,4.31,6.95,5.58,3.57,6.6,3.25,6.03,4.21,5.29,4.74,3.36,5.0,3.61,4.31],"repeatTimes":[[1.89,4.55],[9.44,4.61],[17.05,4.31],[24.36,6.95],[34.31,5.58],[42.89,3.57],[49.46,6.6],[59.06,3.25],[65.31,6.03],[74.34,4.21],[81.55,5.29],[89.84,4.74],[97.58,3.36],[103.94,5.0],[111.94,3.61],[118.55,4.31]],"L":90.66,"R":125.86,"A":217.52,"files":{"listen":"audio/u12_listen.mp3","repeat":"audio/u12_repeat.mp3","all":"audio/u12.mp3"},"durs":{"listen":"1:31","repeat":"2:06","all":"3:38"}}]};
+const UNITS = DATA.units;
+const audio = new Audio();
+audio.preload = "metadata";
+const LABEL = {listen:"Listen · 듣기", repeat:"Repeat · 따라 읽기", all:"All · 전체 듣기"};
+let cur = 1, mode = "listen", lines = [];
+
+const $ = id => document.getElementById(id);
+const unit = n => UNITS.find(u => u.n === n) || UNITS[0];
+const fmt = s => { s = Math.max(0, Math.round(s||0)); const m = Math.floor(s/60); return m + ":" + String(s%60).padStart(2,"0"); };
+
+function unitFromHash(){
+  const q = new URLSearchParams(location.search).get("u") || (location.hash||"").replace("#u=","");
+  const n = parseInt(q, 10);
+  if (n >= 1 && n <= 12) return n;
+  const saved = parseInt(localStorage.getItem("sr43_u") || "0", 10);
+  return (saved >= 1 && saved <= 12) ? saved : 1;
+}
+
+function drawUnits(){
+  $("units").innerHTML = UNITS.map(u =>
+    `<button data-n="${u.n}" class="${u.n===cur?"on":""}" aria-label="Unit ${u.n}">U${u.n}</button>`).join("");
+  $("units").querySelectorAll("button").forEach(b =>
+    b.onclick = () => { select(parseInt(b.dataset.n,10), true); });
+}
+
+function select(n, keepPlaying){
+  if (keepPlaying === undefined) keepPlaying = true;
+  cur = n;
+  localStorage.setItem("sr43_u", String(n));
+  const u = unit(n);
+  history.replaceState(null, "", "?u=" + n);
+  drawUnits();
+  $("units").querySelector(`button[data-n="${n}"]`)?.scrollIntoView({inline:"center", block:"nearest"});
+  $("chips").innerHTML =
+    `<span class="chip g ${u.genre==="Nonfiction"?"nf":""}">${u.genre} ${u.genreKo}</span>` +
+    `<span class="chip">${u.phonics}</span>` +
+    `<span class="chip">${u.words} words · AR ${u.ar}</span>`;
+  $("utitle").textContent = u.title;
+  $("umeta").textContent = `Unit ${u.n} · Track 7-${u.n} · ${u.topic}`;
+  $("prev").disabled = n <= 1; $("next").disabled = n >= 12;
+  buildText();
+  setMode(mode, keepPlaying);
+}
+
+function buildText(){
+  const u = unit(cur);
+  const linesHost = $("lines");
+  linesHost.innerHTML = "";
+  lines = [];
+  $("panelTitle").textContent = mode === "repeat" ? "Repeat — 문장마다 따라 읽기(3초 정지)" : "지문 — 문장을 누르면 그 문장부터";
+  u.sentences.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "line";
+    d.innerHTML = `<div class="no">${s.no}</div><div class="txt">${s.text}</div>`;
+    d.onclick = () => seekToLine(i);
+    linesHost.appendChild(d);
+    lines.push(d);
+  });
+}
+
+function setMode(m, keepPlaying){
+  mode = m;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const u = unit(cur);
+  const src = u.files[m];
+  const wasPlaying = keepPlaying !== false && !audio.paused;
+  const t = 0;
+  audio.src = src;
+  audio.playbackRate = speed;
+  $("nowTitle").textContent = "Track 7-" + u.n + " · " + LABEL[m];
+  $("nowSub").textContent = u.title + " · " + u.durs[m];
+  $("tDur").textContent = u.durs[m];
+  if (wasPlaying) audio.play().catch(()=>{});
+  buildText();
+  highlight(-1);
+}
+
+function highlight(i){
+  lines.forEach((d, k) => d.classList.toggle("hi", k === i));
+  if (i >= 0 && lines[i]) {
+    const r = lines[i].getBoundingClientRect();
+    if (r.top < 150 || r.bottom > innerHeight - 130) lines[i].scrollIntoView({block:"center", behavior:"smooth"});
+  }
+}
+
+function seekToLine(i){
+  const u = unit(cur);
+  let sec = null;
+  if (mode === "listen") sec = u.listenStarts[i];
+  else if (mode === "repeat") sec = u.repeatTimes[i] ? u.repeatTimes[i][0] : null;
+  else if (mode === "all"){
+    if (i < u.sentences.length) sec = u.listenStarts[i];
+  }
+  if (sec == null) return;
+  audio.currentTime = sec;
+  audio.play().catch(()=>{});
+}
+
+let speed = 1.0;
+const speeds = [1.0, 0.8, 1.2, 0.6];
+$("speed").onclick = () => {
+  speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+  audio.playbackRate = speed;
+  $("speed").textContent = speed.toFixed(1) + "×";
+};
+
+$("play").onclick = () => {
+  if (!audio.src) { setMode(mode, false); }
+  if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4" fill="#fff"/></svg>';
+audio.onplay = () => { $("play").innerHTML = ICON_PAUSE; $("play").setAttribute("aria-label","일시정지"); };
+audio.onpause = () => { $("play").innerHTML = ICON_PLAY; $("play").setAttribute("aria-label","재생"); };
+audio.onended = () => { $("play").innerHTML = ICON_PLAY; highlight(-1); };
+
+$("seek").oninput = e => {
+  if (!audio.duration) return;
+  audio.currentTime = (e.target.value / 1000) * audio.duration;
+};
+
+let raf = 0;
+audio.ontimeupdate = () => {
+  const t = audio.currentTime, d = audio.duration || unit(cur).durSec || 0;
+  if (d) $("seek").value = Math.min(1000, (t / d) * 1000);
+  $("tCur").textContent = fmt(t);
+  const u = unit(cur);
+  let idx = -1;
+  if (mode === "listen" || mode === "all"){
+    const base = mode === "all" ? 0 : 0;
+    const starts = u.listenStarts, lens = u.listenLens;
+    for (let i = 0; i < starts.length; i++){
+      const s = starts[i] + base, e = s + lens[i] + 0.7;
+      if (t >= s - 0.15 && t < e) { idx = i; break; }
+      if (t < s) break;
+    }
+  } else if (mode === "repeat"){
+    for (let i = 0; i < u.repeatTimes.length; i++){
+      const [s, len] = u.repeatTimes[i];
+      if (t >= s - 0.15 && t < s + len + 0.6) { idx = i; break; }
+      if (t < s) break;
+    }
+  }
+  if (idx !== lastIdx){ highlight(idx); lastIdx = idx; }
+};
+let lastIdx = -2;
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+$("prev").onclick = () => { if (cur > 1) select(cur - 1, true); };
+$("next").onclick = () => { if (cur < 12) select(cur + 1, true); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < 12) select(cur + 1);
+  if (e.key === "ArrowLeft" && cur > 1) select(cur - 1);
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+
+cur = unitFromHash();
+$("bookBadge").textContent = "4-3";
+select(cur, false);
+setMode("listen", false);
+</script>
+</body>
+</html>
