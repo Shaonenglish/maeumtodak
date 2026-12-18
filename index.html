@@ -3032,7 +3032,7 @@ article.series[hidden]{display:none;}
 .wd-feat b{font-size:12.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em;}
 .wd-feat p{font-size:11.5px; color:var(--mut); line-height:1.7; margin:0;}
 .wd-stage{display:flex; justify-content:center; align-items:center; min-height:200px; padding:16px; border-radius:16px; border:1px solid var(--hair); background:linear-gradient(180deg,#F9F3E7 0%,#EFE5D2 100%);}
-.wd-stage img{display:block; width:auto; height:auto; max-height:480px; max-width:100%; border-radius:2px 3px 3px 2px; box-shadow:0 14px 30px rgba(64,46,28,.22), 0 3px 8px rgba(64,46,28,.10);}
+.wd-stage img{display:block; width:auto; height:auto; max-height:560px; max-width:100%; border-radius:2px 3px 3px 2px; box-shadow:0 14px 30px rgba(64,46,28,.22), 0 3px 8px rgba(64,46,28,.10);}
 .wd-cap{font-size:12px; color:var(--mut); text-align:center; line-height:1.7; margin-top:10px; min-height:20px;}
 .wd-cap b{color:var(--ink); font-weight:700; margin-right:6px;}
 .wd-nav{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:8px;}
@@ -3047,7 +3047,8 @@ article.series[hidden]{display:none;}
 .wd-th:hover{transform:translateY(-2px);}
 .wd-th:focus-visible{outline:2px solid var(--coral); outline-offset:2px;}
 .wd-empty{padding:22px 20px; border-radius:14px; border:1px dashed #DCCFBA; background:rgba(255,255,255,.55); text-align:center; font-size:12.5px; line-height:1.9; color:var(--mut);}
-.wd-empty b{display:block; font-family:'SerifKR',serif; font-size:14px; color:var(--ink); margin-bottom:4px; font-weight:700;}
+.wd-empty > b:first-child{display:block; font-family:'SerifKR',serif; font-size:14px; color:var(--ink); margin-bottom:4px; font-weight:700;}
+.wd-empty b{color:var(--ink); font-weight:700;}
 .wd-empty a{color:var(--coral-d); font-weight:700; text-decoration:underline; text-underline-offset:2px;}
 .wd-pfoot{font-size:11.5px; color:var(--mut); line-height:1.8; margin-top:12px; text-align:center;}
 .pcard-more{appearance:none; width:100%; margin-top:8px; padding:7px 10px; border-radius:999px; border:1px solid #E4D8C4; background:#fff; color:var(--coral-d); font-size:11px; font-weight:700; letter-spacing:-.01em; font-family:inherit; cursor:pointer; transition:border-color .18s ease, background .18s ease;}
@@ -3683,21 +3684,21 @@ article.series[hidden]{display:none;}
 
   /* ─────────── 안녕, 한글! 6권 ─────────── */
   var KH=[
-    ['1','초급 1','Beginner 1 · 단어 · 발음 · 읽기','알파벳이 아닌 한글의 모양부터. 모음과 기본 자음을 익히고 첫 단어를 읽습니다. 모든 문장에 로마자 발음과 영어 해설이 붙어 있습니다.','979-11-223934-0-8','8과 · 24일 계획','beginner-1',9,1],
-    ['2','초급 2','Beginner 2 · 문장 · 대화','받침과 연음 규칙을 익혀 아무 글자나 소리 내어 읽고, 하루 일과를 짧은 글로 씁니다.','979-11-223934-1-5','8과 · 24일 계획','beginner-2',9,1],
-    ['3','중급 1','Intermediate 1 · 마음을 말하는 한국어','K-드라마 장면의 대사로 고백·사과·다툼·위로·이별·질투의 말투를 익힙니다. 6유닛.','979-11-223934-2-2','6 Units · 장면 대사','',7,0],
-    ['4','중급 2','Intermediate 2 · 관계의 말','설렘·우정·직장·잔소리·감사·서운함. 상황마다 존댓말과 반말을 오가며 말투의 차이를 배웁니다. 6유닛.','979-11-223934-3-9','6 Units · 장면 대사','',7,0],
-    ['5','고급 1','Advanced 1 · 대사 사이의 마음','말을 놓다, 후회, 비밀, 권력, 재회, 돌려 말하기. 대사 뒤에 숨은 마음을 읽습니다. 6유닛.','979-11-223934-4-6','6 Units · 장면 대사','',7,0],
-    ['6','고급 2','Advanced 2 · 뉴스에서 마지막 회까지','뉴스·반어·법정·병원·내레이션·마지막 회. 하십시오체와 해라체까지 폭을 넓힙니다. 6유닛.','979-11-223934-5-3','6 Units · 장면 대사','',7,0]
+    ['1','초급 1','Beginner 1 · 단어 · 발음 · 읽기','알파벳이 아닌 한글의 모양부터. 모음과 기본 자음을 익히고 첫 단어를 읽습니다. 모든 문장에 로마자 발음과 영어 해설이 붙어 있습니다.','979-11-223934-0-8','8과 · 24일 계획','beginner-1',1],
+    ['2','초급 2','Beginner 2 · 문장 · 대화','받침과 연음 규칙을 익혀 아무 글자나 소리 내어 읽고, 하루 일과를 짧은 글로 씁니다.','979-11-223934-1-5','8과 · 24일 계획','beginner-2',1],
+    ['3','중급 1','Intermediate 1 · 마음을 말하는 한국어','K-드라마 장면의 대사로 고백·사과·다툼·위로·이별·질투의 말투를 익힙니다. 6유닛.','979-11-223934-2-2','6 Units · 장면 대사','',0],
+    ['4','중급 2','Intermediate 2 · 관계의 말','설렘·우정·직장·잔소리·감사·서운함. 상황마다 존댓말과 반말을 오가며 말투의 차이를 배웁니다. 6유닛.','979-11-223934-3-9','6 Units · 장면 대사','',0],
+    ['5','고급 1','Advanced 1 · 대사 사이의 마음','말을 놓다, 후회, 비밀, 권력, 재회, 돌려 말하기. 대사 뒤에 숨은 마음을 읽습니다. 6유닛.','979-11-223934-4-6','6 Units · 장면 대사','',0],
+    ['6','고급 2','Advanced 2 · 뉴스에서 마지막 회까지','뉴스·반어·법정·병원·내레이션·마지막 회. 하십시오체와 해라체까지 폭을 넓힙니다. 6유닛.','979-11-223934-5-3','6 Units · 장면 대사','',0]
   ];
   var KH_T1=[['표지',''],['속표지',''],['목차','8과 · 24일 계획'],['이 책 쓰는 법','QR로 음원과 시리즈 연결'],['Unit 1 · 모음','Basic Vowels'],['Unit 1 · 단어와 듣기','Listen &amp; Say · Write'],['Unit 2 · 기본 자음','Basic Consonants'],['Unit 2 · 단어와 듣기',''],['Unit 3 · 거센소리','']];
   var KH_T2=[['표지',''],['속표지',''],['목차','8과 · 24일 계획'],['이 책 쓰는 법','QR로 음원과 시리즈 연결'],['Unit 1 · 받침','Final Consonants: the 7 Sounds'],['Unit 1 · 단어와 듣기','Listen &amp; Say · Write'],['Unit 2 · 연음','Linking Sounds'],['Unit 2 · 단어와 듣기',''],['Unit 3 · 나와 가족','Me and My Family']];
   var KH_T=[['표지',''],['속표지',''],['이 책 쓰는 법','장면과 음원 안내'],['목차','6 Units · 장면 대사'],['Unit 1 · 장면','대사와 영어 해석'],['Unit 1 · 표현','Key expressions'],['Unit 2 · 장면','대사와 영어 해석']];
   KH.forEach(function(r){
     var n=r[0], opt=[
-      {t:'종이책', i:'국내 발송 · 14,000원 · 예약 주문', p:'14,000원', add:'kh-'+n, order:'kh-'+n}
+      {t:'종이책', i:'국내 발송 · 예약 주문', p:'14,000원', add:'kh-'+n, order:'kh-'+n}
     ];
-    if(r[7]) opt.push({t:'해외 PDF', i:'Gumroad · $9.99 (정가 $12)', p:'$9.99', card:['해외 카드결제','https://koreanwithclara.gumroad.com/l/'+r[8]]});
+    if(r[6]) opt.push({t:'해외 PDF', i:'Gumroad · 정가 $12', p:'$9.99', card:['해외 카드결제','https://koreanwithclara.gumroad.com/l/'+r[6]]});
     var preview;
     if(n==='1') preview=pv('kh-1',9,KH_T1);
     else if(n==='2') preview=pv('kh-2',9,KH_T2);
@@ -3706,7 +3707,7 @@ article.series[hidden]{display:none;}
       k:'ANNYEONG, HANGEUL! · '+r[2].split(' · ')[0].toUpperCase(), t:'안녕, 한글! '+r[1], sub:r[2]+' · 6권 시리즈',
       lead:r[3], cover:'assets/covers/kh_'+n+'.jpg', ar:'ar-kh',
       opts:opt,
-      spec:[['대상', r[9] ? '한국어를 처음 배우는 학습자' : '드라마 대사로 한국어를 넓히려는 학습자'],['구성',r[5]],['가격','종이책 <b>14,000원</b>'+ (r[9]?' · 해외 PDF <b>$9.99</b>':'')],['ISBN',r[4]],
+      spec:[['대상', r[7] ? '한국어를 처음 배우는 학습자' : '드라마 대사로 한국어를 넓히려는 학습자'],['구성',r[5]],['가격','종이책 <b>14,000원</b>'+ (r[6]?' · 해외 PDF <b>$9.99</b>':'')],['ISBN',r[4]],
         ['음원','유튜브 65편 따라 읽기 · 책 속 QR'],['판매','검로드 (PDF) · koreanwithclara.gumroad.com']],
       feats:[['01','드라마 장면으로','반말과 존댓말, 감정 표현을 실제 대사로 익힙니다.'],['02','네 칸 구조','단어 · 발음 · 짧은 읽기 · 쓰기를 한 과에 담았습니다.'],['03','로마자 발음 안내','모든 과의 문장에 발음을 함께 두어 혼자서도 읽습니다.'],['04','유튜브와 짝','65편의 음원을 QR로 바로 듣고 따라 말합니다.']],
       note:'국내 종이책은 입금 확인 후 제작되어 1~2주 안에 발송됩니다. 중급·고급은 예약 주문으로 받습니다.',
