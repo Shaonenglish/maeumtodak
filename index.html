@@ -3543,13 +3543,44 @@ article.series[hidden]{display:none;}
   };
   function seriesLink(k){ var s=SER[k]; return s? [{href:s[1], label:s[0], close:true}] : []; }
 
-  /* ─────────── 와우파닉스 1~5 (내지 컬러 수정본 재제작 중 → 미리보기 자리만 연결) ─────────── */
-  var WP_NOTE = '내지 여백·속표지·목차 컬러 수정본을 새로 만드는 중입니다. 완성되는 대로 이 자리에 <b>앞쪽 10쪽 미리보기</b>가 그대로 들어갑니다.<br>지금은 시리즈의 <a href="#s2" data-wd-close>내지 미리보기</a>에서 Level 1 Unit 1 지면을 보실 수 있습니다.';
+  /* ─────────── 와우파닉스 1~5 — 1218 최종본 앞쪽 10쪽(표지·속표지·이 책에 대하여·차례·구성과 특징·Unit 1 Practice 1~4) 미리보기 ─────────── */
+  var WP_U={'wp-l1':'Aa Bb Cc','wp-l2':'Short a (-at, -an)','wp-l3':'Long a (a_e)','wp-l4':'bl · cl · fl'};
+  function wpPrev(id,lv,sub){
+    var p1=(id==='wp-l1')?'Listen & Match · Circle the Sound':'Look & Match';
+    var p3=(id==='wp-l1')?'Unscramble · Look & Check':'Unscramble';
+    var p4=(id==='wp-l1')?'Choose & Write · Read & Circle':'Choose & Write';
+    return pv(id,10,[
+      ['표지','Wow! Phonics '+lv+' · '+sub],
+      ['속표지','레벨 이름과 시리즈 표지'],
+      ['이 책에 대하여','QR 전체 음원 영상 · ISBN·저자·판권'],
+      ['차례','Unit 01~08 + Review · Story'],
+      ['구성과 특징','How to Use · Unit 지면 구성'],
+      ['Unit 1 · '+WP_U[id],"Let's Learn · 소리 익히고 9단어 읽기"],
+      ['Unit 1 Practice 1',p1],
+      ['Unit 1 Practice 2','Fill in the Blanks'],
+      ['Unit 1 Practice 3',p3],
+      ['Unit 1 Practice 4',p4]
+    ]);
+  }
+  function wpSpPrev(){
+    return pv('wp-sp',10,[
+      ['표지','Wow! Phonics 속성 파닉스 · Speed Phonics'],
+      ['속표지','속성 파닉스 · Speed Phonics'],
+      ['이 책에 대하여','QR 전체 음원 영상 · ISBN·저자·판권'],
+      ['차례','Part 1~4 · Unit 01~16 + Review · Story'],
+      ['구성과 특징','How to Use · Unit 지면 구성'],
+      ['Part 1 · 알파벳 음가','Unit 1~4 안내'],
+      ['Unit 1 · Aa ~ Ff',"Let's Learn · Listen & Say"],
+      ['Unit 1 Practice 1','Look & Match · Fill in the Blanks'],
+      ['Unit 1 Practice 2·3','Unscramble · Choose & Write'],
+      ['Unit 2 · Gg ~ Ll',"Let's Learn · Listen & Say"]
+    ]);
+  }
   [
-    ['wp-l1','Level 1','알파벳 음가 A~Z · 8 Units · 80쪽','알파벳 A부터 Z까지의 소리를 그림과 함께 익히고, 배운 소리로만 만든 8문장 이야기를 읽습니다. 영어를 처음 시작하는 학습자의 첫 권입니다.','979-11-223782-1-4','wp1_cover.jpg',16000,'wp-l1'],
-    ['wp-l2','Level 2','단모음 · CVC · 8 Units · 80쪽','짧은 모음(a·e·i·o·u)으로 만든 CVC 단어를 읽고 씁니다. 배운 단어만으로 만든 이야기 네 편이 들어 있습니다.','979-11-223782-2-1','wp2_cover.jpg',16000,'wp-l2'],
-    ['wp-l3','Level 3','장모음 · 이중모음 · 8 Units · 80쪽','매직 e와 모음 팀(ai·ee·oa)으로 소리가 길어지는 규칙을 익힙니다. 단어가 문장으로 이어집니다.','979-11-223782-3-8','wp3_cover.jpg',16000,'wp-l3'],
-    ['wp-l4','Level 4','이중자음 · 8 Units · 80쪽','sh·ch·th·ck처럼 두 글자가 한 소리를 내는 규칙을 익히고, 긴 문장과 이야기를 읽어 냅니다.','979-11-223782-4-5','wp4_cover.jpg',16000,'wp-l4']
+    ['wp-l1','Level 1','알파벳 음가 A~Z · 8 Units · 80쪽','알파벳 A부터 Z까지의 소리를 그림과 함께 익히고, 배운 소리로만 만든 8문장 이야기를 읽습니다. 영어를 처음 시작하는 학습자의 첫 권입니다.','979-11-223782-1-4','wp1_cover.jpg',16000,'wp-l1','알파벳 음가 · Alphabet Sounds'],
+    ['wp-l2','Level 2','단모음 · CVC · 8 Units · 80쪽','짧은 모음(a·e·i·o·u)으로 만든 CVC 단어를 읽고 씁니다. 배운 단어만으로 만든 이야기 네 편이 들어 있습니다.','979-11-223782-2-1','wp2_cover.jpg',16000,'wp-l2','단모음 · Short Vowels'],
+    ['wp-l3','Level 3','장모음 · 이중모음 · 8 Units · 80쪽','매직 e와 모음 팀(ai·ee·oa)으로 소리가 길어지는 규칙을 익힙니다. 단어가 문장으로 이어집니다.','979-11-223782-3-8','wp3_cover.jpg',16000,'wp-l3','장모음 · 이중모음 · Long Vowels & Vowel Teams'],
+    ['wp-l4','Level 4','이중자음 · 8 Units · 80쪽','sh·ch·th·ck처럼 두 글자가 한 소리를 내는 규칙을 익히고, 긴 문장과 이야기를 읽어 냅니다.','979-11-223782-4-5','wp4_cover.jpg',16000,'wp-l4','이중자음 · Blends & Digraphs']
   ].forEach(function(r){
     def(r[0],{
       k:'WOW PHONICS · '+r[1].toUpperCase(), t:'와우파닉스 '+r[1], sub:r[2], lead:r[3],
@@ -3558,7 +3589,7 @@ article.series[hidden]{display:none;}
       spec:[['대상','파닉스를 처음 시작하는 학습자'],['구성',r[1]+' · 8 Units · 80쪽'],['형태','종이책 + PDF 함께 제공'],['가격','종이책 + PDF <b>16,000원</b>'],['ISBN',r[4]],['부록','단어 카드 · 정답 · My Progress 학습 기록표']],
       feats:[['01','다섯 걸음','소리 → 글자 → 단어 → 문장 → 이야기. 같은 순서로 반복합니다.'],['02','QR 따라 읽기','유닛마다 QR을 찍어 원어민 음원을 듣고 따라 읽습니다.'],['03','스토리 4편','배운 단어로만 만든 8문장 이야기. 읽고 장면을 그립니다.'],['04','단어 카드 · 기록표','오려 쓰는 단어 카드와 스스로 색칠하는 진도표.']],
       note:'종이책 50,000원 이상 무료배송(미만 3,000원) · 학원·기관 10부 이상은 별도 견적',
-      prevNote:WP_NOTE, preview:[], series:'wp'
+      preview:wpPrev(r[0],r[1],r[8]), series:'wp'
     });
   });
   def('wp-sp',{
@@ -3568,7 +3599,7 @@ article.series[hidden]{display:none;}
     spec:[['대상','파닉스를 한 번에 정리하려는 학습자'],['구성','16 Units · 144단어 · 104쪽'],['형태','종이책 + PDF 함께 제공'],['가격','종이책 + PDF <b>18,000원</b>'],['ISBN','979-11-223782-5-2'],['부록','단어 카드 · 정답 · My Progress 학습 기록표']],
     feats:[['01','전체를 한 번에','알파벳 음가부터 이중자음까지 16유닛으로 압축합니다.'],['02','144단어','실제로 쓰는 단어만 골라 소리와 철자를 함께 익힙니다.'],['03','QR 따라 읽기','유닛마다 원어민 음원을 듣고 따라 읽습니다.'],['04','단어 카드 · 기록표','오려 쓰는 단어 카드와 스스로 색칠하는 진도표.']],
     note:'종이책 50,000원 이상 무료배송(미만 3,000원) · 학원·기관 10부 이상은 별도 견적',
-    prevNote:WP_NOTE, preview:[], series:'wp'
+    preview:wpSpPrev(), series:'wp'
   });
 
   def('wp-wn',{
