@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A6FBB">
+<title>영어동화 60편 듣기 · 도서출판 마음토닥</title>
+<meta name="description" content="내가 완성하는 영어동화 60편 — 책의 QR을 찍으면 그 이야기의 본문 15문장(결말 제외)을 빠르지 않게 낭독해 줍니다. 속도 조절 가능.">
+<link rel="icon" href="../../assets/logo_mark.png">
+<link rel="apple-touch-icon" href="../../assets/logo_mark.png">
+<style>
+:root{color-scheme:light dark;--bg:#fffdf8;--ink:#1c2733;--mute:#5b6a7a;--accent:#2A6FBB;--accent-ink:#fff;--soft:#e9f1fa;--line:#cfdce8;--card:#fff;--gold:#c9a45c;--notice-bg:#fdf3df;--notice-ink:#6b4a12}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161d;--ink:#edf2f7;--mute:#a4b3c1;--accent:#6aa6dd;--accent-ink:#0c141c;--soft:#182635;--line:#2c3e4f;--card:#14202c;--notice-bg:#3a2f17;--notice-ink:#f4dcab}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+header{background:var(--accent);color:var(--accent-ink);padding:18px 0 14px}
+.brand{font-size:14px;opacity:.92}
+h1{margin:4px 0 2px;font-size:26px;line-height:1.3}
+.sub{font-size:15px;opacity:.92}
+.ctl{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.play{min-height:50px;padding:0 20px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-size:17px;font-weight:700;cursor:pointer}
+.seg{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.seg button{min-height:46px;border:0;background:transparent;color:var(--ink);padding:0 12px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.prog{margin-left:auto;color:var(--mute);font-weight:700}
+.bar{height:6px;background:var(--soft);border-radius:3px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.notice{background:var(--notice-bg);color:var(--notice-ink);border-radius:12px;padding:12px 14px;margin:14px 0}
+ol.list{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.card{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:17px;line-height:1.5;cursor:pointer}
+.card .no{flex:0 0 auto;font-weight:800;color:var(--accent)}
+.card.on{border-color:var(--accent);background:var(--soft)}
+.card.done .no{color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:18px 0}
+.nav a{color:var(--accent);font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.idx{display:grid;gap:8px;margin:14px 0;padding:0;list-style:none}
+.idx a{display:flex;gap:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;text-decoration:none}
+.idx b{color:var(--accent)}
+.foot{color:var(--mute);font-size:14px;text-align:center;margin-top:26px}
+.foot a{color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">도서출판 마음토닥 · 내가 완성하는 영어동화 60편</div>
+  <h1 id="title">영어동화 듣기</h1>
+  <div class="sub" id="sub">본문 15문장 낭독 (결말 A·B·C는 빼고 읽어요)</div>
+</div></header>
+
+<div class="ctl" id="ctl" hidden><div class="wrap">
+  <div class="row">
+    <button type="button" class="play" id="playAll">▶ 전체 듣기</button>
+    <div class="seg" role="group" aria-label="재생 속도">
+      <button type="button" data-rate="0.6" aria-pressed="false">천천히 0.6×</button>
+      <button type="button" data-rate="0.8" aria-pressed="true">보통 0.8×</button>
+      <button type="button" data-rate="1" aria-pressed="false">빠르게 1.0×</button>
+    </div>
+    <span class="prog" id="prog">0 / 15</span>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="pg"></i></div>
+</div></div>
+
+<main class="wrap">
+  <div class="notice" id="notice" role="status" hidden></div>
+  <div id="main"><p>불러오는 중…</p></div>
+  <div class="foot">QR을 찍으면 그 이야기의 본문이 열려요 · <a href="../../">도서출판 마음토닥</a></div>
+</main>
+<noscript><div class="wrap"><div class="notice">이 페이지는 소리를 내는 플레이어예요. 브라우저에서 JavaScript를 켜 주세요.</div></div></noscript>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var speechOK=('speechSynthesis' in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
+var S={no:0,story:null,cur:-1,seqIdx:-1,playing:false,gen:0,rate:0.8,voice:null,spoke:false};
+var RATE_KEY='donghwa60.rate';
+try{var sr=parseFloat(localStorage.getItem(RATE_KEY));if(sr===0.6||sr===0.8||sr===1)S.rate=sr;}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function notice(m){var n=$('notice');if(!m){n.hidden=true;n.textContent='';return;}n.textContent=m;n.hidden=false;}
+
+/* 주소 해석: ?1 ~ ?60 / ?s=1 / #1 */
+function parseNo(){
+  var p=null;try{p=new URLSearchParams(location.search);}catch(e){}
+  if(p&&p.get('s')){var a=parseInt(p.get('s'),10);if(a>=1&&a<=60)return a;}
+  var raw=(location.search.replace(/^\?/,'')+' '+(location.hash||'').replace(/^#/,''));
+  var m=raw.match(/(?:^|\s|&)s?(\d{1,2})(?:\s|&|$)/i);
+  if(m){var b=parseInt(m[1],10);if(b>=1&&b<=60)return b;}
+  return 0;
+}
+
+/* 음성: en-US 우선 */
+function pickVoice(){
+  if(!speechOK)return null;
+  var list=[];try{list=speechSynthesis.getVoices().filter(function(v){return /^en([-_]|$)/i.test(v.lang||'');});}catch(e){}
+  if(!list.length)return null;
+  function score(v){var s=0,l=String(v.lang||'').toLowerCase().replace('_','-'),n=String(v.name||'');
+    if(l==='en-us')s+=100;else if(l==='en-gb')s+=40;else s+=10;
+    if(v.localService)s+=30;
+    if(/google us english/i.test(n))s+=25;
+    if(/samantha|alex|ava|allison|daniel|karen|zira|aria|jenny|guy|david/i.test(n))s+=8;
+    if(/albert|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i.test(n))s-=50;
+    return s;}
+  return list.slice().sort(function(a,b){return score(b)-score(a);})[0];
+}
+function refreshVoice(){S.voice=pickVoice();}
+if(speechOK){
+  refreshVoice();
+  if(typeof speechSynthesis.addEventListener==='function')speechSynthesis.addEventListener('voiceschanged',refreshVoice);
+  speechSynthesis.onvoiceschanged=refreshVoice;
+  setTimeout(refreshVoice,500);
+  setInterval(function(){try{if(speechSynthesis.speaking&&speechSynthesis.paused)speechSynthesis.resume();}catch(e){}},4000);
+}
+function speak(text){
+  return new Promise(function(resolve){
+    if(!speechOK){resolve(false);return;}
+    var u;try{u=new SpeechSynthesisUtterance(text);}catch(e){resolve(false);return;}
+    u.lang='en-US';if(S.voice){try{u.voice=S.voice;}catch(e){}}
+    u.rate=S.rate;u.pitch=1;u.volume=1;
+    var done=false,started=false,wd1,wd2;
+    function fin(ok){if(done)return;done=true;clearTimeout(wd1);clearTimeout(wd2);resolve(ok);}
+    u.onstart=function(){started=true;S.spoke=true;};
+    u.onend=function(){fin(true);};
+    u.onerror=function(){fin(false);};
+    wd1=setTimeout(function(){if(!started){try{speechSynthesis.cancel();}catch(e){}fin(false);}},4500);
+    wd2=setTimeout(function(){if(!done){try{speechSynthesis.cancel();}catch(e){}fin(true);}},Math.max(8000,text.length*300/S.rate+5000));
+    try{speechSynthesis.speak(u);}catch(e){fin(false);}
+  });
+}
+function halt(){S.gen++;if(speechOK){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch(e){}}}
+
+function updateBtn(){
+  var b=$('playAll');
+  b.textContent=S.playing?'■ 멈춤':(S.seqIdx>=0?'▶ 이어 듣기':'▶ 전체 듣기');
+}
+function updateProg(n){
+  var len=15;$('prog').textContent=n+' / '+len;
+  $('pg').style.width=Math.max(0,Math.min(100,n/len*100))+'%';
+}
+function setCur(i){
+  S.cur=i;
+  var cards=document.querySelectorAll('.card');
+  for(var k=0;k<cards.length;k++)cards[k].classList.toggle('on',+cards[k].dataset.i===i);
+  var c=document.querySelector('.card[data-i="'+i+'"]');
+  if(c){var r=c.getBoundingClientRect(),top=$('ctl').getBoundingClientRect().bottom;
+    if(r.top<top+6||r.bottom>window.innerHeight-10)
+      window.scrollTo({top:Math.max(0,window.pageYOffset+r.top-(top+(window.innerHeight-top)/2-r.height/2)),behavior:'smooth'});}
+}
+async function playOne(i){
+  halt();S.playing=false;S.seqIdx=-1;updateBtn();
+  var my=S.gen;setCur(i);updateProg(i+1);
+  if(!speechOK){notice('이 브라우저에서는 소리를 낼 수 없어요. 크롬·사파리·삼성 인터넷에서 열어 주세요.');return;}
+  await sleep(70);if(S.gen!==my)return;
+  var ok=await speak(S.story.sentences[i]);
+  if(ok&&S.gen===my){var c=document.querySelector('.card[data-i="'+i+'"]');if(c)c.classList.add('done');}
+}
+async function startSeq(){
+  if(!speechOK){notice('이 브라우저에서는 소리를 낼 수 없어요. 크롬·사파리·삼성 인터넷에서 열어 주세요.');return;}
+  halt();notice('');S.playing=true;var my=S.gen;updateBtn();
+  var i=(S.seqIdx>=0&&S.seqIdx<15)?S.seqIdx:0,fails=0;
+  for(;i<15;i++){
+    if(S.gen!==my)return;
+    S.seqIdx=i;setCur(i);updateProg(i+1);
+    if(i===0){await sleep(70);if(S.gen!==my)return;}
+    var ok=await speak(S.story.sentences[i]);
+    if(S.gen!==my)return;
+    if(ok){fails=0;var c=document.querySelector('.card[data-i="'+i+'"]');if(c)c.classList.add('done');}
+    else{fails++;if(fails>=3&&!S.spoke){notice('소리가 나지 않아요. 기기의 음량과 무음 모드를 확인하거나, 크롬·사파리·삼성 인터넷에서 다시 열어 주세요.');break;}}
+    await sleep(750); /* 문장 사이 쉼: 따라 읽을 시간 */
+    if(S.gen!==my)return;
+  }
+  if(S.gen===my){S.playing=false;S.seqIdx=-1;updateBtn();updateProg(15);}
+}
+function applyRate(){
+  var bs=document.querySelectorAll('.seg button');
+  for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',parseFloat(bs[i].dataset.rate)===S.rate?'true':'false');
+}
+
+function renderStory(story){
+  S.story=story;
+  document.title='Story '+story.no+' '+story.title+' 듣기 · 영어동화 60편';
+  $('title').textContent='Story '+story.no+' · '+story.title;
+  $('sub').textContent='본문 15문장 낭독 (결말 A·B·C 제외) · 문장을 누르면 그 문장만 들려요';
+  $('ctl').hidden=false;
+  var h='<ol class="list">';
+  story.sentences.forEach(function(s,i){
+    h+='<li><button type="button" class="card" data-i="'+i+'" aria-label="'+esc(s)+' 눌러서 듣기"><span class="no">'+(i+1)+'.</span><span>'+esc(s)+'</span></button></li>';
+  });
+  h+='</ol><div class="nav">';
+  h+=story.no>1?'<a href="./?'+(story.no-1)+'">‹ Story '+(story.no-1)+'</a>':'<span></span>';
+  h+='<a href="./">이야기 목록</a>';
+  h+=story.no<60?'<a href="./?'+(story.no+1)+'">Story '+(story.no+1)+' ›</a>':'<span></span>';
+  h+='</div>';
+  if(!speechOK)h+='<div class="notice">이 브라우저는 영어 음성 읽기를 지원하지 않아요. 크롬·사파리·삼성 인터넷에서 열어 주세요.</div>';
+  $('main').innerHTML=h;
+  document.querySelector('.list').addEventListener('click',function(e){
+    var c=e.target.closest?e.target.closest('.card'):null;if(c)playOne(+c.dataset.i);
+  });
+  $('playAll').onclick=function(){if(S.playing){S.playing=false;halt();updateBtn();}else startSeq();};
+  var bs=document.querySelectorAll('.seg button');
+  for(var b=0;b<bs.length;b++)bs[b].onclick=function(){
+    S.rate=parseFloat(this.dataset.rate);
+    try{localStorage.setItem(RATE_KEY,String(S.rate));}catch(e){}
+    applyRate();
+  };
+  applyRate();updateBtn();updateProg(0);
+}
+function renderIndex(stories){
+  document.title='영어동화 60편 듣기 · 도서출판 마음토닥';
+  $('title').textContent='영어동화 60편 듣기';
+  $('sub').textContent='들을 이야기를 고르세요. 본문 15문장만, 결말은 빼고 읽어요.';
+  $('ctl').hidden=true;
+  var h='<ol class="idx">';
+  stories.forEach(function(s){h+='<li><a href="./?'+s.no+'"><b>Story '+s.no+'</b><span>'+esc(s.title)+'</span></a></li>';});
+  $('main').innerHTML=h+'</ol>';
+}
+fetch('data/stories.json',{cache:'no-cache'}).then(function(r){
+  if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+}).then(function(j){
+  var no=parseNo();S.no=no;
+  var story=no?j.stories[no-1]:null;
+  if(story&&story.no===no)renderStory(story);else renderIndex(j.stories);
+}).catch(function(){
+  $('main').innerHTML='<div class="notice">데이터를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.</div>';
+});
+window.addEventListener('pagehide',function(){try{if(speechOK)speechSynthesis.cancel();}catch(e){}});
+})();
+</script>
+</body>
+</html>
