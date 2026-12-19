@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Am in My 70s · Prayer of the Month</title>
+<meta name="claude:search" content="Monthly prayer page for the English edition of Prayers for Me. Scan the QR code in the book to read and hear the prayer and the verse of the month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10181a);--ink:light-dark(#1c1c1c,#eef2f1);--mute:light-dark(#5b6664,#a4b3b1);--teal:light-dark(#2f5f62,#7fb3b5);--band:#2f5f62;--soft:light-dark(#e7efee,#1a2a2c);--line:light-dark(#cfdcda,#2c4245);--gold:#c9a45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lora",serif;line-height:1.2;margin:0}
+button,a{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#f3ead8;padding:22px 18px 30px}
+.top .in{max-width:680px;margin:auto}
+.top .s{font-size:14px;opacity:.85}
+.top .mon{font:700 clamp(46px,13vw,64px)/1 "Lora",serif;margin:10px 0 0;display:flex;align-items:baseline;gap:12px}
+.top .mon span{font:17px "Source Sans 3";opacity:.9}
+.top h1{font-size:clamp(26px,6.5vw,34px);margin-top:12px}
+</style>
+<header class="top"><div class="in">
+  <div class="s">Prayers for Me · I Am in My 70s</div>
+  <div class="mon" id="mon">January<span>New Beginnings</span></div>
+  <h1 id="ttl"></h1>
+</div></header>
+
+<style>
+main{max-width:680px;margin:auto;padding:22px 18px 40px}
+.vsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.vsel button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer}.vsel button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#f3ead8}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--gold);color:#1c1c1c;font-size:19px;font-weight:700;cursor:pointer}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0 22px}
+.bar div{height:100%;width:0;background:var(--teal)}
+.pray{font-family:"Lora",serif;font-size:clamp(19px,4.8vw,22px);line-height:1.85}
+.pray p{margin:0;padding:1px 8px;border-radius:8px;transition:background .35s,color .35s}
+.pray p.amen{margin-top:12px}
+.pray p.on{background:var(--soft);color:var(--teal)}
+.verse{background:var(--soft);border-radius:14px;padding:18px 18px 14px;margin:28px 0 0;font-family:"Lora",serif;font-size:18px;line-height:1.8}
+.verse .lab{font:14px "Source Sans 3";color:var(--teal);margin-bottom:6px}
+.verse .ref{font:14px "Source Sans 3";color:var(--teal);text-align:right;margin-top:6px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<main>
+  <div class="vsel" role="group" aria-label="Reading voice"><button data-v="f" aria-pressed="true">Female voice</button><button data-v="m" aria-pressed="false">Male voice</button><button data-v="" aria-pressed="false">Music only</button></div>
+  <button class="play" id="play">▶ Pray with piano</button>
+  <div class="bar" aria-hidden="true"><div id="pg"></div></div>
+  <div class="pray" id="pray"></div>
+  <div class="verse"><div class="lab">Verse of the Month (KJV)</div><div id="vs"></div><div class="ref" id="ref"></div></div>
+  <p class="note" id="note">Each line lights up with the music. If you hear nothing, turn off silent mode.</p>
+
+<style>
+.months{margin:34px 0 0}
+.months h2{font-size:20px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;border:2px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:17px;line-height:1.25}
+.grid a small{font-size:12.5px;color:var(--mute)}
+.grid a[aria-current=page]{background:var(--band);border-color:var(--band);color:#f3ead8}
+.grid a[aria-current=page] small{color:#d7e4e2}
+.me{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:18px;border-radius:14px;background:var(--band);color:#f3ead8;text-decoration:none}
+.me b{font:700 20px "Lora",serif;display:block}
+.me span{font-size:15px;opacity:.9}
+.me i{font-style:normal;font-size:26px;margin-left:auto}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:24px 16px 34px}
+footer a{color:var(--teal)}
+</style>
+  <section class="months"><h2>Prayers for other months</h2><div class="grid" id="grid"></div></section>
+  <a class="me" href="me/index.html"><div><b>God Sees Me As…</b><span>Answer three questions and receive a poem made for you</span></div><i>→</i></a>
+</main>
+<footer>Maeumtodak Publishing · <a href="https://shaonenglish.github.io/maeumtodak/">Website</a></footer>
+
+<script>
+{
+const D=[{"m": 1, "mon": "January", "theme": "New Beginnings", "title": "Receiving Another Year as a Gift", "body": ["Lord,", "thank You for letting me greet another new year.", "Now I think I understand", "that each year is a gift, not something to take for granted.", "Lord who does new things even as we grow old,", "this year let me smile more often", "and give thanks more often.", "In Jesus’ name I pray. Amen."], "verse": "Thou crownest the year with thy goodness; and thy paths drop fatness.", "ref": "Psalm 65:11"}, {"m": 2, "mon": "February", "theme": "Loving Myself", "title": "The Story in My Wrinkles", "body": ["Lord,", "in the wrinkles on my hands and my white hair", "is the story of seventy years.", "Let me not blame myself for growing slow and weak,", "but treasure myself as You do.", "I believe that to You, even now,", "I am still Your honored child.", "In Jesus’ name I pray. Amen."], "verse": "The glory of young men is their strength: and the beauty of old men is the gray head.", "ref": "Proverbs 20:29"}, {"m": 3, "mon": "March", "theme": "Courage", "title": "A Night When Fear Comes", "body": ["Lord,", "when I am in pain or alone at night,", "fear sometimes comes without warning.", "Lord, You said, “Fear not, for I am with thee.”", "Let me remember Your voice.", "Trusting that Your right hand is holding me,", "let me sleep in peace.", "In Jesus’ name I pray. Amen."], "verse": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.", "ref": "Psalm 23:4"}, {"m": 4, "mon": "April", "theme": "Relationships", "title": "Missing Friends Who Went Before", "body": ["Lord,", "one by one, the friends I laughed with have gone on before me.", "As I miss them more, my heart grows lonely.", "To the friends and neighbors who remain,", "let me ask how they are without putting it off.", "With hearts that honor and cherish one another,", "let us share the days that remain warmly.", "In Jesus’ name I pray. Amen."], "verse": "I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live", "ref": "John 11:25 (excerpt)"}, {"m": 5, "mon": "May", "theme": "Family", "title": "An Elder Who Passes On Faith", "body": ["Lord,", "I pray that what I leave to those who come after me", "will be faith more than wealth.", "Let me show it through prayer rather than nagging,", "through my life rather than lectures.", "Lord who built our home,", "watch over the next generation too.", "In Jesus’ name I pray. Amen."], "verse": "Train up a child in the way he should go: and when he is old, he will not depart from it.", "ref": "Proverbs 22:6"}, {"m": 6, "mon": "June", "theme": "Work and Dreams", "title": "What I Can Still Do", "body": ["Lord,", "I can no longer do great things,", "but I can pray as well as anyone.", "For my family and friends, my church and my neighbors,", "let me call their names in prayer every day.", "As I place my remaining days in Your hands,", "use me as a person of prayer.", "In Jesus’ name I pray. Amen."], "verse": "be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord.", "ref": "1 Corinthians 15:58 (excerpt)"}, {"m": 7, "mon": "July", "theme": "Rest", "title": "Under the Shade", "body": ["Lord,", "when I sit in the shade of a tree on a hot summer day,", "I think Your presence must be like this.", "Lord who calls those who labour and are heavy laden,", "let this body and heart rest in the cool shade,", "and let my sleep be peaceful.", "In Jesus’ name I pray. Amen."], "verse": "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.", "ref": "Psalm 91:1"}, {"m": 8, "mon": "August", "theme": "Endurance", "title": "With Slower Steps", "body": ["Lord,", "my steps have slowed and my hands tremble.", "Things that were once easy are now hard.", "You said that those who wait on You", "shall walk and not faint,", "so let me walk each step with You.", "In Jesus’ name I pray. Amen."], "verse": "Though he fall, he shall not be utterly cast down: for the LORD upholdeth him with his hand.", "ref": "Psalm 37:24"}, {"m": 9, "mon": "September", "theme": "Gratitude", "title": "Thanks That Opens the Day", "body": ["Lord,", "thank You that I can open my eyes in the morning", "and see sunlight through the window.", "Thank You for the people who call to ask how I am,", "and for the brothers and sisters I worship with.", "As You told us to give thanks in everything,", "let me be thankful even for small things.", "In Jesus’ name I pray. Amen."], "verse": "weeping may endure for a night, but joy cometh in the morning.", "ref": "Psalm 30:5 (excerpt)"}, {"m": 10, "mon": "October", "theme": "Letting Go", "title": "Learning to Open My Hands", "body": ["Lord,", "when my memory grows dim and I can do less,", "my heart grows anxious and my worries grow.", "I hold on to Your word that tells me", "to give You what I cannot hold on my own.", "Because You care for me,", "today let me lean on Your love and rest.", "In Jesus’ name I pray. Amen."], "verse": "My times are in thy hand: deliver me from the hand of mine enemies, and from them that persecute me.", "ref": "Psalm 31:15"}, {"m": 11, "mon": "November", "theme": "Looking Back", "title": "Confession of Seventy Years", "body": ["Lord,", "looking back on seventy years,", "there was not a single day I lived by my own strength.", "The days I fell and the days I cried", "were all in Your hands.", "As I number the days that remain,", "let me love more and forgive more.", "In Jesus’ name I pray. Amen."], "verse": "I have fought a good fight, I have finished my course, I have kept the faith", "ref": "2 Timothy 4:7"}, {"m": 12, "mon": "December", "theme": "Blessing and Hope", "title": "One Who Blesses Others", "body": ["Lord,", "thank You for keeping me through this year.", "Now the most precious thing I can do", "is to bless the people I love.", "I pray that You will make Your face shine on them", "and give them peace.", "In the new year, too, let me walk with You.", "In Jesus’ name I pray. Amen."], "verse": "The LORD make his face shine upon thee, and be gracious unto thee", "ref": "Numbers 6:25"}];
+const BAR=3.529,INTRO=2*BAR;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let VOICE='f';try{const v=localStorage.getItem('pray-voice-en');if(v!==null)VOICE=v}catch(e){}
+let cur=0,ctx=null,G=null,srcs=[],raf=0,playing=false,piano=null,marks=[],end=0,t0=0;
+
+function pick(){
+ let m=1;
+ try{const q=new URLSearchParams(location.search).get('m');if(q)m=parseInt(q,10)}catch(e){}
+ const h=parseInt((location.hash||'').replace('#m','').replace('#',''),10);if(h)m=h;
+ return Math.min(12,Math.max(1,m||1))-1;
+}
+function render(){
+ const d=D[cur];
+ $('mon').innerHTML=`${esc(d.mon)}<span>${esc(d.theme)}</span>`;
+ $('ttl').textContent=d.title;
+ document.title=`Prayer for ${d.mon} · I Am in My 70s`;
+ $('pray').innerHTML=d.body.map((l,i)=>`<p data-i="${i}" class="${i===d.body.length-1?'amen':''}">${esc(l)}</p>`).join('');
+ $('vs').textContent=d.verse;$('ref').textContent=d.ref;
+ $('grid').innerHTML=D.map((x,i)=>`<a href="?m=${String(x.m).padStart(2,'0')}" data-i="${i}" ${i===cur?'aria-current="page"':''}>${x.mon.slice(0,3)}<small>${esc(x.theme)}</small></a>`).join('');
+}
+$('grid').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();stop();cur=+a.dataset.i;
+ try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){} render();window.scrollTo({top:0,behavior:'smooth'})};
+
+const hl=i=>{for(const p of $('pray').children)p.classList.toggle('on',+p.dataset.i===i)};
+function stop(){
+ playing=false;cancelAnimationFrame(raf);
+ for(const s of srcs){try{s.stop()}catch(e){}}srcs=[];
+ hl(-1);$('pg').style.width='0';$('play').textContent='▶ Pray with piano';
+}
+async function buf(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return ctx.decodeAudioData(await r.arrayBuffer())}
+$('play').onclick=async()=>{
+ if(playing){stop();return}
+ playing=true;$('play').textContent='Loading…';
+ try{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();G=ctx.createGain();G.connect(ctx.destination)}
+  await ctx.resume();
+  if(!piano)piano=await buf('../pray-assets/soft-piano.mp3');
+  const d=D[cur];
+  /* 낭독: audio/01-f.mp3(여성), audio/01-m.mp3(남성) + 줄 타이밍 audio/01-f.json */
+  let voice=null;if(VOICE){try{voice=await buf(`audio/${String(d.m).padStart(2,'0')}-${VOICE}.mp3`)}catch(e){$('note').textContent='This reading is not ready yet. Please read along with the music.'}}
+  if(!playing)return;
+  t0=ctx.currentTime+.15;
+  G.gain.cancelScheduledValues(0);G.gain.setValueAtTime(1,t0);
+  const pg=ctx.createGain();pg.connect(G);pg.gain.setValueAtTime(.9,t0);
+  const ps=ctx.createBufferSource();ps.buffer=piano;ps.connect(pg);ps.start(t0);srcs.push(ps);
+  marks=[];let t=t0+INTRO;
+  if(voice){
+   pg.gain.setTargetAtTime(.35,t-.8,.5);
+   const vs=ctx.createBufferSource();vs.buffer=voice;vs.connect(G);vs.start(t);srcs.push(vs);
+   let mk=null;try{const r=await fetch(`audio/${String(d.m).padStart(2,'0')}-${VOICE}.json`);if(r.ok)mk=(await r.json()).marks}catch(_){}
+   if(mk&&mk.length===d.body.length)mk.forEach((x,i)=>marks.push([t+x,i]));else{const per=voice.duration/d.body.length;d.body.forEach((_,i)=>marks.push([t+i*per,i]))}
+   end=t+voice.duration;pg.gain.setTargetAtTime(.9,end,.8);
+  }else{
+   d.body.forEach((l,i)=>{marks.push([t,i]);t+=Math.max(2.6,l.length*.24)+(i===0||i===d.body.length-2?1.2:.5)});
+   end=t;
+  }
+  const fin=end+BAR;
+  G.gain.setValueAtTime(1,fin);G.gain.linearRampToValueAtTime(0,fin+5);
+  $('play').textContent='■ Stop';
+  const loop=()=>{
+   if(!playing)return;
+   const now=ctx.currentTime;let c=-1;
+   for(const [tm,i] of marks)if(now>=tm)c=i;
+   hl(now>end+1?-1:c);
+   $('pg').style.width=Math.min(100,(now-t0)/(fin+5-t0)*100)+'%';
+   if(now>fin+5.2){stop();return}
+   raf=requestAnimationFrame(loop);
+  };loop();
+ }catch(e){stop();$('note').textContent='Could not load the sound. Please try again in a moment.'}
+};
+const vb=()=>{for(const b of document.querySelectorAll('.vsel button'))b.setAttribute('aria-pressed',b.dataset.v===VOICE)};
+document.querySelector('.vsel').onclick=e=>{const b=e.target.closest('button');if(!b)return;VOICE=b.dataset.v;try{localStorage.setItem('pray-voice-en',VOICE)}catch(_){}vb();if(playing)stop()};
+cur=pick();render();vb();
+}
+</script>
+</body>
+</html>
