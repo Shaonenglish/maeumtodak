@@ -1,33 +1,237 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>비공개 페이지 · 도서출판 마음토닥</title>
+<title>God Sees Me As… · I Am in My 60s</title>
+<meta name="claude:search" content="Answer three multiple-choice questions to receive a short poem and picture made from your answers, with gentle piano music. English edition of Prayers for Me.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;}
-  html,body{min-height:100%;}
-  body{margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px;
-    background:#FDFBF7; color:#2A251F; font-family:'Noto Serif KR','Nanum Myeongjo',Georgia,serif; line-height:1.75;}
-  .card{width:min(520px,100%); background:#fff; border:1px solid #E8DDCA; border-radius:20px; padding:44px 30px 38px; text-align:center;
-    box-shadow:0 18px 44px rgba(74,57,38,.12), 0 4px 12px rgba(74,57,38,.06);}
-  .brand{font-size:11px; letter-spacing:.22em; font-weight:700; color:#C24A33;}
-  h1{font-size:24px; letter-spacing:-.03em; margin:14px 0 14px; color:#2A251F; font-weight:700;}
-  p{font-size:14px; margin:0 0 8px; color:#4C4438;}
-  .en{margin-top:18px; padding-top:16px; border-top:1px solid #E8DDCA; font-size:12.5px; color:#8B8071; font-family:Georgia,'Times New Roman',serif; line-height:1.7;}
-  a.btn{display:inline-block; margin-top:26px; padding:11px 22px; border-radius:999px; background:#E76A50; color:#fff; text-decoration:none; font-size:13px; font-weight:700; font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;}
-  a.btn:hover{background:#C24A33;}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#1a1d29,#eef1f8);--mute:light-dark(#5a6072,#a3aac0);--blue:light-dark(#2f5f62,#7fb3b5);--sky:light-dark(#e7efee,#1a2a2c);--line:light-dark(#cfdcda,#2c4245);--acc:light-dark(#b8873a,#d9b56c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lora",serif;line-height:1.15;margin:0}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="card">
-  <div class="brand">도서출판 마음토닥 · MAEUM TODAK PRESS</div>
-  <h1>비공개 페이지입니다</h1>
-  <p>이 페이지는 비공개로 전환되었습니다.</p>
-  <p>도서 구매와 문의는 도서출판 마음토닥 홈페이지를 이용해 주세요.</p>
-  <p class="en">This page is no longer available to the public.<br>For purchases and inquiries, please visit the Maeum Todak Press website.</p>
-  <a class="btn" href="https://shaonenglish.github.io/maeumtodak/">도서출판 마음토닥 홈페이지 →</a>
+
+<style>
+.top{background:#2f5f62;color:#fff;padding:28px 16px 64px}
+.top .in{max-width:760px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.top h1{font-size:clamp(34px,8vw,50px)}
+.top p{margin:10px 0 0;opacity:.92}
+.top small{display:block;margin-top:14px;font-size:14px;opacity:.8}
+.top svg{width:120px;height:auto}
+@media(max-width:480px){.top svg{width:80px}}
+</style>
+<header class="top">
+  <div class="in">
+    <div>
+      <h1>God Sees Me As…</h1>
+      <p>Answer three questions, and a poem made just for you will unfold with piano music.</p>
+      <small><a href="../index.html" style="color:#fff">← Back to this month’s prayer</a> · I Am in My 60s</small>
+    </div>
+    <svg viewBox="0 0 120 110" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+      <path d="M20 30h50a10 10 0 0 1 10 10v50H30a10 10 0 0 1-10-10z" fill="rgba(255,255,255,.15)"/>
+      <path d="M32 48h34M32 60h34M32 72h22"/>
+      <path d="M92 20l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" stroke="none"/>
+      <path d="M104 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" stroke="none" opacity=".8"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+main{max-width:760px;margin:-40px auto 0;padding:0 16px 40px}
+.card{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 10px 30px rgb(20 40 90 / .12)}
+.hide{display:none}
+label{display:block;font-weight:700;margin:0 0 8px}
+input[type=text],select{width:100%;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--sky);color:var(--ink)}
+.grp{margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;min-height:56px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;background:var(--sky);color:var(--ink);cursor:pointer;text-align:start;font-size:19px}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.go{display:block;width:100%;min-height:56px;margin-top:8px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:19px;font-weight:700;cursor:pointer}
+.ghost{border:0;background:none;color:var(--mute);min-height:44px;cursor:pointer;padding:0 4px;font-size:16px}
+.step{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px;margin-bottom:10px}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--blue)}
+.qtext{font-family:"Lora",serif;font-size:clamp(24px,5.5vw,32px);line-height:1.35;margin:6px 0 22px}
+.blank{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--acc);color:var(--acc);text-align:center}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+</style>
+<main>
+  <section class="card" id="s0">
+    <div class="grp">
+      <label for="nm">Your name (optional)</label>
+      <input type="text" id="nm" maxlength="12" placeholder="e.g. Grace" autocomplete="off">
+      <p class="hint">If you enter your name, the poem will call you by name at the end.</p>
+    </div>
+    <button class="go" id="start">Start</button>
+  </section>
+
+  <section class="card hide" id="sq">
+    <div class="step"><button class="ghost" id="back">← Back</button><span id="qn"></span><div class="dots" id="dots"></div></div>
+    <h2 class="qtext" id="qt"></h2>
+    <div class="opts" id="qo"></div>
+  </section>
+
+<style>
+.pic{margin:-26px -22px 20px;border-radius:18px 18px 0 0;overflow:hidden;line-height:0}
+.pic svg{width:100%;height:auto;display:block}
+.ttl{font-size:clamp(26px,6vw,34px);margin:0 0 4px}
+.by{color:var(--mute);font-size:15px;margin:0 0 18px}
+.poem{font-family:"Lora",serif;font-size:clamp(18px,4.4vw,21px);line-height:1.75;margin-bottom:18px}
+.poem p{margin:0;padding:1px 8px;border-radius:8px;transition:background .3s,color .3s}
+.poem .gap{height:18px}
+.poem b{color:var(--acc)}
+.ttl.on{color:var(--blue)}
+.poem p.on{background:var(--sky);color:var(--blue)}
+.verse{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:0 0 20px;color:var(--mute);font-family:"Lora",serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ctl .go{margin:0}
+.ctl .full{grid-column:1/-1}
+.sec{background:var(--blue)!important}
+.vsel{margin:0 0 12px}
+.note{margin:18px 0 0;font-size:14px;color:var(--mute)}
+</style>
+  <section class="card hide" id="sr">
+    <div class="pic" id="pic"></div>
+    <h2 class="ttl" id="ttl"></h2>
+    <p class="by" id="by"></p>
+    <div class="poem" id="poem"></div>
+    <p class="verse">“I have called thee by thy name; thou art mine.” — Isaiah 43:1 (KJV)</p>
+    <div class="ctl">
+      <button class="go full" id="play">▶ Read the poem with piano</button>
+      <button class="go sec" id="copy">Copy poem</button>
+      <button class="go sec" id="again">Choose again</button>
+    </div>
+    <p class="note" id="note">Each line lights up with gentle piano music. Read along slowly. If you hear nothing, turn off silent mode.</p>
+  </section>
 </main>
+
+<script type="application/json" id="assets">{"t": [{"o": [0], "len": 3.78}, {"o": [0], "len": 3.78}, {"o": [0], "len": 3.78}], "a": [{"o": [0, 4.14, 6.84, 9.18], "len": 12.24}, {"o": [0, 4.5, 7.2, 9.9], "len": 12.96}, {"o": [0, 3.78, 6.84, 9.54], "len": 12.24}], "b": [{"o": [0, 2.7, 6.12, 8.82], "len": 13.32}, {"o": [0, 3.42, 7.56, 10.98], "len": 14.4}, {"o": [0, 3.78, 6.84, 10.62], "len": 14.04}], "c": [{"o": [0, 3.78, 7.2, 9.54], "len": 12.24}, {"o": [0, 3.42, 6.84, 10.98], "len": 13.68}, {"o": [0, 3.42, 6.84, 9.54], "len": 12.6}], "d": [{"o": [0, 1.98, 4.32, 6.3], "len": 8.64}], "e": [{"o": [0, 1.98], "len": 4.32}], "bar": 3.529}</script>
+<script>
+{
+const Q=[{p:["God called me ", ""],o:["by name", "with love", "with a promise"]},{p:["When life is hard, God ", ""],o:["holds me close", "keeps hold of me", "waits for me"]},{p:["God looks at me ", ""],o:["like a star", "like a flower", "like the light"]}];
+const S1=[["Even on days when no one called my name,", "God called me <b>by name</b>,", "in that gentle voice", "that knows me like no other."], ["Even on days I could not get a thing done,", "God called me <b>with love</b>,", "not because I did well,", "but simply because I am me."], ["Even on days I could not see tomorrow,", "God called me <b>with a promise</b>,", "a promise never once broken,", "a promise that never changes."]];
+const S2=[["When tears blur my eyes,", "without a word He <b>holds me close</b>.", "His arms are so warm", "that it is all right to cry a little longer."], ["On every step where I might fall,", "He never lets go; He <b>keeps hold of me</b>.", "Even when my own hands grow weak,", "His hands will not let me go."], ["At the end of the long way around,", "He <b>waits for me</b>, so patiently.", "He does not scold me for being late;", "He smiles and says, “You are here.”"]];
+const S3=[["In the middle of the dark night sky,", "He looks at me <b>like a star</b>.", "Small, and yet shining—", "that is me, He says."], ["Even by a roadside no one sees,", "He looks at me <b>like a flower</b>.", "It is all right to bloom late, He says;", "just blooming brings Him joy."], ["In every place where darkness is deep,", "He looks at me <b>like the light</b>.", "Wherever I stand, He says,", "the place grows a little brighter."]];
+const TT=["Like a Star", "Like a Flower", "Like the Light"];
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ans=[null,null,null],step=0,lines=[];
+
+const show=id=>{for(const s of ['s0','sq','sr'])$(s).classList.toggle('hide',s!==id);window.scrollTo({top:0})};
+function renderQ(){
+ const q=Q[step];
+ $('qn').textContent=`Question ${step+1} / 3`;
+ $('dots').innerHTML=Q.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+ $('qt').innerHTML=`${q.p[0]}<span class="blank">${ans[step]??'?'}</span>${q.p[1]}`;
+ $('qo').innerHTML=q.o.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${ans[step]===o}">${o}</button>`).join('');
+}
+$('qo').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;ans[step]=Q[step].o[+b.dataset.i];renderQ();setTimeout(()=>{if(step<2){step++;renderQ()}else result()},260)};
+$('start').onclick=()=>{step=0;renderQ();show('sq')};
+$('back').onclick=()=>{if(step===0)show('s0');else{step--;renderQ()}};
+$('again').onclick=()=>{stop();ans=[null,null,null];step=0;renderQ();show('sq')};
+
+const call=n=>{const c=n.charCodeAt(n.length-1);const hasB=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0;return n+(hasB?'아':'야')};
+
+
+function fig(x,y,c,open){return `<g fill="${c}"><circle cx="${x}" cy="${y-30}" r="7"/><path d="M${x-8} ${y}q0-20 8-21q8 1 8 21z"/>${open?`<path d="M${x-6} ${y-16}l-14-12M${x+6} ${y-16}l14-12" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`:''}</g>`}
+function scene(k){
+ if(k===0){
+  const st=[[30,30],[70,60],[110,22],[150,48],[200,18],[250,40],[300,25],[340,58],[370,30],[60,95],[130,85],[320,95],[280,70],[20,70],[230,80],[380,90]];
+  return `<svg viewBox="0 0 400 230" role="img" aria-label="A person looking up at a star in the night sky"><rect width="400" height="230" fill="#13245a"/><rect y="110" width="400" height="120" fill="#1c3277"/>
+  <circle cx="330" cy="45" r="18" fill="#f6efd2"/><circle cx="338" cy="40" r="16" fill="#13245a"/>
+  ${st.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.4:2.2}" fill="#fff" opacity="${i%2?.7:1}"/>`).join('')}
+  <circle cx="200" cy="70" r="34" fill="#fff6c8" opacity=".18"/><path d="M200 46l6 17 18 1-14 11 5 17-15-10-15 10 5-17-14-11 18-1z" fill="#ffe680"/>
+  <path d="M0 200q100-45 200-30t200 10v50H0z" fill="#0b1633"/>${fig(200,178,'#0b1633')}</svg>`;
+ }
+ if(k===1){
+  const fl=[[40,190,'#f29bb2'],[90,205,'#ffd166'],[130,185,'#f7a8c4'],[270,192,'#ffd166'],[315,207,'#f29bb2'],[360,188,'#f7a8c4'],[60,218,'#ffffff'],[340,220,'#ffffff']];
+  const flower=(x,y,c,r=7)=>`<g>${[0,72,144,216,288].map(a=>`<circle cx="${x+r*Math.cos(a*Math.PI/180)}" cy="${y+r*Math.sin(a*Math.PI/180)}" r="${r*.8}" fill="${c}"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r*.6}" fill="#f2a541"/></g>`;
+  return `<svg viewBox="0 0 400 230" role="img" aria-label="A person standing in a flower field"><rect width="400" height="230" fill="#fde9e4"/><circle cx="80" cy="60" r="30" fill="#ffd6a5"/>
+  <path d="M0 165q120-40 220-20t180 5v80H0z" fill="#8cc59a"/><path d="M0 190q140-30 260-15t140 5v50H0z" fill="#6fb185"/>
+  <path d="M240 176v-38" stroke="#3f8f5c" stroke-width="4"/>${flower(240,130,'#f07fa0',13)}
+  ${fl.map(([x,y,c])=>`<path d="M${x} ${y+8}v10" stroke="#3f8f5c" stroke-width="2"/>`+flower(x,y,c)).join('')}
+  ${fig(195,180,'#355e46')}</svg>`;
+ }
+ return `<svg viewBox="0 0 400 230" role="img" aria-label="A person with open arms before the rising light"><rect width="400" height="230" fill="#ffe3a8"/>
+  ${Array.from({length:12},(_,i)=>{const a=Math.PI+i*Math.PI/11;return `<path d="M200 165L${200+260*Math.cos(a)} ${165+260*Math.sin(a)}" stroke="#fff4d6" stroke-width="10" opacity=".55"/>`}).join('')}
+  <circle cx="200" cy="165" r="62" fill="#ffc861"/><circle cx="200" cy="165" r="44" fill="#fff0c2"/>
+  <path d="M0 170q100-15 200-5t200 0v65H0z" fill="#e0a96d"/><path d="M0 195q120-20 230-8t170 5v40H0z" fill="#c98a4f"/>${fig(200,185,'#7a4a24',true)}</svg>`;
+}
+
+function result(){
+ const nm=$('nm').value.trim();
+ const k=ans.map((a,i)=>Q[i].o.indexOf(a));
+ const who=nm?`${nm}, my beloved child`:'My beloved child';
+ const st=[S1[k[0]],S2[k[1]],S3[k[2]],["So today, too,", "I am not alone.", "God loves me", "to the very end."],[`“${who},`,'you are My joy.”']];
+ $('pic').innerHTML=scene(k[2]);
+ $('ttl').textContent=`The One Who Sees Me ${TT[k[2]]}`;
+ $('by').textContent=nm?`A poem for ${nm}`:'A poem for me';
+ lines=[];let h='';
+ st.forEach((s,i)=>{if(i)h+='<div class="gap"></div>';s.forEach(l=>{h+=`<p data-i="${lines.length}">${l}</p>`;lines.push({html:l,gap:false})});lines[lines.length-1].gap=true});
+ $('poem').innerHTML=h;
+ show('sr');
+}
+
+
+const A=JSON.parse(document.getElementById('assets').textContent);
+let ctx=null,G=null,BGg=null,srcs=[],raf=0,playing=false,cache={};
+const ab=u=>{const s=atob(u),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer};
+const dec=async u=>cache[u.slice(0,64)+u.length]||(cache[u.slice(0,64)+u.length]=await ctx.decodeAudioData(ab(u)));
+function hl(i){$('ttl').classList.toggle('on',i===-2);for(const p of $('poem').querySelectorAll('p'))p.classList.toggle('on',+p.dataset.i===i)}
+function stop(){
+ playing=false;cancelAnimationFrame(raf);
+ for(const s of srcs){try{s.stop()}catch(e){}}srcs=[];
+ hl(-1);$('play').textContent='▶ Read the poem with piano';
+}
+function src(buf,t,dest){const s=ctx.createBufferSource();s.buffer=buf;s.connect(dest);s.start(t);srcs.push(s);return s}
+$('play').onclick=async()=>{
+ if(playing){stop();return}
+ playing=true;$('play').textContent='Loading…';
+ try{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();G=ctx.createGain();G.connect(ctx.destination)}
+  await ctx.resume();
+  const k=ans.map((a,i)=>Q[i].o.indexOf(a));
+  const seq=[[A.t[k[2]],-2],[A.a[k[0]],0],[A.b[k[1]],4],[A.c[k[2]],8],[A.d[0],12],[A.e[0],16]];
+  const piano=cache.p||(cache.p=await ctx.decodeAudioData(await (await fetch('../../pray-assets/soft-piano.mp3')).arrayBuffer()));
+    if(!playing)return;
+  const t0=ctx.currentTime+.15;
+  G.gain.cancelScheduledValues(t0);G.gain.setValueAtTime(1,t0);
+  BGg=ctx.createGain();BGg.connect(G);BGg.gain.setValueAtTime(.9,t0);
+  const vg=ctx.createGain();vg.gain.value=1;vg.connect(G);
+  src(piano,t0,BGg);
+  let t=t0+2*A.bar;const marks=[];
+  seq.forEach(([c,first],j)=>{
+   c.o.forEach((o,li)=>marks.push([t+o,first===-2?-2:first+li]));
+   t+=c.len+(j===0?1.2:1.5);
+  });
+  const end=t;
+  G.gain.setValueAtTime(1,end+3);G.gain.linearRampToValueAtTime(0,end+8);
+  $('play').textContent='■ Stop';
+  const loop=()=>{
+   if(!playing)return;
+   const now=ctx.currentTime;let cur=-1;
+   for(const [tm,i] of marks)if(now>=tm)cur=i;
+   hl(now>end-1.4?-1:cur);
+   if(now>end+8.2){stop();return}
+   raf=requestAnimationFrame(loop);
+  };loop();
+ }catch(e){stop();$('note').textContent='Could not play sound. Please check silent mode.'}
+};
+$('copy').onclick=async()=>{
+ const txt=$('ttl').textContent+'\n\n'+[...$('poem').children].map(p=>p.tagName==='P'?p.textContent:'').join('\n').replace(/\n{2,}/g,'\n\n');
+ try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied ✓'}catch(e){$('copy').textContent='Copy failed'}
+ setTimeout(()=>$('copy').textContent='Copy poem',1600);
+};
+}
+</script>
 </body>
 </html>
