@@ -1267,6 +1267,7 @@ article.series[hidden]{display:none;}
 }
 </style>
 <link rel="stylesheet" href="assets/themes.css">
+<link rel="stylesheet" href="home-redesign.css">
 <script>
 /* 딥링크(#s2, #wp-l1 등)로 들어올 때는 페이지 맨 위에서 부드럽게 굴러 내려가지 않고
    그 자리에서 바로 시작합니다. 들어온 뒤의 메뉴 이동은 원래대로 부드럽게 움직입니다.
@@ -1341,44 +1342,32 @@ article.series[hidden]{display:none;}
   <a href="#contact">문의</a>
 </nav>
 
-<!-- ══════════════════════════  Hero  ══════════════════════════ -->
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <div class="label">도서출판 마음토닥 · Maeum Todak Press</div>
-      <h1>마음을 읽고,<br><em>언어를 여는</em> 서점</h1>
-      <div class="en">books for the heart and the word</div>
-      <p class="hero-lead">
-        마음을 읽고 언어를 여는 책을 꾸준히 펴내는
-        <b>도서출판 마음토닥</b>의 공식 서점입니다.
-      </p>
-      <a class="hero-new" href="#shelf"><b>신작</b> 『나를 위한 기도문』 전 9권 · 『마음토닥 인성 문제집 1』 — 진열대에서 먼저 보기 <span class="arr">→</span></a>
-      <div class="hero-acts">
-        <a class="btn btn-primary" href="#shelf">진열대 둘러보기 <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="#series">전체 도서 보기</a>
-        <a class="btn btn-ghost" href="#supply">학원·기관 납품</a>
+<!-- 2026-12-21 홈 상단 개편 (시안: 감정일기 대표) — 아래 기존 서점 섹션·앵커·장바구니 그대로 유지 -->
+<section class="home26" id="home26">
+  <div class="wrap">
+    <div class="h26-top">
+      <div>
+        <div class="h26-kicker">요즘 마음토닥에서<br>펴낸 책</div>
+        <div class="h26-rule"></div>
+        <h1 class="h26-title">영어로 쓰는<br>감정일기</h1>
+        <p class="h26-lead">오늘 있었던 일을 영어로 읽고,<br>내 마음의 결말은 내가 골라 써 봅니다.</p>
+        <a class="h26-link" href="#gamjeong">책 보기 →</a>
       </div>
-      <div class="hero-meta">
-        <span>마음챙김 · 언어학습</span>
-        <span>PDF &amp; 종이책</span>
-        <span>현장에서 바로 쓰는 교재</span>
-      </div>
+      <a class="h26-cover" href="#gamjeong" aria-label="영어로 쓰는 감정일기 표지"></a>
     </div>
-
-    <div class="hero-visual">
-      <div class="hero-art">
-        <div class="disc"></div>
-        <div class="ring"></div>
-        <div class="glow"></div>
-        <div class="fan fan-1"><div class="book ar-cover"><img src="assets/covers/pil_01_cover.jpg" alt="마음이의 토닥토닥 필사 1권 표지"></div></div>
-        <div class="fan fan-2"><div class="book ar-wp"><img src="assets/covers/wp1_cover.jpg" alt="와우파닉스 Level 1 표지"></div></div>
-        <div class="fan fan-3"><div class="book ar-kh"><img src="assets/covers/kh_1.jpg" alt="안녕, 한글! 초급 1 표지"></div></div>
+    <div class="h26-memo" id="gamjeong">
+      <small>편집자 메모 · 12월 21일</small>
+      <blockquote>“표지를 고를 때 제일 오래 걸렸어요.<br>아이 책이지만 유치하지 않게,<br>오래 봐도 질리지 않게요.”</blockquote>
+      <cite>— Clara</cite>
+    </div>
+    <div class="h26-books">
+      <div class="h26-books-head"><h2>마음토닥 책</h2><a class="h26-link" href="#series">전체 보기 →</a></div>
+      <div class="h26-grid">
+        <a class="h26-book" href="#s8"><div class="cov cov-pp" role="img" aria-label="단어뿌시기 1단계 표지"></div><b>단어뿌시기 1단계</b></a>
+        <a class="h26-book" href="#series"><div class="cov cov-dong" role="img" aria-label="내가 완성하는 영어동화 표지"></div><b>내가 완성하는 영어동화</b></a>
+        <a class="h26-book" href="#gamjeong"><div class="cov cov-gam" role="img" aria-label="영어로 쓰는 감정일기 표지"></div><b>영어로 쓰는 감정일기</b></a>
       </div>
-      <div class="hero-cap">
-        <span><b>마음이의 토닥토닥 필사</b>8권</span>
-        <span><b>와우파닉스</b>5권 + 쓰기노트</span>
-        <span><b>안녕, 한글!</b>6권</span>
-      </div>
+      <p class="h26-note">목차와 책 정보는 각 책 페이지에 뒀어요.<br>홈에서는 책이 먼저 보이게요. &nbsp;<a class="h26-link" href="#shelf">신간 진열대 →</a> &nbsp;<a class="h26-link" href="#supply">학원·기관 납품 →</a></p>
     </div>
   </div>
 </section>
