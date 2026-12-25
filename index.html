@@ -1369,6 +1369,109 @@ article.series[hidden]{display:none;}
 </style>
 <link rel="stylesheet" href="assets/themes.css">
 <link rel="stylesheet" href="home-redesign.css">
+<style id="shaon-inflow-css">
+/* ══════════  샤온잉글리쉬 1:1 화상영어 유입 배치 (2026-12-25)  ══════════
+   ① 상단 헤더 포인트 버튼 · ② 첫 화면 풀폭 배너 · ③ 본문 중반 서브 띠 · ④ 푸터 링크 */
+
+/* ① 헤더 포인트 버튼 */
+.hdr-shaon{display:inline-flex; align-items:center; gap:6px; padding:9px 15px; border-radius:999px;
+  background:linear-gradient(135deg,#E76A50 0%,#C24A33 100%); color:#fff !important; text-decoration:none;
+  font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.2; white-space:nowrap;
+  box-shadow:0 8px 18px rgba(194,74,51,.30); transition:transform .2s ease, box-shadow .2s ease;}
+.hdr-shaon:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(194,74,51,.38);}
+.hdr-shaon .hs-ic{font-size:14px; line-height:1;}
+
+/* 모바일 바로가기 첫 칩 */
+.subnav a.subnav-shaon{background:linear-gradient(135deg,#E76A50 0%,#C24A33 100%); color:#fff; font-weight:800; box-shadow:0 4px 10px rgba(194,74,51,.24);}
+
+/* ② 첫 화면 풀폭 유입 배너 */
+.shaonband{position:relative; overflow:hidden; isolation:isolate; color:#F2FAF5;
+  background:linear-gradient(112deg,#0F3A30 0%,#1B5546 46%,#2B6C58 100%);
+  border-top:1px solid rgba(255,255,255,.08); border-bottom:3px solid #E76A50;}
+.shaonband::before{content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(52% 120% at 94% 0%, rgba(231,106,80,.42) 0%, rgba(231,106,80,0) 62%),
+    radial-gradient(40% 100% at 0% 100%, rgba(192,161,108,.26) 0%, rgba(192,161,108,0) 60%);}
+.sband-in{display:flex; align-items:center; justify-content:space-between; gap:18px 34px; flex-wrap:wrap; padding:22px 0 24px;}
+.sband-copy{flex:1 1 560px; min-width:0;}
+.sband-kicker{display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border-radius:999px;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28);
+  font-size:11.5px; font-weight:800; letter-spacing:.08em; color:#FFE1D2;}
+.sband-title{font-family:'SerifKR',serif; font-weight:700; color:#fff; margin-top:11px;
+  font-size:clamp(22px,2.55vw,33px); line-height:1.42; letter-spacing:-.035em; word-break:keep-all;}
+.sband-title em{font-style:normal; color:#FFD08A;}
+.sband-sub{margin-top:9px; font-size:14px; line-height:1.72; color:#D6EAE0;}
+.sband-sub b{color:#fff; font-weight:800;}
+.sband-sub .dot{display:inline-block; margin:0 6px; color:#8FBFAB;}
+.sband-acts{display:flex; flex-direction:column; align-items:stretch; gap:9px; flex:0 1 320px; min-width:240px;}
+.sband-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px; border-radius:999px;
+  font-size:15px; font-weight:800; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; line-height:1.2;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;}
+.sband-btn .arr{font-family:'Cormorant',serif; font-size:18px; line-height:1; transition:transform .25s ease;}
+.sband-btn:hover .arr{transform:translateX(3px);}
+.sband-btn.primary{background:#FFF4E4; color:#123A30; box-shadow:0 10px 24px rgba(0,0,0,.28), inset 0 -2px 0 rgba(192,161,108,.35);}
+.sband-btn.primary:hover{background:#fff; transform:translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.34);}
+.sband-btn.ghost{border:1.5px solid rgba(255,255,255,.62); color:#fff; background:rgba(255,255,255,.08);}
+.sband-btn.ghost:hover{background:rgba(255,255,255,.18); transform:translateY(-2px);}
+.sband-note{font-size:11.5px; color:#B9D6C8; text-align:center; letter-spacing:.01em;}
+
+/* ③ 본문 중반 서브 안내 띠 */
+.shaonmid{margin-top:clamp(30px,4vw,52px);}
+.shaonmid-in{display:flex; align-items:center; justify-content:space-between; gap:14px 26px; flex-wrap:wrap;
+  padding:18px 22px; border:2px solid #E07056; border-radius:20px;
+  background:radial-gradient(120% 180% at 100% 0%, #FFE0CF 0%, rgba(255,224,207,0) 55%), linear-gradient(135deg,#FFF4E8 0%,#FFE1CF 100%);
+  box-shadow:0 16px 34px rgba(194,74,51,.16), 0 4px 10px rgba(194,74,51,.08);}
+.sha-mid-copy{flex:1 1 480px; min-width:0;}
+.sha-mid-k{display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:800; letter-spacing:.14em; color:#B8432D;}
+.sha-mid-k::before{content:''; width:18px; height:2px; border-radius:2px; background:#E07056;}
+.sha-mid-copy b{display:block; margin-top:6px; font-family:'SerifKR',serif; font-size:clamp(17px,1.7vw,22px); line-height:1.5; letter-spacing:-.03em; color:#2A251F; font-weight:700;}
+.sha-mid-copy b em{font-style:normal; color:#B8432D;}
+.sha-mid-acts{display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap;}
+.sha-mid-btn{display:inline-flex; align-items:center; gap:7px; padding:12px 20px; border-radius:999px; background:#C24A33; color:#fff;
+  font-size:14px; font-weight:800; text-decoration:none; white-space:nowrap; box-shadow:0 8px 18px rgba(194,74,51,.28);
+  transition:transform .2s ease, background .2s ease;}
+.sha-mid-btn:hover{background:#A93C27; transform:translateY(-2px);}
+.sha-mid-lnk{font-size:13.5px; font-weight:700; color:#B8432D; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px; white-space:nowrap;}
+.sha-mid-lnk:hover{opacity:.75;}
+
+/* ④ 푸터 패밀리 링크 */
+.ftr li a.ftr-shaon{color:#B8432D; font-weight:800;}
+.ftr li a.ftr-shaon small{color:#C58A77; font-weight:600; font-size:11px;}
+.ftr li a.ftr-shaon:hover{color:#8E2E1E;}
+
+@media (max-width:1280px){
+  .hdr-shaon{padding:8px 12px; font-size:12.5px;}
+  .hdr-shaon .hs-pre{display:none;}
+}
+@media (max-width:1100px){
+  .nav{gap:14px;}
+  .hdr-in{gap:12px;}
+  .hdr-shaon{padding:8px 11px; font-size:12px;}
+}
+@media (max-width:900px){
+  .hdr-acts{gap:7px;}
+  .hdr-shaon{padding:7px 11px; font-size:11.5px;}
+  .hdr-shaon .hs-ic{display:none;}
+  .sband-in{padding:20px 0 22px; gap:16px;}
+  .sband-copy{flex:1 1 100%;}
+  .sband-acts{flex:1 1 100%; min-width:0;}
+  .sband-btn{padding:13px 18px; font-size:14.5px;}
+}
+@media (max-width:640px){
+  .shaonmid{margin-top:26px;}
+  .shaonmid-in{padding:16px 15px; border-radius:16px;}
+  .sha-mid-copy b{font-size:16.5px;}
+  .sha-mid-acts{width:100%;}
+  .sha-mid-btn{flex:1 1 100%; justify-content:center;}
+  .sha-mid-lnk{flex:1 1 100%; text-align:center; border-bottom:0; text-decoration:underline; text-underline-offset:3px;}
+}
+@media (max-width:560px){
+  .sband-title{font-size:22px; line-height:1.42;}
+  .sband-title .sb-br{display:none;}
+  .sband-sub{font-size:12.8px; line-height:1.7;}
+  .sband-btn{font-size:14px; padding:13px 14px;}
+}
+</style>
 <script>
 /* 딥링크(#s2, #wp-l1 등)로 들어올 때는 페이지 맨 위에서 부드럽게 굴러 내려가지 않고
    그 자리에서 바로 시작합니다. 들어온 뒤의 메뉴 이동은 원래대로 부드럽게 움직입니다.
@@ -1412,6 +1515,7 @@ article.series[hidden]{display:none;}
       <a href="#contact">문의</a>
     </nav>
     <div class="hdr-acts">
+      <a class="hdr-shaon" href="https://shaonenglish.github.io/shaon-english/" target="_blank" rel="noopener" aria-label="샤온잉글리쉬 1:1 화상영어 홈페이지 (새 탭)"><span class="hs-ic" aria-hidden="true">🎧</span><span class="hs-pre">1:1 </span>화상영어</a>
       <button class="cart-btn" id="cartBtn" type="button" aria-label="장바구니 열기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.1l2.2 10.9a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L21 8H5.6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
         <span class="cb-txt">장바구니</span>
@@ -1424,6 +1528,7 @@ article.series[hidden]{display:none;}
 </header>
 
 <nav class="subnav wrap" aria-label="바로가기">
+  <a class="subnav-shaon" href="https://shaonenglish.github.io/shaon-english/" target="_blank" rel="noopener">🎧 1:1 화상영어</a>
   <a href="#shelf">신간 진열대</a>
   <a href="#trailers">책 소개 영상</a>
   <a href="#about">출판사 소개</a>
@@ -1461,6 +1566,22 @@ article.series[hidden]{display:none;}
         <span class="x">인성 문제집 1·2 · 박살내기 2030·4050 · 기도문 9 · 단어뿌시기 7 · 샤온 리딩 12 · 감정일기 외</span>
         <span class="go">출간예정만 보기 →</span>
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════  샤온잉글리쉬 1:1 화상영어 유입 배너 (2026-12-25)  ══════════════════════════ -->
+<section class="shaonband" id="shaon-english" aria-label="샤온잉글리쉬 1:1 화상영어">
+  <div class="wrap sband-in">
+    <div class="sband-copy">
+      <span class="sband-kicker"><span aria-hidden="true">🎧</span> SHAON ENGLISH · 샤온잉글리쉬 1:1 화상영어</span>
+      <h2 class="sband-title">책으로 배운 영어, <em>원어민 1:1 화상영어</em>로<br class="sb-br"> 바로 말해 보세요</h2>
+      <p class="sband-sub">필리핀 현지·국내 거주 원어민 1:1 화상수업<span class="dot">·</span><b>30분 8,000원부터</b><span class="dot">·</span>장기 약정 없이 1개월부터<span class="dot">·</span><b>결제 전 무료 레벨테스트(10~15분)</b></p>
+    </div>
+    <div class="sband-acts">
+      <a class="sband-btn primary" href="https://shaonenglish.github.io/shaon-english/?lang=ko&amp;modal=leveltest" target="_blank" rel="noopener">🎓 무료 레벨테스트 신청 <span class="arr">→</span></a>
+      <a class="sband-btn ghost" href="https://shaonenglish.github.io/shaon-english/" target="_blank" rel="noopener">샤온잉글리쉬 홈페이지 보기 <span class="arr">→</span></a>
+      <span class="sband-note">교재 마음토닥 · 수업 샤온잉글리쉬</span>
     </div>
   </div>
 </section>
@@ -3557,6 +3678,20 @@ article.series[hidden]{display:none;}
   </div>
 </section>
 
+<!-- ══════════════════════════  샤온잉글리쉬 1:1 화상영어 — 본문 중반 서브 안내 (2026-12-25)  ══════════════════════════ -->
+<section class="shaonmid" aria-label="샤온잉글리쉬 1:1 화상영어 안내">
+  <div class="wrap shaonmid-in">
+    <div class="sha-mid-copy">
+      <span class="sha-mid-k">READ → SPEAK · 샤온잉글리쉬 1:1 화상영어</span>
+      <b>『와우파닉스』·『샤온 리딩』으로 익힌 영어, <em>원어민 선생님과 1:1 화상수업</em>으로 바로 말해 보세요.</b>
+    </div>
+    <div class="sha-mid-acts">
+      <a class="sha-mid-btn" href="https://shaonenglish.github.io/shaon-english/?lang=ko&amp;modal=leveltest" target="_blank" rel="noopener">무료 레벨테스트 신청 →</a>
+      <a class="sha-mid-lnk" href="https://shaonenglish.github.io/shaon-english/" target="_blank" rel="noopener">샤온잉글리쉬 홈페이지</a>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════════════  Supply  ══════════════════════════ -->
 <section class="supply sec" id="supply">
   <div class="wrap">
@@ -3694,6 +3829,7 @@ article.series[hidden]{display:none;}
       <div>
         <h5>Contact</h5>
         <ul>
+          <li><a class="ftr-shaon" href="https://shaonenglish.github.io/shaon-english/" target="_blank" rel="noopener">🎧 샤온잉글리쉬 · 1:1 화상영어 <small>무료 레벨테스트</small></a></li>
           <li><a href="#supply">학원·기관 납품</a></li>
           <li><a href="#author">만든 사람</a></li>
           <li><a href="mailto:goodbooksedu2026@gmail.com">goodbooksedu2026@gmail.com</a></li>
